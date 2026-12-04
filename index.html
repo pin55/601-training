@@ -233,6 +233,16 @@ button, .chk { font: inherit; }
   .status { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* login gate */
+.gate { position: fixed; inset: 0; z-index: 1000; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.gate[hidden] { display: none; }
+.gate-box { width: 100%; max-width: 340px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px; text-align: center; }
+.gate-box h2 { margin: 0 0 4px; font-size: 18px; }
+.gate-box p { margin: 0 0 14px; font-size: 13px; color: var(--ink-2); }
+.gate-box input { width: 100%; box-sizing: border-box; padding: 10px 12px; font-size: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--well); color: var(--ink); margin-bottom: 10px; }
+.gate-box .btn { width: 100%; padding: 10px 12px; font-size: 15px; }
+.gate-err { min-height: 18px; margin-top: 8px; font-size: 12.5px; color: var(--accent-ink); }
 </style>
 </head>
 <body>
@@ -261,6 +271,7 @@ button, .chk { font: inherit; }
     <button class="btn" id="undo" type="button" disabled>ย้อนกลับ</button>
     <button class="btn" id="reset" type="button">คืนค่าตารางเดิม</button>
     <span class="status" id="status" role="status" aria-live="polite"></span>
+    <button class="btn" id="logout" type="button" hidden>ออกจากระบบ</button>
   </div>
   <p class="hint" id="hint">คลิกที่ชื่อคน ชื่อ Wave ชื่อสัปดาห์ หรือชื่อเดือน เพื่อแก้ไขข้อความได้เอง กดปุ่ม + ใต้แต่ละช่องเพื่อเพิ่มหรือลดเที่ยวบิน หรือชี้ที่การ์ดแล้วกดปุ่มลบ (บนจอสัมผัสให้แตะการ์ดก่อน) ลากการ์ดไปวางสัปดาห์หรือแถวอื่นได้ (บนจอสัมผัสให้แตะค้างเล็กน้อยก่อนลาก) หรือแตะการ์ดแล้วแตะช่องปลายทาง ใช้ลูกศรย้ายการ์ดที่โฟกัสอยู่ได้ ลากไปที่คลังด้านล่างเพื่อพักไว้</p>
 
@@ -306,6 +317,19 @@ button, .chk { font: inherit; }
     <div class="items" id="pkItems"></div>
     <p class="pkfoot" id="pkMsg" aria-live="polite"></p>
   </div>
+</div>
+
+<div class="gate" id="gate" hidden>
+  <form class="gate-box" id="gateForm" autocomplete="on">
+    <h2>Timeline วางแผนการฝึก นบ.ฝูง.601</h2>
+    <p id="gateMsg">กำลังโหลด…</p>
+    <div id="gateFields" hidden>
+      <input type="text" name="username" autocomplete="username" value="" hidden tabindex="-1" aria-hidden="true">
+      <input type="password" id="gatePw" name="password" autocomplete="current-password" placeholder="รหัสผ่านของฝูง" aria-label="รหัสผ่านของฝูง">
+      <button class="btn prime" id="gateBtn" type="submit">เข้าสู่ระบบ</button>
+    </div>
+    <div class="gate-err" id="gateErr" role="alert"></div>
+  </form>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
@@ -1092,7 +1116,102 @@ button, .chk { font: inherit; }
     });
   }
 
+  var seeded = false;
+  function attachDoc(doc, seedIfEmpty) {
+    doc.onSnapshot(function (snap) {
+      if (snap.metadata && snap.metadata.hasPendingWrites) return;
+      if (!snap.exists) {
+        if (seedIfEmpty && !seeded && !readOnly) { seeded = true; dirty = true; flush(); }
+        setStatus(baseStatus()); return;
+      }
+      var d = snap.data(), s = normalize(d && d.state);
+      if (s && JSON.stringify(s) !== JSON.stringify(state) && !board.classList.contains('is-dragging') && picker.hidden && editorEl.hidden) {
+        state = s; render(); saveLocal();
+      }
+      setStatus(baseStatus());
+    }, function (err) {
+      dbDoc = null;
+      if (err && /permission/i.test(String(err.code || err.message))) setStatus('ไม่มีสิทธิ์เข้าถึงข้อมูล', 'warn');
+      else setStatus('ออฟไลน์: เก็บไว้ในเครื่องนี้', 'warn');
+    });
+  }
+
+  /* ---------- Shared store (Firebase Realtime Database) ---------- */
+  var FB_CONFIG = {
+    apiKey: 'AIzaSyAj1QuW1LoAPLr5WFbUWrnhUFEALORdKfQ',
+    authDomain: 'training-601.firebaseapp.com',
+    databaseURL: 'https://training-601-default-rtdb.asia-southeast1.firebasedatabase.app',
+    projectId: 'training-601',
+    appId: '1:327837336535:web:4aae4a5ecce856a21d4192'
+  };
+  var FB_EMAIL = 'piboon.pin@gmail.com';
+  var FB_BASE = 'https://www.gstatic.com/firebasejs/10.14.1/';
+
+  async function initFirebase() {
+    var gate = $('#gate'), msg = $('#gateMsg'), fields = $('#gateFields'), pw = $('#gatePw'),
+        btn = $('#gateBtn'), err = $('#gateErr'), logout = $('#logout');
+    var m;
+    try {
+      m = await Promise.all([import(FB_BASE + 'firebase-app.js'), import(FB_BASE + 'firebase-auth.js'), import(FB_BASE + 'firebase-database.js')]);
+    } catch (e) {
+      gate.hidden = true; setStatus('เชื่อมต่อระบบกลางไม่ได้: เก็บไว้ในเครื่องนี้', 'warn'); return;
+    }
+    var A = m[1], D = m[2];
+    var app = m[0].initializeApp(FB_CONFIG), auth = A.getAuth(app), db = D.getDatabase(app);
+    var unsub = null, pending = 0;
+
+    function stopSync() { if (unsub) { try { unsub(); } catch (e) { /* ignore */ } unsub = null; } dbDoc = null; }
+    function startSync() {
+      stopSync();
+      var r = D.ref(db, 'plan/layout');
+      var doc = {
+        set: function (obj) {
+          pending++;
+          var p = D.set(r, JSON.parse(JSON.stringify(obj)));
+          var done = function () { pending--; };
+          p.then(done, done); return p;
+        },
+        onSnapshot: function (ok, bad) {
+          unsub = D.onValue(r, function (snap) {
+            ok({ exists: snap.exists(), data: function () { return snap.val(); }, metadata: { hasPendingWrites: pending > 0 } });
+          }, bad);
+        }
+      };
+      dbDoc = doc; seeded = false;
+      setStatus('กำลังเชื่อมต่อ…');
+      attachDoc(doc, true);
+    }
+
+    A.onAuthStateChanged(auth, function (user) {
+      if (user) {
+        gate.hidden = true; logout.hidden = false; pw.value = ''; err.textContent = '';
+        startSync();
+      } else {
+        stopSync(); logout.hidden = true; setStatus(baseStatus());
+        msg.textContent = 'ใส่รหัสผ่านของฝูงเพื่อดูและแก้แผน';
+        fields.hidden = false; gate.hidden = false;
+        setTimeout(function () { try { pw.focus(); } catch (e) { /* ignore */ } }, 50);
+      }
+    });
+
+    $('#gateForm').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!pw.value) { err.textContent = 'กรุณาใส่รหัสผ่าน'; return; }
+      btn.disabled = true; err.textContent = '';
+      A.signInWithEmailAndPassword(auth, FB_EMAIL, pw.value).then(function () { btn.disabled = false; }, function (e) {
+        btn.disabled = false;
+        var c = e && e.code || '';
+        if (c === 'auth/network-request-failed') err.textContent = 'เชื่อมต่ออินเทอร์เน็ตไม่ได้';
+        else if (c === 'auth/too-many-requests') err.textContent = 'ใส่ผิดหลายครั้ง รอสักครู่แล้วลองใหม่';
+        else err.textContent = 'รหัสผ่านไม่ถูกต้อง';
+        pw.select();
+      });
+    });
+    logout.addEventListener('click', function () { A.signOut(auth); });
+  }
+
   async function initDb() {
+    if (!window.claude) { initFirebase(); return; }
     try {
       var db = await window.claude.use('db');
       if (!db) { setStatus(baseStatus()); return; }
@@ -1100,15 +1219,7 @@ button, .chk { font: inherit; }
       var can = user ? await user.can('data.write') : null;
       if (can === false) { readOnly = true; applyReadOnly(); }
       dbDoc = db.doc('plan/layout');
-      dbDoc.onSnapshot(function (snap) {
-        if (snap.metadata && snap.metadata.hasPendingWrites) return;
-        if (!snap.exists) { setStatus(baseStatus()); return; }
-        var d = snap.data(), s = normalize(d && d.state);
-        if (s && JSON.stringify(s) !== JSON.stringify(state) && !board.classList.contains('is-dragging') && picker.hidden && editorEl.hidden) {
-          state = s; render(); saveLocal();
-        }
-        setStatus(baseStatus());
-      }, function () { dbDoc = null; setStatus('ออฟไลน์: เก็บไว้ในเครื่องนี้', 'warn'); });
+      attachDoc(dbDoc, false);
     } catch (e) { dbDoc = null; setStatus(baseStatus()); }
   }
 
@@ -1140,6 +1251,7 @@ button, .chk { font: inherit; }
   render();
   setupSortable();
   try { var sv = localStorage.getItem('flight-timeline-view'); if (sv === 'w' || sv === 'd' || sv === 's') showView(sv); } catch (e) { /* storage unavailable */ }
+  if (!window.claude) $('#gate').hidden = false;
   setStatus(baseStatus());
   initDb();
 })();
