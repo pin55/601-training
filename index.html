@@ -6,6 +6,7 @@
 <title>Timeline วางแผนการฝึก นบ.ฝูง.601</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#07090a">
+<script>try{var t=localStorage.getItem("theme601");if(t==="dark"||t==="light"||t==="cream")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -44,19 +45,29 @@
   --label-w: 176px;
   --col-w: 128px;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b1220; --surface: #121b2e; --well: #0e1627; --ink: #e7edf7; --ink-2: #9aa8bd; --line: #243148;
-    --accent: #ff8a4c; --accent-soft: #3a2417; --accent-ink: #ffb98c; --p2-soft: #2a2620; --p2-ink: #d9bfa6;
-    --scrim: rgba(0, 0, 0, .6);
-    --day-bg: #1b2c4d; --day-fg: #d3e2ff; --day-line: #2d4575;
-    --night-bg: #5a6479; --night-fg: #f4f6fa;
-    --check-bg: #17432b; --check-fg: #c2f1d3; --check-line: #2d6b46;
-    --res-fg: #86d9a6; --res-line: #3f8b5d;
-    --fam-bg: #31275a; --fam-fg: #ddd2ff; --fam-line: #4b3d85;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 6px 14px rgba(0, 0, 0, .35);
-    color-scheme: dark;
-  }
+/* Themes: black (default cockpit), white, cream */
+:root { color-scheme: light;
+  --bg: #f1f2f4; --surface: #ffffff; --well: #f5f6f8; --ink: #14181f; --ink-2: #5a6472; --line: #d9dde3;
+  --k-amber: #b45f06; --k-amberdim: #e2bf86; --k-green: #1b8a50; --k-blue: #2c5fc4; --k-violet: #6b4fd6; --k-red: #d12f2f; --k-redsoft: #b42323;
+  --k-on: #ffffff; --k-hi: #14181f; --k-panel: #ffffff; --k-well: #f1f3f6; --k-line: #d9dde3; --k-line2: #e6e9ee; --k-line3: #c3cad5;
+  --k-mute: #6b7788; --k-plan: #fff3d6; --k-av: #e3f4ea;
+}
+:root[data-theme="cream"] { color-scheme: light;
+  --bg: #efe6d0; --surface: #fbf5e6; --well: #f4ead2; --ink: #2d2616; --ink-2: #706346; --line: #dccfae; --scrim: rgba(45, 38, 22, .45);
+  --accent: #b5560f; --accent-soft: #f3dcc0; --accent-ink: #7a3a08; --p2-soft: #eadfc4; --p2-ink: #6a4a30;
+  --day-bg: #e3e6ec; --day-fg: #243a63; --day-line: #c5cbd8;
+  --night-bg: #5d5a52; --night-fg: #fbf5e6;
+  --check-bg: #dfe9cc; --check-fg: #2f4a17; --check-line: #b5c995;
+  --fam-bg: #e9e0f1; --fam-fg: #43306b; --fam-line: #cdbfe0;
+  --shadow: 0 1px 2px rgba(60, 45, 15, .14), 0 4px 10px rgba(60, 45, 15, .08);
+  --k-amber: #a65a00; --k-amberdim: #d8b97a; --k-green: #2f7d4a; --k-blue: #2f5aa8; --k-violet: #6a4cae; --k-red: #b83a2a; --k-redsoft: #9c2f20;
+  --k-on: #fbf5e6; --k-hi: #2d2616; --k-panel: #fbf5e6; --k-well: #f1e7cd; --k-line: #dccfae; --k-line2: #e8dcc0; --k-line3: #cdbf9c;
+  --k-mute: #8a7d63; --k-plan: #f6e6bd; --k-av: #e1ead2;
+}
+:root[data-theme="dark"] {
+  --k-amber: #ffb000; --k-amberdim: #6b4f00; --k-green: #3ddc84; --k-blue: #8fb4ff; --k-violet: #b9a6ff; --k-red: #ff5d5d; --k-redsoft: #ff9a9a;
+  --k-on: #04120a; --k-hi: #e8f2ec; --k-panel: #0a100d; --k-well: #0e1511; --k-line: #1f2d26; --k-line2: #17231d; --k-line3: #2a4a3a;
+  --k-mute: #7d8f86; --k-plan: #1a1503; --k-av: #14261d;
 }
 :root[data-theme="dark"] {
   --bg: #0b1220; --surface: #121b2e; --well: #0e1627; --ink: #e7edf7; --ink-2: #9aa8bd; --line: #243148;
@@ -333,85 +344,101 @@ button, .chk { font: inherit; }
 /* Cockpit theme */
 :root[data-theme="dark"] {
   --bg: #07090a; --surface: #0c110f; --well: #111915; --ink: #d8e2dc; --ink-2: #8fa197; --line: #1f2d26;
-  --accent: #ffb000; --accent-soft: #2a2108; --accent-ink: #ffd36b; --p2-soft: #101a16; --p2-ink: #9fc9b2;
+  --accent: var(--k-amber); --accent-soft: #2a2108; --accent-ink: #ffd36b; --p2-soft: #101a16; --p2-ink: #9fc9b2;
   --day-bg: #11284a; --day-fg: #bcd5ff; --day-line: #24467d;
   --night-bg: #2a3140; --night-fg: #e6ebf5;
   --check-bg: #14392a; --check-fg: #aef0cb; --check-line: #27694a;
 }
-.dhero { background: #0a100d; border: 1px solid #1f2d26; box-shadow: none; color: #d8e2dc; }
-.dhero::after { background: repeating-linear-gradient(0deg, rgba(61,220,132,.04) 0 1px, transparent 1px 4px); }
-.dtitle small { color: #ffb000; }
-.dtitle h2 { color: #e8f2ec; font-family: var(--font-code); font-size: 20px; letter-spacing: .03em; }
-.ddate { position: relative; z-index: 1; font-family: var(--font-code); font-size: 13px; color: #3ddc84; align-self: center; }
+.dhero { background: var(--k-panel); border: 1px solid var(--k-line); box-shadow: none; color: var(--k-hi); }
+.dhero::after { background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--k-green) 4%, transparent) 0 1px, transparent 1px 4px); }
+.dtitle small { color: var(--k-amber); }
+.dtitle h2 { color: var(--k-hi); font-family: var(--font-code); font-size: 20px; letter-spacing: .03em; }
+.ddate { position: relative; z-index: 1; font-family: var(--font-code); font-size: 13px; color: var(--k-green); align-self: center; }
 .dhero { grid-template-columns: 1fr auto; align-items: center; }
-.kp { background: #0a100d; border-color: #1f2d26; border-left-width: 3px; }
-.kp b { color: #ffb000; } .k-day b, .k-pass b { color: #3ddc84; } .k-night b { color: #8fb4ff; } .k-chk b { color: #ffb000; } .k-plan b { color: #b9a6ff; } .k-all b { color: #e8f2ec; } .k-pct b { color: #3ddc84; }
-.k-all { border-left-color: #e8f2ec; } .k-day { border-left-color: #3ddc84; } .k-night { border-left-color: #8fb4ff; } .k-chk { border-left-color: #ffb000; } .k-plan { border-left-color: #b9a6ff; } .k-pass { border-left-color: #3ddc84; } .k-pct { border-left-color: #3ddc84; }
-.dband { background: #0a100d; border-color: #1f2d26; }
-.dbh, .db1 .dbh, .db2 .dbh, .db3 .dbh { background: #0e1612; color: #ffb000; font-family: var(--font-code); letter-spacing: .02em; border-bottom: 1px solid #1f2d26; }
-.dbh .addp { background: transparent; color: #ffb000; border-color: #6b4f00; }
-.drow { border-top-color: #17231d; }
-.dav { background: #14261d; color: #3ddc84; border: 1px solid #2a4a3a; }
-.drow.passed { background: linear-gradient(90deg, rgba(61,220,132,.10), transparent 40%); }
-.drow.passed .dav { background: #3ddc84; color: #04120a; }
-.puck { background: #0e1511; border: 1px solid #2a3a32; color: #7d8f86; }
-.puck.plan { background: #1a1503; border: 1px dashed #ffb000; color: #ffb000; }
-.puck.pk-check:not(.on) { border-color: #7a5a00; }
-.puck.on { color: #04120a; box-shadow: none; border-color: transparent; }
-.puck.on.pk-day { background: #3ddc84; }
-.puck.on.pk-night { background: #8fb4ff; }
-.puck.on.pk-check { background: #ffb000; }
-.puck.on.pk-fam { background: #b9a6ff; }
+.kp { background: var(--k-panel); border-color: var(--k-line); border-left-width: 3px; }
+.kp b { color: var(--k-amber); } .k-day b, .k-pass b { color: var(--k-green); } .k-night b { color: var(--k-blue); } .k-chk b { color: var(--k-amber); } .k-plan b { color: var(--k-violet); } .k-all b { color: var(--k-hi); } .k-pct b { color: var(--k-green); }
+.k-all { border-left-color: var(--k-hi); } .k-day { border-left-color: var(--k-green); } .k-night { border-left-color: var(--k-blue); } .k-chk { border-left-color: var(--k-amber); } .k-plan { border-left-color: var(--k-violet); } .k-pass { border-left-color: var(--k-green); } .k-pct { border-left-color: var(--k-green); }
+.dband { background: var(--k-panel); border-color: var(--k-line); }
+.dbh, .db1 .dbh, .db2 .dbh, .db3 .dbh { background: var(--k-well); color: var(--k-amber); font-family: var(--font-code); letter-spacing: .02em; border-bottom: 1px solid var(--k-line); }
+.dbh .addp { background: transparent; color: var(--k-amber); border-color: var(--k-amberdim); }
+.drow { border-top-color: var(--k-line2); }
+.dav { background: var(--k-av); color: var(--k-green); border: 1px solid var(--k-line3); }
+.drow.passed { background: linear-gradient(90deg, color-mix(in srgb, var(--k-green) 10%, transparent), transparent 40%); }
+.drow.passed .dav { background: var(--k-green); color: var(--k-on); }
+.puck { background: var(--k-well); border: 1px solid var(--k-line3); color: var(--k-mute); }
+.puck.plan { background: var(--k-plan); border: 1px dashed var(--k-amber); color: var(--k-amber); }
+.puck.pk-check:not(.on) { border-color: var(--k-amberdim); }
+.puck.on { color: var(--k-on); box-shadow: none; border-color: transparent; }
+.puck.on.pk-day { background: var(--k-green); }
+.puck.on.pk-night { background: var(--k-blue); }
+.puck.on.pk-check { background: var(--k-amber); }
+.puck.on.pk-fam { background: var(--k-violet); }
 .puck.gone { opacity: .45; border-style: dotted; text-decoration: line-through; }
-.puck.edt { border-color: #ff5d5d; color: #ff9a9a; position: relative; }
-.puck.edt::after { content: '×'; position: absolute; top: -6px; right: -4px; width: 14px; height: 14px; border-radius: 50%; background: #ff5d5d; color: #000; font: 700 11px/14px var(--font-body); text-align: center; }
-.xbtn { border-color: #2a3a32; color: #8fa197; } .xbtn.act { color: #ff9a9a; border-color: #ff5d5d; }
-.dbar { background: #0e1511; border-color: #1f2d26; } .dbar i { background: #3ddc84; }
-.dpass { border-color: #2a3a32; color: #8fa197; } .dpass[aria-pressed="true"] { background: #3ddc84; color: #04120a; }
-.dfoot .addp { background: transparent; color: #ffb000; border-color: #6b4f00; }
+.puck.edt { border-color: var(--k-red); color: var(--k-redsoft); position: relative; }
+.puck.edt::after { content: '×'; position: absolute; top: -6px; right: -4px; width: 14px; height: 14px; border-radius: 50%; background: var(--k-red); color: var(--k-on); font: 700 11px/14px var(--font-body); text-align: center; }
+.xbtn { border-color: var(--k-line3); color: var(--ink-2); } .xbtn.act { color: var(--k-redsoft); border-color: var(--k-red); }
+.dbar { background: var(--k-well); border-color: var(--k-line); } .dbar i { background: var(--k-green); }
+.dpass { border-color: var(--k-line3); color: var(--ink-2); } .dpass[aria-pressed="true"] { background: var(--k-green); color: var(--k-on); }
+.dfoot .addp { background: transparent; color: var(--k-amber); border-color: var(--k-amberdim); }
 .stadd { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-.stadd .addp { padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 600; color: #ffb000; background: transparent; border: 1px dashed #6b4f00; border-radius: 999px; cursor: pointer; }
+.stadd .addp { padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 600; color: var(--k-amber); background: transparent; border: 1px dashed var(--k-amberdim); border-radius: 999px; cursor: pointer; }
 .stpucks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .stpucks .puck { width: 28px; height: 28px; font-size: 10px; }
 .stcap { display: block; margin-top: 8px; font-size: 11px; color: var(--ink-2); }
-.sttable td.own { outline: 1px solid #2a4a3a; }
+.sttable td.own { outline: 1px solid var(--k-line3); }
 @media (max-width: 860px) { .dhero { grid-template-columns: 1fr; } }
 .dprog span { display: block; }
 .dprog .dpass { display: block; }
 
 /* Orders + status */
-.sttable td.stsyl { font-weight: 600; color: #ffb000; font-family: var(--font-code); }
+.sttable td.stsyl { font-weight: 600; color: var(--k-amber); font-family: var(--font-code); }
 .sttable td.own .stpucks { margin: 0; }
 .otool { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.otool .addp { padding: 7px 16px; font: inherit; font-size: 13px; font-weight: 600; color: #ffb000; background: transparent; border: 1px dashed #6b4f00; border-radius: 999px; cursor: pointer; }
+.otool .addp { padding: 7px 16px; font: inherit; font-size: 13px; font-weight: 600; color: var(--k-amber); background: transparent; border: 1px dashed var(--k-amberdim); border-radius: 999px; cursor: pointer; }
 .ofil { font-size: 13px; color: var(--ink-2); } .ofil select { font: inherit; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
 .otable { width: 100%; border-collapse: collapse; min-width: 980px; }
-.otable th { text-align: left; font-size: 12px; font-weight: 600; color: var(--ink-2); padding: 8px 10px; border-bottom: 1px solid #2a4a3a; }
-.otable td { padding: 10px; vertical-align: top; border-bottom: 1px solid #17231d; font-size: 13px; }
-.otable .ono { font-family: var(--font-code); color: #ffb000; white-space: nowrap; }
+.otable th { text-align: left; font-size: 12px; font-weight: 600; color: var(--ink-2); padding: 8px 10px; border-bottom: 1px solid var(--k-line3); }
+.otable td { padding: 10px; vertical-align: top; border-bottom: 1px solid var(--k-line2); font-size: 13px; }
+.otable .ono { font-family: var(--font-code); color: var(--k-amber); white-space: nowrap; }
 .otable .otitle b { display: block; font-size: 14px; } .otable .otitle small { display: block; color: var(--ink-2); font-size: 12px; margin-top: 2px; max-width: 320px; }
 .otable .otl { min-width: 150px; } .otable .otl small, .otable .oprog small { display: block; color: var(--ink-2); font-size: 11px; margin-top: 3px; font-family: var(--font-code); }
 .otable .oprog { min-width: 120px; }
-.obar { height: 6px; border-radius: 999px; background: #0e1511; border: 1px solid #1f2d26; overflow: hidden; } .obar i { display: block; height: 100%; background: #8fb4ff; }
-.orow.late .obar i { background: #ff5d5d; } .orow.late .otl small { color: #ff9a9a; }
+.obar { height: 6px; border-radius: 999px; background: var(--k-well); border: 1px solid var(--k-line); overflow: hidden; } .obar i { display: block; height: 100%; background: var(--k-blue); }
+.orow.late .obar i { background: var(--k-red); } .orow.late .otl small { color: var(--k-redsoft); }
 .otable select { font: inherit; font-size: 12.5px; background: var(--well); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; }
-.otable select[data-s="doing"] { color: #3ddc84; border-color: #2a6a4a; } .otable select[data-s="done"] { background: #3ddc84; color: #04120a; }
-.otable select[data-s="wait"] { color: #ffb000; border-color: #6b4f00; } .otable select[data-s="cancel"], .otable select[data-s="hold"] { color: var(--ink-2); }
+.otable select[data-s="doing"] { color: var(--k-green); border-color: var(--k-line3); } .otable select[data-s="done"] { background: var(--k-green); color: var(--k-on); }
+.otable select[data-s="wait"] { color: var(--k-amber); border-color: var(--k-amberdim); } .otable select[data-s="cancel"], .otable select[data-s="hold"] { color: var(--ink-2); }
 .oact { white-space: nowrap; } .oact .xbtn { margin-right: 4px; height: 28px; padding: 0 9px; border-style: solid; }
-.olog { background: #0a100d; padding: 8px 14px 12px 26px; }
-.olog ol { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid #2a4a3a; }
+.olog { background: var(--k-panel); padding: 8px 14px 12px 26px; }
+.olog ol { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--k-line3); }
 .olog li { position: relative; padding: 3px 0 3px 12px; font-size: 13px; }
-.olog li::before { content: ''; position: absolute; left: -21px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; }
-.olog li b { font-family: var(--font-code); color: #3ddc84; font-size: 12px; margin-right: 10px; }
+.olog li::before { content: ''; position: absolute; left: -21px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--k-green); }
+.olog li b { font-family: var(--font-code); color: var(--k-green); font-size: 12px; margin-right: 10px; }
 .puck.named { white-space: nowrap; }
 #view_o { display: grid; gap: 12px; }
+#view_o[hidden] { display: none; }
 .qbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 10px; }
 .qbar[hidden] { display: none; }
-.qlab { font: 600 12px var(--font-code); color: #ffb000; margin-right: 4px; }
+.qlab { font: 600 12px var(--font-code); color: var(--k-amber); margin-right: 4px; }
 .qchip { font: inherit; display: grid; text-align: left; padding: 6px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
 .qchip b { font-size: 13px; } .qchip small { font-size: 11px; color: var(--ink-2); }
-.qchip[aria-pressed="true"] { background: #ffb000; border-color: #ffb000; color: #1a1200; } .qchip[aria-pressed="true"] small { color: #3b2a00; }
+.qchip[aria-pressed="true"] { background: var(--k-amber); border-color: var(--k-amber); color: var(--k-on); } .qchip[aria-pressed="true"] small { color: var(--k-plan); }
 
+.themes { display: inline-flex; gap: 6px; align-items: center; }
+.themes button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; }
+.themes button[data-t="dark"] { background: #07090a; } .themes button[data-t="light"] { background: #ffffff; } .themes button[data-t="cream"] { background: #efe6d0; }
+.themes button[aria-pressed="true"] { border-color: var(--k-amber); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--k-amber); }
+.stclear { margin-left: auto; }
+.vtabs .themes { margin-left: auto; padding-left: 10px; flex: none; }
+.vtabs .themes button { padding: 0; border-radius: 50%; width: 26px; height: 26px; background-clip: padding-box; }
+.hid { display: none !important; }
+.pplov { position: fixed; inset: 0; z-index: 900; background: var(--scrim, rgba(0,0,0,.5)); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.pplbox { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); width: min(460px, 100%); max-height: 86vh; overflow: auto; padding: 18px 20px; }
+.pplbox h3 { margin: 0 0 6px; font-size: 17px; }
+.pplband { margin: 14px 0 4px; font: 600 12px var(--font-code); color: var(--k-amber); letter-spacing: .04em; }
+.pplrow { display: flex; gap: 10px; align-items: center; padding: 8px 4px; border-top: 1px solid var(--line); cursor: pointer; font-size: 15px; }
+.pplrow input { width: 20px; height: 20px; accent-color: var(--k-green); }
+.pplfoot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
 /* Phone and tablet */
 .tabs, .qbar { -webkit-overflow-scrolling: touch; }
 @media (max-width: 760px) {
@@ -470,11 +497,13 @@ button, .chk { font: inherit; }
     <button type="button" role="tab" id="tab_d" data-view="d" aria-selected="false">2 สัปดาห์ (จันทร์–ศุกร์ 10 วัน)</button>
     <button type="button" role="tab" id="tab_s" data-view="s" aria-selected="false">สถานะแต่ละหลักสูตร</button>
     <button type="button" role="tab" id="tab_o" data-view="o" aria-selected="false">คำสั่งการ</button>
+    <div class="themes" id="themes" role="group" aria-label="ธีมสี"><button type="button" data-t="dark" aria-label="ธีมดำ" title="ดำ"></button><button type="button" data-t="light" aria-label="ธีมขาว" title="ขาว"></button><button type="button" data-t="cream" aria-label="ธีมครีม" title="ครีม"></button></div>
   </nav>
 
   <div class="bar">
     <label class="chk" for="lock"><input type="checkbox" id="lock"> ล็อกให้อยู่ในแถวของเจ้าของ</label>
     <button class="btn" id="undo" type="button" disabled>ย้อนกลับ</button>
+    <button class="btn" id="pickPpl" type="button" hidden>เลือกคนในตารางนี้</button>
     <button class="btn" id="setdates" type="button">ตั้งวันที่ตาราง</button>
     <button class="btn" id="reset" type="button">คืนค่าตารางเดิม</button>
     <span class="status" id="status" role="status" aria-live="polite"></span>
@@ -693,7 +722,7 @@ button, .chk { font: inherit; }
   var KINDS = { day: 1, night: 1, check: 1, reserve: 1, fam: 1, other: 1 };
   var CARDS = {};      // id -> card object (every card this page has seen)
   var SEEDMAP = {};
-  var BASE = { cells: {}, parked: [], meta: { start: '2026-12-28', dstart: '2026-11-02', q: 'q2', fy: 2027, qs: { q2: '2026-12-28', q3: '2027-03-29', q4: '2027-06-28' }, people: {}, cols: {}, bands: [{ id: 1, name: 'Wave 1' }, { id: 2, name: 'Wave 2' }], order: [] }, status: {}, done: {}, orders: [], plans: {} };
+  var BASE = { cells: {}, parked: [], meta: { start: '2026-12-28', dstart: '2026-11-02', q: 'q2', fy: 2027, qs: { q2: '2026-12-28', q3: '2027-03-29', q4: '2027-06-28' }, people: {}, cols: {}, bands: [{ id: 1, name: 'Wave 1' }, { id: 2, name: 'Wave 2' }], order: [] }, status: {}, done: {}, orders: [], plans: {}, splans: {} };
   PEOPLE.forEach(function (p) {
     BASE.meta.people[p.id] = { name: p.name, unit: p.unit, pri: p.pri, syl: p.syl, x: 0, h: [], ln: {} };
     BASE.meta.order.push(p.id);
@@ -752,11 +781,12 @@ button, .chk { font: inherit; }
       c.m = 'สัปดาห์ ' + (wk + 1) + ' · ' + p2(m1.getDate()) + '–' + p2(f.getDate()) + ' ' + TH_MON[f.getMonth()];
     });
   }
-  var QIDS = ['q2', 'q3', 'q4'], QIDX = { q2: 1, q3: 2, q4: 3 };
+  var QIDS = ['q2', 'q3', 'q4'], QMON = { q2: 0, q3: 3, q4: 6 };
   function qDefault(fy, q) {
-    // fiscal year starts on the Monday of the week that holds 1 October; each quarter is 13 whole weeks, so no day falls between two quarters
-    var d = new Date(fy - 1, 9, 1);
-    return isoOf(addDays(d, -((d.getDay() + 6) % 7) + QIDX[q] * 91));
+    // Week 1 is the Mon-Fri week that holds the first working day of January, April or July
+    var d = new Date(fy, QMON[q], 1), w = d.getDay();
+    if (w === 6) d = addDays(d, 2); else if (w === 0) d = addDays(d, 1);
+    return isoOf(addDays(d, -((d.getDay() + 6) % 7)));
   }
   function qRangeText(start) {
     var a = parseIso(start); if (!a) return '';
@@ -834,6 +864,12 @@ button, .chk { font: inherit; }
       var x = (m.cols && m.cols[k]) || (COL_BY_KEY[k].view === 'w' && m.weeks && m.weeks[k]);
       if (!x) return;
       d.cols[k].t = t(x.t, d.cols[k].t, 24); d.cols[k].r = t(x.r, d.cols[k].r, 30); d.cols[k].m = t(x.m, d.cols[k].m, 40);
+    });
+    d.hide = {};
+    QIDS.concat(['d']).forEach(function (k) {
+      var src = m.hide && Array.isArray(m.hide[k]) ? m.hide[k] : [], out = [];
+      src.forEach(function (id) { if (typeof id === 'string' && d.people[id] && out.indexOf(id) < 0) out.push(id); });
+      if (out.length) d.hide[k] = out;
     });
     return d;
   }
@@ -923,6 +959,13 @@ button, .chk { font: inherit; }
       });
       if (Object.keys(po).length) out.plans[q] = po;
     });
+    out.splans = {};
+    QIDS.forEach(function (q) {
+      if (q === meta.q || !s.splans || !s.splans[q] || typeof s.splans[q] !== 'object') return;
+      var st = normStatus(s.splans[q], ids), any = false;
+      Object.keys(st).forEach(function (p) { if (Object.keys(st[p]).length) any = true; });
+      if (any) out.splans[q] = st;
+    });
     register(out);
     return out;
   }
@@ -939,7 +982,8 @@ button, .chk { font: inherit; }
     grid.appendChild(mk('div', 'corner', 'รายชื่อ'));
     BANDS.forEach(function (bd, bi) {
       var pri = bd.id;
-      var band = mk('div', 'band p' + (bi % 2 + 1), '<span data-edit="band" data-pri="' + pri + '" tabindex="0" role="button" title="คลิกเพื่อแก้ไขชื่อ"></span><button class="addp" type="button" data-addp="' + pri + '">+ เพิ่มคน</button>');
+      var band = mk('div', 'band p' + (bi % 2 + 1), '<span data-edit="band" data-pri="' + pri + '" tabindex="0" role="button" title="คลิกเพื่อแก้ไขชื่อ"></span>');
+      band.dataset.band = pri;
       grid.appendChild(band);
       PEOPLE.filter(function (p) { return p.pri === pri; }).forEach(function (p) {
         var lab = mk('div', 'lab', '<span class="nm"></span><span class="un"></span><span class="ct" data-ct="' + p.id + '"></span>');
@@ -1067,7 +1111,7 @@ button, .chk { font: inherit; }
 
   /* ---------- Render state into the DOM ---------- */
   function render() {
-    applyMeta(); renderStatus();
+    applyMeta(); applyHide(); renderStatus();
     Object.keys(cellEls).forEach(function (k) {
       var c = cellEls[k]; c.innerHTML = '';
       (state.cells[k] || []).forEach(function (card) { c.appendChild(cardEl(card)); });
@@ -1078,13 +1122,83 @@ button, .chk { font: inherit; }
     relabel(); refreshSel(); updateTotals(); updateUndo(); renderDash(); renderOrders();
   }
 
+  function hiddenIn(pid, view) {
+    var h = state.meta.hide || {}, k = view === 'd' ? 'd' : state.meta.q;
+    return (h[k] || []).indexOf(pid) >= 0;
+  }
+  function applyHide() {
+    ['w', 'd'].forEach(function (v) {
+      var g = GRIDS[v], vis = {};
+      PEOPLE.forEach(function (p) { if (!hiddenIn(p.id, v)) vis[p.pri] = 1; });
+      g.querySelectorAll('.lab[data-person]').forEach(function (l) { l.classList.toggle('hid', hiddenIn(l.dataset.person, v)); });
+      g.querySelectorAll('.cell[data-person]').forEach(function (c) { c.parentNode.classList.toggle('hid', hiddenIn(c.dataset.person, v)); });
+      g.querySelectorAll('.band[data-band]').forEach(function (b) { b.classList.toggle('hid', !vis[b.dataset.band]); });
+    });
+    pickLabel();
+  }
+  function pickLabel() {
+    var v = curView === 'd' ? 'd' : 'w', n = PEOPLE.filter(function (p) { return !hiddenIn(p.id, v); }).length;
+    var b = $('#pickPpl'); if (b) b.textContent = 'เลือกคนในตารางนี้ (' + n + '/' + PEOPLE.length + ')';
+  }
+  /* People toggle for a table view */
+  var pplEl = null;
+  function closePeople() { if (pplEl) { pplEl.remove(); pplEl = null; } }
+  function setHide(ids, hide) {
+    var v = curView === 'd' ? 'd' : 'w', k = v === 'd' ? 'd' : state.meta.q;
+    var next = clone(state), h = next.meta.hide || {}, cur = h[k] || [];
+    ids.forEach(function (id) { var i = cur.indexOf(id); if (hide && i < 0) cur.push(id); else if (!hide && i >= 0) cur.splice(i, 1); });
+    if (cur.length) h[k] = cur; else delete h[k];
+    next.meta.hide = h; commit(next); drawPeople();
+  }
+  function drawPeople() {
+    if (!pplEl) return;
+    var v = curView === 'd' ? 'd' : 'w', box = pplEl.querySelector('.pplbox');
+    box.innerHTML = '';
+    box.appendChild(mk('h3', '', '')).textContent = 'เลือกคนที่แสดงใน' + (v === 'd' ? ' 2 สัปดาห์' : 'ไตรมาส ' + state.meta.q.slice(1));
+    var hint = mk('p', 'hint', ''); hint.textContent = 'ติ๊กออกคนที่ฝึกเสร็จแล้ว หรือไม่ต้องการวางแผนในตารางนี้ ข้อมูลของคนนั้นไม่หาย และตารางอื่นไม่เปลี่ยน'; box.appendChild(hint);
+    state.meta.bands.forEach(function (bd) {
+      var ps = PEOPLE.filter(function (p) { return p.pri === bd.id; }); if (!ps.length) return;
+      var t = mk('div', 'pplband', ''); t.textContent = bd.name; box.appendChild(t);
+      ps.forEach(function (p) {
+        var lb = mk('label', 'pplrow', ''), cb = document.createElement('input'), sp = document.createElement('span');
+        cb.type = 'checkbox'; cb.checked = !hiddenIn(p.id, v); cb.dataset.pid = p.id; cb.disabled = readOnly;
+        sp.textContent = p.name + (p.unit ? ' · ' + p.unit : ''); lb.appendChild(cb); lb.appendChild(sp); box.appendChild(lb);
+      });
+    });
+    var ft = mk('div', 'pplfoot', '');
+    [['เลือกทั้งหมด', 'all'], ['ไม่เลือกเลย', 'none'], ['ปิด', 'close']].forEach(function (x) {
+      var b = mk('button', 'btn' + (x[1] === 'close' ? ' prime' : ''), ''); b.type = 'button'; b.dataset.act = x[1]; b.textContent = x[0]; ft.appendChild(b);
+    });
+    box.appendChild(ft);
+  }
+  function openPeople() {
+    if (pplEl) return;
+    pplEl = mk('div', 'pplov', ''); pplEl.appendChild(mk('div', 'pplbox', ''));
+    pplEl.setAttribute('role', 'dialog'); document.body.appendChild(pplEl);
+    pplEl.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t === pplEl) { closePeople(); return; }
+      var a = t.closest && t.closest('button[data-act]');
+      if (a) {
+        if (a.dataset.act === 'close') closePeople();
+        else if (!readOnly) setHide(PEOPLE.map(function (p) { return p.id; }).filter(function (id) { return hiddenIn(id, curView === 'd' ? 'd' : 'w') === (a.dataset.act === 'all'); }), a.dataset.act === 'none');
+      }
+    });
+    pplEl.addEventListener('change', function (ev) {
+      var cb = ev.target; if (cb.dataset && cb.dataset.pid && !readOnly) setHide([cb.dataset.pid], !cb.checked);
+    });
+    drawPeople();
+  }
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && pplEl) closePeople(); });
+  $('#pickPpl').addEventListener('click', openPeople);
+
   function weekTotals() {
     var D = {}, N = {}, R = {}, P = { w: {}, d: {} };
     COLS.forEach(function (w) { D[w.key] = 0; N[w.key] = 0; R[w.key] = 0; });
     PEOPLE.forEach(function (p) { P.w[p.id] = { f: 0, r: 0 }; P.d[p.id] = { f: 0, r: 0 }; });
     Object.keys(state.cells).forEach(function (k) {
       var parts = k.split('_'), pid = parts[0], w = parts[1], col = COL_BY_KEY[w];
-      if (!col || !P[col.view][pid]) return;
+      if (!col || !P[col.view][pid] || hiddenIn(pid, col.view)) return;
       state.cells[k].forEach(function (c) {
         if (c.kind === 'other') return;
         if (c.kind === 'night') { N[w]++; P[col.view][pid].f++; }
@@ -1120,7 +1234,7 @@ button, .chk { font: inherit; }
     scheduleSave();
   }
   function readDOM() {
-    var s = { cells: {}, parked: [], meta: state.meta, status: state.status, done: state.done, orders: state.orders, plans: state.plans };
+    var s = { cells: {}, parked: [], meta: state.meta, status: state.status, done: state.done, orders: state.orders, plans: state.plans, splans: state.splans };
     function ids(el) {
       return Array.prototype.map.call(el.querySelectorAll(':scope > .card'), function (x) { return CARDS[x.dataset.id]; }).filter(Boolean);
     }
@@ -1222,7 +1336,8 @@ button, .chk { font: inherit; }
     if (at === 'park') return;
     var parts = at.split('_'), pi = PEOPLE.findIndex(function (p) { return p.id === parts[0]; });
     var vc = VIEWCOLS[COL_BY_KEY[parts[1]].view], ci = vc.indexOf(COL_BY_KEY[parts[1]]);
-    pi = Math.max(0, Math.min(PEOPLE.length - 1, pi + dy));
+    var vw = COL_BY_KEY[parts[1]].view;
+    if (dy) { var np = pi + dy; while (np >= 0 && np < PEOPLE.length && hiddenIn(PEOPLE[np].id, vw)) np += dy; if (np < 0 || np >= PEOPLE.length) return; pi = np; }
     ci = Math.max(0, Math.min(vc.length - 1, ci + dx));
     var key = PEOPLE[pi].id + '_' + vc[ci].key;
     if (key === at || !canPlace(id, key)) return;
@@ -1393,6 +1508,7 @@ button, .chk { font: inherit; }
     Object.keys(next.cells).forEach(function (k) {
       if (/_d\d+$/.test(k)) keep[k] = next.cells[k]; else if (next.cells[k].length) mine[k] = next.cells[k];
     });
+    var sp = next.splans || {}; sp[cur] = next.status || {}; next.status = sp[q] || {}; delete sp[q]; next.splans = sp;
     plans[cur] = mine; var incoming = plans[q] || {}; delete plans[q];
     if (!Object.keys(mine).length) delete plans[cur];
     var cells = keep;
@@ -1540,7 +1656,18 @@ button, .chk { font: inherit; }
     state.meta.bands.forEach(function (b) {
       var bt = mk('button', 'addp'); bt.type = 'button'; bt.dataset.addp = b.id; bt.textContent = '+ เพิ่มคนใน ' + b.name; add.appendChild(bt);
     });
+    if (!readOnly) { var cb = mk('button', 'addp stclear'); cb.type = 'button'; cb.id = 'stClear'; cb.textContent = 'ล้างสถานะทั้งหมด'; add.appendChild(cb); }
   }
+  var clrArmed = false, clrTimer = null;
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('#stClear') : null; if (!b || readOnly) return;
+    if (!clrArmed) {
+      clrArmed = true; b.textContent = 'กดอีกครั้งเพื่อยืนยันล้างสถานะ'; b.classList.add('warn');
+      clrTimer = setTimeout(function () { clrArmed = false; b.textContent = 'ล้างสถานะทั้งหมด'; b.classList.remove('warn'); }, 3500); return;
+    }
+    clearTimeout(clrTimer); clrArmed = false;
+    var next = clone(state); next.status = {}; commit(next);
+  });
   function updateStatusFoot() {
     var foot = $('#stFoot'); foot.innerHTML = '';
     var c = { doing: 0, check: 0, pass: 0 };
@@ -1836,10 +1963,11 @@ button, .chk { font: inherit; }
     });
     var plain = v === 's' || v === 'b' || v === 'o'; $('#parkSec').hidden = plain; $('#hint').hidden = plain; $('#totNote').hidden = plain;
     $('#qbar').hidden = v !== 'w'; $('.bar').classList.toggle('slim', v === 'b' || v === 'o'); $('.head').hidden = v === 'b' || v === 'o';
+    closePeople(); $('#pickPpl').hidden = v !== 'w' && v !== 'd'; pickLabel();
     selectedId = null; refreshSel(); updateTotals();
     try { localStorage.setItem('flight-timeline-view', v); } catch (e) { /* storage unavailable */ }
   }
-  document.querySelectorAll('.vtabs button').forEach(function (b) {
+  document.querySelectorAll('.vtabs button[data-view]').forEach(function (b) {
     b.addEventListener('click', function () { showView(b.dataset.view); });
   });
 
@@ -2045,7 +2173,7 @@ button, .chk { font: inherit; }
       return;
     }
     clearTimeout(resetTimer); resetArmed = false; b.textContent = 'คืนค่าตารางเดิม'; b.classList.remove('warn');
-    selectedId = null; var rb = clone(BASE); rb.done = clone(state.done || {}); rb.orders = clone(state.orders || []); rb.plans = clone(state.plans || {}); commit(rb);
+    selectedId = null; var rb = clone(BASE); rb.done = clone(state.done || {}); rb.orders = clone(state.orders || []); rb.plans = clone(state.plans || {}); rb.splans = clone(state.splans || {}); commit(rb);
   });
 
   /* ---------- Boot ---------- */
@@ -2063,5 +2191,18 @@ button, .chk { font: inherit; }
 })();
 </script>
 
+<script>
+(function () {
+  var COL = { dark: '#07090a', light: '#ffffff', cream: '#efe6d0' };
+  function set(t, save) {
+    document.documentElement.setAttribute('data-theme', t);
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', COL[t]);
+    Array.prototype.forEach.call(document.querySelectorAll('#themes button'), function (b) { b.setAttribute('aria-pressed', b.dataset.t === t ? 'true' : 'false'); });
+    if (save) { try { localStorage.setItem('theme601', t); } catch (e) {} }
+  }
+  var cur = document.documentElement.getAttribute('data-theme'); set(COL[cur] ? cur : 'dark', false);
+  document.getElementById('themes').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) set(b.dataset.t, true); });
+})();
+</script>
 </body>
 </html>
