@@ -438,7 +438,9 @@ button, .chk { font: inherit; }
 .pplbox h3 { margin: 0 0 6px; font-size: 17px; }
 .pplband { margin: 14px 0 4px; font: 600 12px var(--font-code); color: var(--k-amber); letter-spacing: .04em; }
 .pplrow { display: flex; gap: 10px; align-items: center; padding: 8px 4px; border-top: 1px solid var(--line); cursor: pointer; font-size: 15px; }
-.pplrow input { width: 20px; height: 20px; accent-color: var(--k-green); }
+.pplrow input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--k-green); flex: none; }
+.pplrow .pplnm { flex: 1; min-width: 0; }
+.pplrow select { font: inherit; font-size: 13px; max-width: 46%; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; }
 .pplfoot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
 /* Quarter table: all 13 weeks fit on one screen */
 #grid_w { --label-w: 110px; --col-w: 58px; gap: 4px; }
@@ -878,6 +880,13 @@ button, .chk { font: inherit; }
     });
     d.stOrder = (Array.isArray(m.stOrder) ? m.stOrder : []).filter(function (id, i, a) { return typeof id === 'string' && d.people[id] && a.indexOf(id) === i; });
     if (!d.stOrder.length) delete d.stOrder;
+    d.place = {};
+    QIDS.concat(['d']).forEach(function (k) {
+      var src = m.place && m.place[k] && typeof m.place[k] === 'object' ? m.place[k] : null, out = {}, any = false;
+      if (!src) return;
+      Object.keys(src).forEach(function (id) { var b = parseInt(src[id], 10); if (d.people[id] && bIds.indexOf(b) >= 0 && b !== d.people[id].pri) { out[id] = b; any = true; } });
+      if (any) d.place[k] = out;
+    });
     d.hide = {};
     QIDS.concat(['d']).forEach(function (k) {
       var src = m.hide && Array.isArray(m.hide[k]) ? m.hide[k] : [], out = [];
@@ -989,6 +998,15 @@ button, .chk { font: inherit; }
   var cellEls = {};   // key -> list element (Sortable)
   var curView = 'w';
 
+  function bandIn(p, view) {
+    var pl = state && state.meta && state.meta.place, o = pl && pl[view === 'd' ? 'd' : state.meta.q];
+    return o && o[p.id] != null ? o[p.id] : p.pri;
+  }
+  function bandUsed(id) {
+    var m = state.meta, used = m.order.some(function (q) { return m.people[q].pri === id; });
+    Object.keys(m.place || {}).forEach(function (k) { Object.keys(m.place[k]).forEach(function (p) { if (m.place[k][p] === id && m.people[p]) used = true; }); });
+    return used;
+  }
   function buildGrid(view) {
     var grid = GRIDS[view], cols = VIEWCOLS[view];
     grid.style.setProperty('--n', cols.length);
@@ -998,7 +1016,7 @@ button, .chk { font: inherit; }
       var band = mk('div', 'band p' + (bi % 2 + 1), '<span data-edit="band" data-pri="' + pri + '" tabindex="0" role="button" title="คลิกเพื่อแก้ไขชื่อ"></span>');
       band.dataset.band = pri;
       grid.appendChild(band);
-      PEOPLE.filter(function (p) { return p.pri === pri; }).forEach(function (p) {
+      PEOPLE.filter(function (p) { return bandIn(p, view) === pri; }).forEach(function (p) {
         var lab = mk('div', 'lab', '<span class="nm"></span><span class="un"></span><span class="ct" data-ct="' + p.id + '"></span>');
         lab.dataset.edit = 'person'; lab.dataset.person = p.id; lab.tabIndex = 0; lab.setAttribute('role', 'button'); lab.title = 'คลิกเพื่อแก้ไขชื่อ';
         grid.appendChild(lab);
@@ -1070,7 +1088,7 @@ button, .chk { font: inherit; }
   function applyMeta() {
     var m = state.meta;
     syncPeople(m);
-    var sg = m.bands.map(function (b) { return 'b' + b.id; }).join(',') + '|' + m.order.map(function (id) { return id + ':' + m.people[id].pri; }).join(',');
+    var sg = m.bands.map(function (b) { return 'b' + b.id; }).join(',') + '|' + m.order.map(function (id) { return id + ':' + m.people[id].pri; }).join(',') + '|' + JSON.stringify([(m.place || {})[m.q] || 0, (m.place || {}).d || 0, m.q]);
     if (sg !== peopleSig) { peopleSig = sg; rebuildGrids(); }
     COLS.forEach(function (w) { var x = m.cols[w.key]; w.t = x.t; });
     applyDates(m.start, m.dstart);
@@ -1145,7 +1163,6 @@ button, .chk { font: inherit; }
       PEOPLE.forEach(function (p) { if (!hiddenIn(p.id, v)) vis[p.pri] = 1; });
       g.querySelectorAll('.lab[data-person]').forEach(function (l) { l.classList.toggle('hid', hiddenIn(l.dataset.person, v)); });
       g.querySelectorAll('.cell[data-person]').forEach(function (c) { c.parentNode.classList.toggle('hid', hiddenIn(c.dataset.person, v)); });
-      g.querySelectorAll('.band[data-band]').forEach(function (b) { b.classList.toggle('hid', !vis[b.dataset.band]); });
     });
     pickLabel();
   }
@@ -1163,20 +1180,27 @@ button, .chk { font: inherit; }
     if (cur.length) h[k] = cur; else delete h[k];
     next.meta.hide = h; commit(next); drawPeople();
   }
+  function setPlace(pid, band) {
+    var v = curView === 'd' ? 'd' : 'w', k = v === 'd' ? 'd' : state.meta.q;
+    var next = clone(state), pl = next.meta.place || {}, o = pl[k] || {};
+    if (band === next.meta.people[pid].pri) delete o[pid]; else o[pid] = band;
+    if (Object.keys(o).length) pl[k] = o; else delete pl[k];
+    next.meta.place = pl; commit(next); drawPeople();
+  }
   function drawPeople() {
     if (!pplEl) return;
     var v = curView === 'd' ? 'd' : 'w', box = pplEl.querySelector('.pplbox');
     box.innerHTML = '';
     box.appendChild(mk('h3', '', '')).textContent = 'เลือกคนที่แสดงใน' + (v === 'd' ? ' 2 สัปดาห์' : 'ไตรมาส ' + state.meta.q.slice(1));
     var hint = mk('p', 'hint', ''); hint.textContent = 'ติ๊กออกคนที่ฝึกเสร็จแล้ว หรือไม่ต้องการวางแผนในตารางนี้ ข้อมูลของคนนั้นไม่หาย และตารางอื่นไม่เปลี่ยน'; box.appendChild(hint);
-    state.meta.bands.forEach(function (bd) {
-      var ps = PEOPLE.filter(function (p) { return p.pri === bd.id; }); if (!ps.length) return;
-      var t = mk('div', 'pplband', ''); t.textContent = bd.name; box.appendChild(t);
-      ps.forEach(function (p) {
-        var lb = mk('label', 'pplrow', ''), cb = document.createElement('input'), sp = document.createElement('span');
-        cb.type = 'checkbox'; cb.checked = !hiddenIn(p.id, v); cb.dataset.pid = p.id; cb.disabled = readOnly;
-        sp.textContent = p.name + (p.unit ? ' · ' + p.unit : ''); lb.appendChild(cb); lb.appendChild(sp); box.appendChild(lb);
-      });
+    var t = mk('div', 'pplband', ''); t.textContent = 'ทุกคนจากหน้าสถานะแต่ละหลักสูตร · เลือกแถบที่จะให้อยู่ในตารางนี้'; box.appendChild(t);
+    PEOPLE.forEach(function (p) {
+      var lb = mk('label', 'pplrow', ''), cb = document.createElement('input'), sp = document.createElement('span'), sel = document.createElement('select');
+      cb.type = 'checkbox'; cb.checked = !hiddenIn(p.id, v); cb.dataset.pid = p.id; cb.disabled = readOnly;
+      sp.textContent = p.name + (p.unit ? ' · ' + p.unit : ''); sp.className = 'pplnm';
+      sel.dataset.bsel = p.id; sel.disabled = readOnly || !cb.checked; sel.setAttribute('aria-label', 'แถบของ ' + p.name);
+      state.meta.bands.forEach(function (bd) { var op = document.createElement('option'); op.value = bd.id; op.textContent = bd.name; if (bd.id === bandIn(p, v)) op.selected = true; sel.appendChild(op); });
+      lb.appendChild(cb); lb.appendChild(sp); lb.appendChild(sel); box.appendChild(lb);
     });
     var ft = mk('div', 'pplfoot', '');
     [['เลือกทั้งหมด', 'all'], ['ไม่เลือกเลย', 'none'], ['ปิด', 'close']].forEach(function (x) {
@@ -1198,7 +1222,9 @@ button, .chk { font: inherit; }
       }
     });
     pplEl.addEventListener('change', function (ev) {
-      var cb = ev.target; if (cb.dataset && cb.dataset.pid && !readOnly) setHide([cb.dataset.pid], !cb.checked);
+      var cb = ev.target;
+      if (cb.dataset && cb.dataset.bsel && !readOnly) { setPlace(cb.dataset.bsel, parseInt(cb.value, 10)); return; }
+      if (cb.dataset && cb.dataset.pid && !readOnly) setHide([cb.dataset.pid], !cb.checked);
     });
     drawPeople();
   }
@@ -1301,7 +1327,7 @@ button, .chk { font: inherit; }
     if (ev.target.closest && ev.target.closest('#picker, #editor')) return;
     if (Date.now() - lastDragEnd < 300) return;
     var ap = ev.target.closest && ev.target.closest('[data-addp]');
-    if (ap) { selectedId = null; refreshSel(); addPerson(parseInt(ap.dataset.addp, 10)); return; }
+    if (ap) { selectedId = null; refreshSel(); addPerson(parseInt(ap.dataset.addp, 10), ap.closest('.grid') ? ap.closest('.grid').dataset.view : null); return; }
     var ab = ev.target.closest && ev.target.closest('[data-addband]');
     if (ab) { selectedId = null; refreshSel(); addBand(); return; }
     var ee = ev.target.closest && ev.target.closest('[data-edit]');
@@ -1560,19 +1586,24 @@ button, .chk { font: inherit; }
     return hit ? hit.key : guessSyl(unit);
   }
   var SYL_HINT = 'หลักสูตร (ฝคบ. / ฝนบ.1 / ฝฟ. / ฝพ. / ฝป.)';
-  function addPerson(pri) {
+  function addPerson(pri, fromView) {
     if (readOnly) return;
     if (PEOPLE.length >= MAX_PEOPLE) { setStatus('เพิ่มคนได้สูงสุด ' + MAX_PEOPLE + ' คน', 'warn'); return; }
-    openEditor('เพิ่มคนใน ' + bandName(pri), [{ label: 'ชื่อ', val: '' }, { label: 'สังกัด หรือหมายเหตุ (เว้นว่างได้)', val: '' }, { label: SYL_HINT + ' เว้นว่างให้ระบบเดาจากสังกัด', val: '' }], function (v) {
+    openEditor('เพิ่มคน', [{ label: 'ชื่อ', val: '' }, { label: 'สังกัด หรือหมายเหตุ (เว้นว่างได้)', val: '' }], function (v) {
       if (!v[0]) return;
       var next = clone(state), m = next.meta;
       var id = ('u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)).slice(0, 12);
-      m.people[id] = { name: v[0], unit: v[1], pri: pri, syl: sylFromText(v[2], v[1]), x: 0, h: [], ln: {} };
+      m.people[id] = { name: v[0], unit: v[1], pri: pri, syl: sylFromText('', v[1]), x: 0, h: [], ln: {} };
       var at = -1, bi = m.bands.map(function (b) { return b.id; }).indexOf(pri);
       m.order.forEach(function (q, i) { if (m.bands.map(function (b) { return b.id; }).indexOf(m.people[q].pri) <= bi) at = i; });
       m.order.splice(at + 1, 0, id);
       COLS.forEach(function (c) { next.cells[id + '_' + c.key] = []; });
       next.status[id] = {};
+      if (fromView) {
+        var cur = fromView === 'd' ? 'd' : m.q, hd = m.hide || {};
+        QIDS.concat(['d']).forEach(function (k) { if (k !== cur) { hd[k] = (hd[k] || []).concat([id]); } });
+        m.hide = hd;
+      }
       commit(next);
     }, null);
   }
@@ -1588,7 +1619,7 @@ button, .chk { font: inherit; }
   }
   function removeBand(id) {
     if (readOnly) return;
-    if (state.meta.order.some(function (q) { return state.meta.people[q].pri === id; })) { setStatus('ลบแถบไม่ได้ เพราะยังมีคนอยู่ ย้ายหรือลบคนออกก่อน', 'warn'); return; }
+    if (bandUsed(id)) { setStatus('ลบแถบไม่ได้ เพราะยังมีคนอยู่ ย้ายหรือลบคนออกก่อน', 'warn'); return; }
     if (BANDS.length <= 1) return;
     editMeta(function (mm) { mm.bands = mm.bands.filter(function (b) { return b.id !== id; }); });
     setStatus('ลบแถบแล้ว กดย้อนกลับได้', 'warn');
@@ -1619,7 +1650,7 @@ button, .chk { font: inherit; }
       }, el, PEOPLE.length > 1 ? function () { removePerson(id); } : null);
     } else if (kind === 'band') {
       var k = +el.dataset.pri;
-      var empty = !m.order.some(function (q) { return m.people[q].pri === k; });
+      var empty = !bandUsed(k);
       openEditor('แก้ไขชื่อแถบ', [{ label: 'ชื่อ', val: bandName(k), max: 24 }], function (v) {
         if (!v[0]) return; editMeta(function (mm) { mm.bands.forEach(function (b) { if (b.id === k) b.name = v[0]; }); });
       }, el, (empty && m.bands.length > 1) ? function () { removeBand(k); } : null, 'ลบแถบนี้');
@@ -1714,9 +1745,7 @@ button, .chk { font: inherit; }
     });
     updateStatusFoot();
     var add = $('#stAdd'); add.innerHTML = '';
-    state.meta.bands.forEach(function (b) {
-      var bt = mk('button', 'addp'); bt.type = 'button'; bt.dataset.addp = b.id; bt.textContent = '+ เพิ่มคนใน ' + b.name; add.appendChild(bt);
-    });
+    if (!readOnly && state.meta.bands.length) { var np = mk('button', 'addp'); np.type = 'button'; np.dataset.addp = state.meta.bands[0].id; np.textContent = '+ เพิ่มคน'; add.appendChild(np); }
     if (!readOnly) { var ab = mk('button', 'addp'); ab.type = 'button'; ab.id = 'stAuto'; ab.textContent = 'เรียงอัตโนมัติใหม่ (ผ่านแล้ว → % → ยศ)'; add.appendChild(ab); }
     if (!readOnly) { var cb = mk('button', 'addp stclear'); cb.type = 'button'; cb.id = 'stClear'; cb.textContent = 'ล้างสถานะทั้งหมด'; add.appendChild(cb); }
   }
