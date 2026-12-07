@@ -1,10 +1,18 @@
 <!doctype html>
-<html lang="th">
+<html lang="th" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Timeline วางแผนการฝึก นบ.ฝูง.601</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#07090a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="601 Training">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
@@ -250,6 +258,195 @@ button, .chk { font: inherit; }
 .gate-box input { width: 100%; box-sizing: border-box; padding: 10px 12px; font-size: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--well); color: var(--ink); margin-bottom: 10px; }
 .gate-box .btn { width: 100%; padding: 10px 12px; font-size: 15px; }
 .gate-err { min-height: 18px; margin-top: 8px; font-size: 12.5px; color: var(--accent-ink); }
+
+/* Dashboard */
+.dash { display: grid; gap: 14px; }
+.dhero { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; gap: 14px 24px; align-items: end; padding: 22px 24px; border-radius: 18px; color: #eaf1ff;
+  background: radial-gradient(120% 140% at 90% 0%, #2c5aa8 0%, rgba(44, 90, 168, 0) 55%), linear-gradient(135deg, #0a1730 0%, #12294f 60%, #1b3a6b 100%); box-shadow: var(--shadow); }
+.dhero::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 44px); pointer-events: none; }
+.dplane { position: absolute; right: -10px; top: -14px; width: 260px; color: #fff; opacity: .13; transform: rotate(-8deg); pointer-events: none; }
+.dtitle { position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; }
+.dring { flex: none; width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#6fd3a0 var(--p, 0%), rgba(255,255,255,.16) 0); position: relative; }
+.dring::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: #0f2447; }
+.dring b { position: relative; font: 700 17px var(--font-code); color: #fff; }
+.dtitle small { display: block; font-family: var(--font-code); font-size: 12px; letter-spacing: .14em; color: #9fb8e6; text-transform: uppercase; }
+.dtitle h2 { margin: 4px 0 0; font-size: 26px; line-height: 1.2; font-weight: 700; color: #fff; }
+.dq { position: relative; z-index: 1; display: grid; gap: 8px; justify-items: end; }
+.dqrow { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.dqn { width: 28px; height: 28px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
+.dqchips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.dqc { font: inherit; display: grid; text-align: left; padding: 6px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.07); color: #dbe7ff; cursor: pointer; }
+.dqc b { font-size: 13px; } .dqc small { font-size: 11px; opacity: .8; }
+.dqc[aria-selected="true"] { background: #fff; color: #0a1730; border-color: #fff; }
+.dkpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kp { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; border-left: 5px solid var(--line); }
+.kp b { display: block; font-size: 28px; line-height: 1.1; font-family: var(--font-code); }
+.kp span { font-size: 12px; color: var(--ink-2); }
+.k-all { border-left-color: #2f6fe4; } .k-day { border-left-color: #5b8def; } .k-night { border-left-color: #1c2333; }
+.k-chk { border-left-color: #f08a24; } .k-plan { border-left-color: #8a7bd1; } .k-pct { border-left-color: #2e9a62; } .k-pass { border-left-color: #1f9d55; }
+.dband { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.dbh { display: flex; justify-content: space-between; align-items: center; padding: 9px 16px; font-size: 14px; background: linear-gradient(90deg, var(--accent-soft), transparent); color: var(--accent-ink); }
+.db1 .dbh { background: linear-gradient(90deg, var(--p2-soft), transparent); color: var(--p2-ink); }
+.db2 .dbh { background: linear-gradient(90deg, #dbe9f8, transparent); color: #1b4272; }
+.db3 .dbh { background: linear-gradient(90deg, #dcefe3, transparent); color: #1d5a37; }
+.dbh span { font-size: 12px; opacity: .8; }
+.drow { display: grid; grid-template-columns: 220px 1fr 170px; gap: 14px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--line); }
+.dwho { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.dav { flex: none; width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; font-weight: 700; color: #fff; background: linear-gradient(135deg, #2c5aa8, #12294f); }
+.dnm { min-width: 0; } .dnm b { display: block; font-size: 14px; } .dnm small { color: var(--ink-2); font-size: 12px; }
+.dpucks { display: flex; flex-wrap: wrap; gap: 6px; }
+.puck { width: 34px; height: 34px; border-radius: 999px; padding: 0; font: 600 11px var(--font-code); cursor: pointer; color: var(--ink-2); background: var(--well); border: 1.5px solid var(--line); transition: transform .12s; }
+.puck:hover { transform: scale(1.1); }
+.puck.plan { border: 1.5px dashed #e0561a; color: #8a330a; background: #fff6f0; }
+.puck.on { color: #fff; border-color: transparent; box-shadow: 0 2px 4px rgba(15,27,45,.35), inset 0 -3px 5px rgba(0,0,0,.22); }
+.puck.on.pk-day { background: radial-gradient(circle at 32% 28%, #8db6ff 0%, #2f6fe4 55%, #1b4cb0 100%); }
+.puck.on.pk-night { background: radial-gradient(circle at 32% 28%, #5d667c 0%, #1c2333 60%, #0b0f1a 100%); }
+.puck.on.pk-check { background: radial-gradient(circle at 32% 28%, #ffc383 0%, #f08a24 55%, #c2620a 100%); }
+.puck.on.pk-fam { background: radial-gradient(circle at 32% 28%, #cbb9f5 0%, #7d5fd1 60%, #4f3a9c 100%); }
+.puck.pk-check:not(.on) { border-color: #e7b58a; } 
+.dprog { font-size: 12px; color: var(--ink-2); }
+.dbar { height: 8px; border-radius: 999px; background: var(--well); border: 1px solid var(--line); overflow: hidden; margin-bottom: 4px; }
+.dbar i { display: block; height: 100%; background: linear-gradient(90deg, #2f6fe4, #2e9a62); }
+.dempty { margin: 0; padding: 14px 16px; color: var(--ink-2); font-size: 13px; }
+.bar.slim #undo, .bar.slim #setdates, .bar.slim #reset, .bar.slim .chk { display: none; }
+@media (max-width: 860px) {
+  .dhero { grid-template-columns: 1fr; } .dq { justify-items: start; } .dqchips { justify-content: flex-start; }
+  .drow { grid-template-columns: 1fr; gap: 8px; }
+}
+
+.dbh b[data-edit]:hover { text-decoration: underline dotted; text-underline-offset: 3px; }
+.dbh .addp { margin-left: 10px; padding: 3px 12px; font: inherit; font-size: 12px; font-weight: 600; color: inherit; background: rgba(255,255,255,.6); border: 1px dashed currentColor; border-radius: 999px; cursor: pointer; }
+.dbh span { margin-left: auto; }
+.dnm[data-edit]:hover b { text-decoration: underline dotted; text-underline-offset: 3px; }
+.xbtn { height: 34px; padding: 0 10px; border-radius: 999px; font: 600 11px var(--font-body); color: var(--ink-2); background: transparent; border: 1px dashed var(--line); cursor: pointer; }
+.xbtn:hover { color: var(--ink); border-color: var(--ink-2); }
+.puck.pk-x:not(.on) { border-style: dotted; }
+.puck.named { width: auto; min-width: 34px; padding: 0 10px; font-family: var(--font-body); font-size: 12px; }
+.dpass { margin-top: 6px; padding: 3px 10px; font: 600 11px var(--font-body); border-radius: 999px; cursor: pointer; color: var(--ink-2); background: transparent; border: 1px solid var(--line); }
+.dpass[aria-pressed="true"] { color: #fff; background: linear-gradient(135deg, #2e9a62, #1f7a4a); border-color: transparent; }
+.drow.passed { background: linear-gradient(90deg, rgba(46,154,98,.10), transparent 40%); }
+.drow.passed .dav { background: linear-gradient(135deg, #2e9a62, #1f7a4a); }
+.dfoot { display: flex; }
+.dfoot .addp { padding: 6px 16px; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink-2); background: var(--surface); border: 1px dashed var(--line); border-radius: 999px; cursor: pointer; }
+.head[hidden] { display: none; }
+
+/* Cockpit theme */
+:root[data-theme="dark"] {
+  --bg: #07090a; --surface: #0c110f; --well: #111915; --ink: #d8e2dc; --ink-2: #8fa197; --line: #1f2d26;
+  --accent: #ffb000; --accent-soft: #2a2108; --accent-ink: #ffd36b; --p2-soft: #101a16; --p2-ink: #9fc9b2;
+  --day-bg: #11284a; --day-fg: #bcd5ff; --day-line: #24467d;
+  --night-bg: #2a3140; --night-fg: #e6ebf5;
+  --check-bg: #14392a; --check-fg: #aef0cb; --check-line: #27694a;
+}
+.dhero { background: #0a100d; border: 1px solid #1f2d26; box-shadow: none; color: #d8e2dc; }
+.dhero::after { background: repeating-linear-gradient(0deg, rgba(61,220,132,.04) 0 1px, transparent 1px 4px); }
+.dtitle small { color: #ffb000; }
+.dtitle h2 { color: #e8f2ec; font-family: var(--font-code); font-size: 20px; letter-spacing: .03em; }
+.ddate { position: relative; z-index: 1; font-family: var(--font-code); font-size: 13px; color: #3ddc84; align-self: center; }
+.dhero { grid-template-columns: 1fr auto; align-items: center; }
+.kp { background: #0a100d; border-color: #1f2d26; border-left-width: 3px; }
+.kp b { color: #ffb000; } .k-day b, .k-pass b { color: #3ddc84; } .k-night b { color: #8fb4ff; } .k-chk b { color: #ffb000; } .k-plan b { color: #b9a6ff; } .k-all b { color: #e8f2ec; } .k-pct b { color: #3ddc84; }
+.k-all { border-left-color: #e8f2ec; } .k-day { border-left-color: #3ddc84; } .k-night { border-left-color: #8fb4ff; } .k-chk { border-left-color: #ffb000; } .k-plan { border-left-color: #b9a6ff; } .k-pass { border-left-color: #3ddc84; } .k-pct { border-left-color: #3ddc84; }
+.dband { background: #0a100d; border-color: #1f2d26; }
+.dbh, .db1 .dbh, .db2 .dbh, .db3 .dbh { background: #0e1612; color: #ffb000; font-family: var(--font-code); letter-spacing: .02em; border-bottom: 1px solid #1f2d26; }
+.dbh .addp { background: transparent; color: #ffb000; border-color: #6b4f00; }
+.drow { border-top-color: #17231d; }
+.dav { background: #14261d; color: #3ddc84; border: 1px solid #2a4a3a; }
+.drow.passed { background: linear-gradient(90deg, rgba(61,220,132,.10), transparent 40%); }
+.drow.passed .dav { background: #3ddc84; color: #04120a; }
+.puck { background: #0e1511; border: 1px solid #2a3a32; color: #7d8f86; }
+.puck.plan { background: #1a1503; border: 1px dashed #ffb000; color: #ffb000; }
+.puck.pk-check:not(.on) { border-color: #7a5a00; }
+.puck.on { color: #04120a; box-shadow: none; border-color: transparent; }
+.puck.on.pk-day { background: #3ddc84; }
+.puck.on.pk-night { background: #8fb4ff; }
+.puck.on.pk-check { background: #ffb000; }
+.puck.on.pk-fam { background: #b9a6ff; }
+.puck.gone { opacity: .45; border-style: dotted; text-decoration: line-through; }
+.puck.edt { border-color: #ff5d5d; color: #ff9a9a; position: relative; }
+.puck.edt::after { content: '×'; position: absolute; top: -6px; right: -4px; width: 14px; height: 14px; border-radius: 50%; background: #ff5d5d; color: #000; font: 700 11px/14px var(--font-body); text-align: center; }
+.xbtn { border-color: #2a3a32; color: #8fa197; } .xbtn.act { color: #ff9a9a; border-color: #ff5d5d; }
+.dbar { background: #0e1511; border-color: #1f2d26; } .dbar i { background: #3ddc84; }
+.dpass { border-color: #2a3a32; color: #8fa197; } .dpass[aria-pressed="true"] { background: #3ddc84; color: #04120a; }
+.dfoot .addp { background: transparent; color: #ffb000; border-color: #6b4f00; }
+.stadd { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.stadd .addp { padding: 6px 14px; font: inherit; font-size: 13px; font-weight: 600; color: #ffb000; background: transparent; border: 1px dashed #6b4f00; border-radius: 999px; cursor: pointer; }
+.stpucks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.stpucks .puck { width: 28px; height: 28px; font-size: 10px; }
+.stcap { display: block; margin-top: 8px; font-size: 11px; color: var(--ink-2); }
+.sttable td.own { outline: 1px solid #2a4a3a; }
+@media (max-width: 860px) { .dhero { grid-template-columns: 1fr; } }
+.dprog span { display: block; }
+.dprog .dpass { display: block; }
+
+/* Orders + status */
+.sttable td.stsyl { font-weight: 600; color: #ffb000; font-family: var(--font-code); }
+.sttable td.own .stpucks { margin: 0; }
+.otool { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.otool .addp { padding: 7px 16px; font: inherit; font-size: 13px; font-weight: 600; color: #ffb000; background: transparent; border: 1px dashed #6b4f00; border-radius: 999px; cursor: pointer; }
+.ofil { font-size: 13px; color: var(--ink-2); } .ofil select { font: inherit; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
+.otable { width: 100%; border-collapse: collapse; min-width: 980px; }
+.otable th { text-align: left; font-size: 12px; font-weight: 600; color: var(--ink-2); padding: 8px 10px; border-bottom: 1px solid #2a4a3a; }
+.otable td { padding: 10px; vertical-align: top; border-bottom: 1px solid #17231d; font-size: 13px; }
+.otable .ono { font-family: var(--font-code); color: #ffb000; white-space: nowrap; }
+.otable .otitle b { display: block; font-size: 14px; } .otable .otitle small { display: block; color: var(--ink-2); font-size: 12px; margin-top: 2px; max-width: 320px; }
+.otable .otl { min-width: 150px; } .otable .otl small, .otable .oprog small { display: block; color: var(--ink-2); font-size: 11px; margin-top: 3px; font-family: var(--font-code); }
+.otable .oprog { min-width: 120px; }
+.obar { height: 6px; border-radius: 999px; background: #0e1511; border: 1px solid #1f2d26; overflow: hidden; } .obar i { display: block; height: 100%; background: #8fb4ff; }
+.orow.late .obar i { background: #ff5d5d; } .orow.late .otl small { color: #ff9a9a; }
+.otable select { font: inherit; font-size: 12.5px; background: var(--well); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; }
+.otable select[data-s="doing"] { color: #3ddc84; border-color: #2a6a4a; } .otable select[data-s="done"] { background: #3ddc84; color: #04120a; }
+.otable select[data-s="wait"] { color: #ffb000; border-color: #6b4f00; } .otable select[data-s="cancel"], .otable select[data-s="hold"] { color: var(--ink-2); }
+.oact { white-space: nowrap; } .oact .xbtn { margin-right: 4px; height: 28px; padding: 0 9px; border-style: solid; }
+.olog { background: #0a100d; padding: 8px 14px 12px 26px; }
+.olog ol { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid #2a4a3a; }
+.olog li { position: relative; padding: 3px 0 3px 12px; font-size: 13px; }
+.olog li::before { content: ''; position: absolute; left: -21px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; }
+.olog li b { font-family: var(--font-code); color: #3ddc84; font-size: 12px; margin-right: 10px; }
+.puck.named { white-space: nowrap; }
+#view_o { display: grid; gap: 12px; }
+.qbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 10px; }
+.qbar[hidden] { display: none; }
+.qlab { font: 600 12px var(--font-code); color: #ffb000; margin-right: 4px; }
+.qchip { font: inherit; display: grid; text-align: left; padding: 6px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.qchip b { font-size: 13px; } .qchip small { font-size: 11px; color: var(--ink-2); }
+.qchip[aria-pressed="true"] { background: #ffb000; border-color: #ffb000; color: #1a1200; } .qchip[aria-pressed="true"] small { color: #3b2a00; }
+
+/* Phone and tablet */
+.tabs, .qbar { -webkit-overflow-scrolling: touch; }
+@media (max-width: 760px) {
+  .vtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 8px 16px; margin: 0 -16px 10px; }
+  .vtabs::-webkit-scrollbar { display: none; }
+  .vtabs button { flex: none; white-space: nowrap; padding: 8px 14px; }
+  .qbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .qchip { flex: none; }
+  .head h1 { font-size: 22px; }
+  .dhero { padding: 16px; } .dtitle h2 { font-size: 16px; }
+  .kp b { font-size: 22px; }
+  .sttable, .sttable tbody, .sttable tfoot, .sttable tr, .sttable td, .sttable th, .otable, .otable tbody, .otable tr, .otable td { display: block; min-width: 0; width: 100%; }
+  .sttable thead, .otable thead { display: none; }
+  .sttable { border-spacing: 0; min-width: 0; } .otable { min-width: 0; }
+  .sttable tr, .otable tr.orow { background: var(--well); border: 1px solid var(--line); border-radius: 12px; padding: 8px; margin-bottom: 10px; }
+  .sttable td { background: transparent; padding: 4px 6px; }
+  .sttable td::before, .otable td::before { content: attr(data-l); display: block; font-size: 11px; color: var(--ink-2); margin-bottom: 2px; }
+  .sttable th.stname { min-width: 0; font-size: 15px; }
+  .sttable tfoot tr { border: 0; background: transparent; }
+  .otable td { border: 0; padding: 4px 6px; }
+  .otable tr.ologrow { display: block; margin: -4px 0 10px; } .otable tr.ologrow td { padding: 8px 12px; }
+  .otable tr.ologrow td::before { content: none; }
+  .otable .otitle small { max-width: none; }
+  .oact { white-space: normal; }
+  .stwrap { padding: 8px; overflow-x: visible; border: 0; background: transparent; }
+  .drow { padding: 12px; }
+  .puck { width: 38px; height: 38px; }
+  .hint { font-size: 12px; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .sttable { min-width: 0; }
+  .otable { min-width: 860px; }
+  .puck { width: 36px; height: 36px; }
+}
+@media (hover: none) { .card .rm { opacity: 1; pointer-events: auto; } }
 </style>
 </head>
 <body>
@@ -268,21 +465,37 @@ button, .chk { font: inherit; }
   </header>
 
   <nav class="vtabs" role="tablist" aria-label="มุมมองแผนการฝึก">
-    <button type="button" role="tab" id="tab_w" data-view="w" aria-selected="true">12 สัปดาห์ล่วงหน้า</button>
+    <button type="button" role="tab" id="tab_b" data-view="b" aria-selected="true">บอร์ดความก้าวหน้า</button>
+    <button type="button" role="tab" id="tab_w" data-view="w" aria-selected="false">ตารางรายไตรมาส 13 สัปดาห์</button>
     <button type="button" role="tab" id="tab_d" data-view="d" aria-selected="false">2 สัปดาห์ (จันทร์–ศุกร์ 10 วัน)</button>
     <button type="button" role="tab" id="tab_s" data-view="s" aria-selected="false">สถานะแต่ละหลักสูตร</button>
+    <button type="button" role="tab" id="tab_o" data-view="o" aria-selected="false">คำสั่งการ</button>
   </nav>
 
   <div class="bar">
     <label class="chk" for="lock"><input type="checkbox" id="lock"> ล็อกให้อยู่ในแถวของเจ้าของ</label>
     <button class="btn" id="undo" type="button" disabled>ย้อนกลับ</button>
+    <button class="btn" id="setdates" type="button">ตั้งวันที่ตาราง</button>
     <button class="btn" id="reset" type="button">คืนค่าตารางเดิม</button>
     <span class="status" id="status" role="status" aria-live="polite"></span>
     <button class="btn" id="logout" type="button" hidden>ออกจากระบบ</button>
   </div>
-  <p class="hint" id="hint">คลิกที่ชื่อคน ชื่อ Wave ชื่อสัปดาห์ หรือชื่อเดือน เพื่อแก้ไขข้อความได้เอง กดปุ่ม + ใต้แต่ละช่องเพื่อเพิ่มหรือลดเที่ยวบิน หรือชี้ที่การ์ดแล้วกดปุ่มลบ (บนจอสัมผัสให้แตะการ์ดก่อน) ลากการ์ดไปวางสัปดาห์หรือแถวอื่นได้ (บนจอสัมผัสให้แตะค้างเล็กน้อยก่อนลาก) หรือแตะการ์ดแล้วแตะช่องปลายทาง ใช้ลูกศรย้ายการ์ดที่โฟกัสอยู่ได้ ลากไปที่คลังด้านล่างเพื่อพักไว้ กดปุ่ม "+ เพิ่มคน" ที่แถบกลุ่มเพื่อเพิ่มรายชื่อ กด "+ เพิ่มแถบ" ด้านล่างรายชื่อเพื่อเพิ่มกลุ่มใหม่ (คลิกชื่อแถบเพื่อเปลี่ยนชื่อ หรือลบแถบที่ไม่มีคนอยู่) และกดที่ชื่อคนเพื่อแก้ไขหรือลบ</p>
+  <p class="hint" id="hint">คลิกที่ชื่อคน ชื่อแถบ หรือชื่อสัปดาห์ เพื่อแก้ไขข้อความได้เอง กดปุ่ม ตั้งวันที่ตาราง เพื่อเลื่อนวันที่ทั้งตาราง กดปุ่ม + ใต้แต่ละช่องเพื่อเพิ่มหรือลดเที่ยวบิน หรือชี้ที่การ์ดแล้วกดปุ่มลบ (บนจอสัมผัสให้แตะการ์ดก่อน) ลากการ์ดไปวางสัปดาห์หรือแถวอื่นได้ (บนจอสัมผัสให้แตะค้างเล็กน้อยก่อนลาก) หรือแตะการ์ดแล้วแตะช่องปลายทาง ใช้ลูกศรย้ายการ์ดที่โฟกัสอยู่ได้ ลากไปที่คลังด้านล่างเพื่อพักไว้ กดปุ่ม "+ เพิ่มคน" ที่แถบกลุ่มเพื่อเพิ่มรายชื่อ กด "+ เพิ่มแถบ" ด้านล่างรายชื่อเพื่อเพิ่มกลุ่มใหม่ (คลิกชื่อแถบเพื่อเปลี่ยนชื่อ หรือลบแถบที่ไม่มีคนอยู่) และกดที่ชื่อคนเพื่อแก้ไขหรือลบ</p>
 
-  <div class="board view" id="board_w"><div class="grid" id="grid_w" data-view="w"></div></div>
+  <section class="view dash" id="view_b" aria-label="บอร์ดความก้าวหน้าการฝึก">
+    <div class="dhero">
+      <div class="dtitle">
+        <div><small>601 SQN · C-130</small>
+        <h2>TRAINING STATUS · บอร์ดความก้าวหน้าการฝึก</h2></div>
+      </div>
+      <div class="ddate" id="dDate"></div>
+    </div>
+    <div class="dkpi" id="dKpi"></div>
+    <div id="dBoard"></div>
+    <p class="note">กดที่เม็ดแม่เหล็กเพื่อใส่หรือเอาออก กดชื่อคนเพื่อแก้ไข เปลี่ยนหลักสูตร หรือลบ กด + เที่ยว หรือ − เที่ยว เพื่อเพิ่มลดช่องเที่ยว กดปุ่มทำเครื่องหมายผ่านเมื่อจบหลักสูตร เม็ดที่มีเส้นประคือเที่ยวที่วางแผนไว้ในตารางแล้วแต่ยังไม่เสร็จ วันที่ที่บันทึกคือวันที่กด กด ลบเที่ยว เพื่อเลือกเที่ยวที่ไม่ต้องการ เที่ยวที่ถูกลบกดเพิ่มกลับได้</p>
+  </section>
+  <div class="qbar" id="qbar" hidden></div>
+  <div class="board view" id="board_w" hidden><div class="grid" id="grid_w" data-view="w"></div></div>
   <div class="board view" id="board_d" hidden><div class="grid" id="grid_d" data-view="d"></div></div>
   <section class="view" id="view_s" hidden aria-label="สถานะแต่ละหลักสูตร">
     <div class="stwrap">
@@ -292,7 +505,18 @@ button, .chk { font: inherit; }
         <tfoot id="stFoot"></tfoot>
       </table>
     </div>
-    <p class="note">ตั้งสถานะของแต่ละคนในแต่ละหลักสูตร และพิมพ์หมายเหตุสั้นๆ ได้ เช่น "ถึงเที่ยวที่ 5" ข้อมูลบันทึกอัตโนมัติและใช้ร่วมกับทุกคนที่มีสิทธิ์แก้ไข</p>
+    <div class="stadd" id="stAdd"></div>
+    <p class="note">แต่ละคนมีสถานะของหลักสูตรตัวเองหลักสูตรเดียว ตรงกับบอร์ดความก้าวหน้า เปลี่ยนหลักสูตรได้โดยกดที่ชื่อคน พิมพ์หมายเหตุสั้นๆ ได้ เช่น "ถึงเที่ยวที่ 5" ข้อมูลบันทึกอัตโนมัติและใช้ร่วมกับทุกคนที่มีสิทธิ์แก้ไข</p>
+  </section>
+
+  <section class="view orders" id="view_o" hidden aria-label="คำสั่งการ">
+    <div class="otool">
+      <button type="button" class="addp" id="oNew">+ คำสั่งการใหม่</button>
+      <label class="ofil">แสดง <select id="oFil"><option value="all">ทั้งหมด</option><option value="open">ยังไม่เสร็จ</option><option value="done">เสร็จแล้ว</option><option value="late">เลยกำหนด</option></select></label>
+    </div>
+    <div class="dkpi" id="oKpi"></div>
+    <div class="stwrap"><table class="otable"><thead><tr><th>เลขที่</th><th>ภารกิจ</th><th>ผู้สั่งการ</th><th>ผู้รับผิดชอบ</th><th>ไทม์ไลน์</th><th>สถานะ</th><th>ความก้าวหน้า</th><th></th></tr></thead><tbody id="oBody"></tbody></table></div>
+    <p class="note">คำสั่งการแต่ละรายการมีผู้สั่งการ ผู้รับผิดชอบ วันเริ่มและกำหนดเสร็จ กดอัปเดตเพื่อบันทึกความก้าวหน้าพร้อมข้อความ ระบบเก็บประวัติเป็นไทม์ไลน์ กดประวัติเพื่อดู</p>
   </section>
 
   <section class="park" id="parkSec" aria-labelledby="parkH">
@@ -357,7 +581,8 @@ button, .chk { font: inherit; }
     { n: 9, t: 'Week 9', m: 'ธ.ค.69', r: '21.12 – 25.12', s: [2026, 12, 21], e: [2026, 12, 25] },
     { n: 10, t: 'Week 10', m: 'ธ.ค.69', r: '28.12 – 01.01', s: [2026, 12, 28], e: [2027, 1, 1] },
     { n: 11, t: 'Week 11', m: 'ม.ค.70', r: '04.01 – 08.01', s: [2027, 1, 4],  e: [2027, 1, 8] },
-    { n: 12, t: 'Week 12', m: 'ม.ค.70', r: '11.01 – 15.01', s: [2027, 1, 11], e: [2027, 1, 15] }
+    { n: 12, t: 'Week 12', m: 'ม.ค.70', r: '11.01 – 15.01', s: [2027, 1, 11], e: [2027, 1, 15] },
+    { n: 13, t: 'Week 13', m: 'ม.ค.70', r: '18.01 – 22.01', s: [2027, 1, 18], e: [2027, 1, 22] }
   ];
   WEEKS.forEach(function (w) { w.key = String(w.n); w.view = 'w'; });
   // Two working weeks, Monday to Friday (dates can be edited on the page)
@@ -468,9 +693,9 @@ button, .chk { font: inherit; }
   var KINDS = { day: 1, night: 1, check: 1, reserve: 1, fam: 1, other: 1 };
   var CARDS = {};      // id -> card object (every card this page has seen)
   var SEEDMAP = {};
-  var BASE = { cells: {}, parked: [], meta: { people: {}, cols: {}, bands: [{ id: 1, name: 'Wave 1' }, { id: 2, name: 'Wave 2' }], order: [] }, status: {} };
+  var BASE = { cells: {}, parked: [], meta: { start: '2026-12-28', dstart: '2026-11-02', q: 'q2', fy: 2027, qs: { q2: '2026-12-28', q3: '2027-03-29', q4: '2027-06-28' }, people: {}, cols: {}, bands: [{ id: 1, name: 'Wave 1' }, { id: 2, name: 'Wave 2' }], order: [] }, status: {}, done: {}, orders: [], plans: {} };
   PEOPLE.forEach(function (p) {
-    BASE.meta.people[p.id] = { name: p.name, unit: p.unit, pri: p.pri, syl: p.syl };
+    BASE.meta.people[p.id] = { name: p.name, unit: p.unit, pri: p.pri, syl: p.syl, x: 0, h: [], ln: {} };
     BASE.meta.order.push(p.id);
     BASE.status[p.id] = {};
     COLS.forEach(function (c) { BASE.cells[p.id + '_' + c.key] = []; });
@@ -504,10 +729,63 @@ button, .chk { font: inherit; }
     s.parked.forEach(function (c) { CARDS[c.id] = c; });
   }
 
+  var TH_MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function isoOf(d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+  function parseIso(v) {
+    var x = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); if (!x) return null;
+    var d = new Date(+x[1], +x[2] - 1, +x[3]);
+    return (d.getFullYear() === +x[1] && d.getMonth() === +x[2] - 1 && d.getDate() === +x[3]) ? d : null;
+  }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function dmy(d) { return [d.getFullYear(), d.getMonth() + 1, d.getDate()]; }
+  function applyDates(start, dstart) {
+    var a = parseIso(start) || parseIso(BASE.meta.start), b = parseIso(dstart) || parseIso(BASE.meta.dstart);
+    WEEKS.forEach(function (w, i) {
+      var mo = addDays(a, i * 7), fr = addDays(mo, 4);
+      w.s = dmy(mo); w.e = dmy(fr); w.r = p2(mo.getDate()) + '.' + p2(mo.getMonth() + 1) + ' – ' + p2(fr.getDate()) + '.' + p2(fr.getMonth() + 1);
+      w.m = TH_MON[mo.getMonth()] + String((mo.getFullYear() + 543) % 100);
+    });
+    DAYS.forEach(function (c, i) {
+      var wk = Math.floor(i / 5), d = addDays(b, wk * 7 + (i % 5)), m1 = addDays(b, wk * 7), f = addDays(m1, 4);
+      c.s = dmy(d); c.e = dmy(d); c.r = p2(d.getDate()) + '.' + p2(d.getMonth() + 1);
+      c.m = 'สัปดาห์ ' + (wk + 1) + ' · ' + p2(m1.getDate()) + '–' + p2(f.getDate()) + ' ' + TH_MON[f.getMonth()];
+    });
+  }
+  var QIDS = ['q2', 'q3', 'q4'], QIDX = { q2: 1, q3: 2, q4: 3 };
+  function qDefault(fy, q) {
+    // fiscal year starts on the Monday of the week that holds 1 October; each quarter is 13 whole weeks, so no day falls between two quarters
+    var d = new Date(fy - 1, 9, 1);
+    return isoOf(addDays(d, -((d.getDay() + 6) % 7) + QIDX[q] * 91));
+  }
+  function qRangeText(start) {
+    var a = parseIso(start); if (!a) return '';
+    var z = addDays(a, 12 * 7 + 4);
+    return TH_MON[a.getMonth()] + '–' + TH_MON[z.getMonth()] + ' ' + String((z.getFullYear() + 543) % 100);
+  }
+  function legacyStart(m) {
+    // older data had no start date: read it back from the Week 1 label (e.g. "04.01 – 08.01" and "ม.ค.70")
+    var c = m.cols && m.cols['1']; if (!c || typeof c.r !== 'string' || typeof c.m !== 'string') return null;
+    var r = /^(\d{1,2})\.(\d{1,2})/.exec(c.r), y = /(\d{2})\s*$/.exec(c.m); if (!r || !y) return null;
+    var d = new Date(2500 + +y[1] - 543, +r[2] - 1, +r[1]); if (isNaN(d)) return null;
+    var back = (d.getDay() + 6) % 7; return isoOf(addDays(d, -back));
+  }
+  function normLn(o) {
+    var out = {}; if (!o || typeof o !== 'object') return out;
+    Object.keys(o).slice(0, 80).forEach(function (k) { if (k.length <= 40 && typeof o[k] === 'string' && o[k].trim()) out[k] = o[k].trim().slice(0, 12); });
+    return out;
+  }
   function normMeta(m) {
     var d = clone(BASE.meta);
     if (!m || typeof m !== 'object') return d;
     function t(v, def, n) { return typeof v === 'string' ? v.slice(0, n || 40) : def; }
+    var fy0 = parseInt(m.fy, 10); d.fy = (fy0 >= 2025 && fy0 <= 2100) ? fy0 : 2027;
+    var hadQ = QIDS.indexOf(m.q) >= 0;
+    d.q = hadQ ? m.q : 'q2';
+    d.qs = {};
+    QIDS.forEach(function (q) { d.qs[q] = (hadQ && m.qs && parseIso(m.qs[q])) ? m.qs[q] : qDefault(d.fy, q); });
+    d.start = d.qs[d.q];
+    d.dstart = parseIso(m.dstart) ? m.dstart : BASE.meta.dstart;
     var bl = [], seen = {};
     function addBand(id, name) {
       id = parseInt(id, 10);
@@ -536,7 +814,10 @@ button, .chk { font: inherit; }
           name: t(x.name, def ? def.name : '').trim() || (def ? def.name : 'คนใหม่'),
           unit: t(x.unit, def ? def.unit : ''),
           pri: (bIds.indexOf(x.pri) >= 0) ? x.pri : ((def && bIds.indexOf(def.pri) >= 0) ? def.pri : bIds[0]),
-          syl: SYL_BY_KEY[x.syl] ? x.syl : (def ? def.syl : 'nb1')
+          syl: SYL_BY_KEY[x.syl] ? x.syl : (def ? def.syl : 'nb1'),
+          x: Math.max(0, Math.min(30, parseInt(x.x, 10) || 0)),
+          ln: normLn(x.ln),
+          h: (Array.isArray(x.h) ? x.h : []).filter(function (k, i, a) { return typeof k === 'string' && k.length <= 40 && a.indexOf(k) === i; }).slice(0, 80)
         };
         order.push(id);
       });
@@ -572,11 +853,42 @@ button, .chk { font: inherit; }
   }
 
   // Accepts the current format (card objects) and the first version (card ids).
+  function normDone(d, ids) {
+    var out = {};
+    ids.forEach(function (pid) {
+      var src = d && d[pid]; if (!src || typeof src !== 'object') return;
+      var o = {}, any = false;
+      Object.keys(src).slice(0, 80).forEach(function (k) {
+        if (k.length <= 40 && typeof src[k] === 'string' && parseIso(src[k])) { o[k] = src[k]; any = true; }
+      });
+      if (any) out[pid] = o;
+    });
+    return out;
+  }
+  var ORD_ST = [['todo', 'ยังไม่เริ่ม'], ['doing', 'กำลังดำเนินการ'], ['wait', 'รอตรวจสอบ'], ['done', 'เสร็จแล้ว'], ['hold', 'ชะลอ'], ['cancel', 'ยกเลิก']];
+  var ORD_OK = {}; ORD_ST.forEach(function (o) { ORD_OK[o[0]] = 1; });
+  function normOrders(list) {
+    if (list && !Array.isArray(list) && typeof list === 'object') list = Object.keys(list).map(function (k) { return list[k]; });
+    if (!Array.isArray(list)) return [];
+    var out = [], seen = {};
+    function tx(v, n) { return typeof v === 'string' ? v.trim().slice(0, n) : ''; }
+    function dt(v) { return typeof v === 'string' && parseIso(v) ? v : ''; }
+    list.forEach(function (o) {
+      if (!o || typeof o !== 'object' || out.length >= 100) return;
+      var id = typeof o.id === 'string' && /^[a-z0-9]{1,12}$/i.test(o.id) ? o.id : null; if (!id || seen[id]) return; seen[id] = 1;
+      var log = (Array.isArray(o.log) ? o.log : (o.log && typeof o.log === 'object' ? Object.keys(o.log).map(function (k) { return o.log[k]; }) : [])).filter(function (l) { return l && dt(l.d); }).slice(-40).map(function (l) {
+        return { d: l.d, t: tx(l.t, 120), p: Math.max(0, Math.min(100, parseInt(l.p, 10) || 0)) };
+      });
+      out.push({ id: id, no: tx(o.no, 16), title: tx(o.title, 60) || 'คำสั่งการ', detail: tx(o.detail, 240), by: tx(o.by, 40), owner: tx(o.owner, 40),
+        start: dt(o.start), due: dt(o.due), s: ORD_OK[o.s] ? o.s : 'todo', pct: Math.max(0, Math.min(100, parseInt(o.pct, 10) || 0)), log: log });
+    });
+    return out;
+  }
   function normalize(s) {
     if (!s || typeof s !== 'object' || !s.cells) return null;
     var meta = normMeta(s.meta), ids = meta.order, idSet = {};
     ids.forEach(function (i) { idSet[i] = 1; });
-    var out = { cells: {}, parked: [], meta: meta, status: normStatus(s.status, ids) }, seen = {};
+    var out = { cells: {}, parked: [], meta: meta, status: normStatus(s.status, ids), done: normDone(s.done, ids), orders: normOrders(s.orders) }, seen = {};
     function take(x) {
       var c = null;
       if (typeof x === 'string') { c = SEEDMAP[x] ? clone(SEEDMAP[x]) : null; }
@@ -597,6 +909,20 @@ button, .chk { font: inherit; }
       });
     });
     (Array.isArray(s.parked) ? s.parked : []).forEach(function (x) { var c = take(x); if (c) out.parked.push(c); });
+    out.plans = {};
+    QIDS.forEach(function (q) {
+      var src = s.plans && s.plans[q] && typeof s.plans[q] === 'object' ? s.plans[q] : null; if (!src || q === meta.q) return;
+      var po = {};
+      ids.forEach(function (pid) {
+        COLS.forEach(function (col) {
+          if (col.view === 'd') return;
+          var k = pid + '_' + col.key, list = [];
+          (Array.isArray(src[k]) ? src[k] : []).forEach(function (x) { var c = take(x); if (c) list.push(c); });
+          if (list.length) po[k] = list;
+        });
+      });
+      if (Object.keys(po).length) out.plans[q] = po;
+    });
     register(out);
     return out;
   }
@@ -653,7 +979,7 @@ button, .chk { font: inherit; }
     months.forEach(function (m) {
       var d = mk('div', 'month'); d.textContent = m.m || '\u00a0';
       d.style.gridColumn = 'span ' + m.span;
-      d.dataset.edit = 'month'; d.dataset.cols = m.ns.join(','); d.tabIndex = 0; d.setAttribute('role', 'button'); d.title = 'คลิกเพื่อแก้ไขชื่อกลุ่ม';
+      
       grid.insertBefore(d, anchor);
     });
     var today = new Date(); today = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
@@ -674,7 +1000,7 @@ button, .chk { font: inherit; }
     m.bands.forEach(function (b) { BANDS.push({ id: b.id, name: b.name }); });
     Object.keys(PEOPLE_BY_ID).forEach(function (k) { delete PEOPLE_BY_ID[k]; });
     m.order.forEach(function (id) {
-      var x = m.people[id], q = { id: id, name: x.name, unit: x.unit, pri: x.pri, syl: x.syl };
+      var x = m.people[id], q = { id: id, name: x.name, unit: x.unit, pri: x.pri, syl: x.syl, x: x.x || 0, h: x.h || [], ln: x.ln || {} };
       PEOPLE.push(q); PEOPLE_BY_ID[id] = q;
     });
   }
@@ -689,7 +1015,9 @@ button, .chk { font: inherit; }
     syncPeople(m);
     var sg = m.bands.map(function (b) { return 'b' + b.id; }).join(',') + '|' + m.order.map(function (id) { return id + ':' + m.people[id].pri; }).join(',');
     if (sg !== peopleSig) { peopleSig = sg; rebuildGrids(); }
-    COLS.forEach(function (w) { var x = m.cols[w.key]; w.t = x.t; w.r = x.r; w.m = x.m; });
+    COLS.forEach(function (w) { var x = m.cols[w.key]; w.t = x.t; });
+    applyDates(m.start, m.dstart);
+    renderQbar();
     renderHead('w'); renderHead('d');
     document.querySelectorAll('.lab[data-person]').forEach(function (l) {
       var p = PEOPLE_BY_ID[l.dataset.person];
@@ -747,7 +1075,7 @@ button, .chk { font: inherit; }
     park.innerHTML = '';
     state.parked.forEach(function (card) { park.appendChild(cardEl(card)); });
     if (selectedId && !CARDS[selectedId]) selectedId = null;
-    relabel(); refreshSel(); updateTotals(); updateUndo();
+    relabel(); refreshSel(); updateTotals(); updateUndo(); renderDash(); renderOrders();
   }
 
   function weekTotals() {
@@ -792,7 +1120,7 @@ button, .chk { font: inherit; }
     scheduleSave();
   }
   function readDOM() {
-    var s = { cells: {}, parked: [], meta: state.meta, status: state.status };
+    var s = { cells: {}, parked: [], meta: state.meta, status: state.status, done: state.done, orders: state.orders, plans: state.plans };
     function ids(el) {
       return Array.prototype.map.call(el.querySelectorAll(':scope > .card'), function (x) { return CARDS[x.dataset.id]; }).filter(Boolean);
     }
@@ -1015,12 +1343,12 @@ button, .chk { font: inherit; }
     $('#edT').textContent = title;
     var box = $('#edFields'); box.innerHTML = '';
     fields.forEach(function (fd) {
-      var l = mk('label', 'edrow'), sp = mk('span'), inp = document.createElement('input');
-      sp.textContent = fd.label; inp.type = 'text'; inp.maxLength = fd.max || 40; inp.value = fd.val; inp.autocomplete = 'off';
+      var l = mk('label', 'edrow'), sp = mk('span'), inp = document.createElement(fd.area ? 'textarea' : 'input');
+      sp.textContent = fd.label; if (fd.area) inp.rows = 3; else inp.type = 'text'; inp.maxLength = fd.max || 40; inp.value = fd.val; inp.autocomplete = 'off';
       l.appendChild(sp); l.appendChild(inp); box.appendChild(l);
     });
     editorEl.hidden = false;
-    var first = box.querySelector('input'); first.focus(); first.select();
+    var first = box.querySelector('input, textarea'); first.focus(); first.select();
   }
   function closeEditor() {
     editorEl.hidden = true;
@@ -1028,7 +1356,7 @@ button, .chk { font: inherit; }
   }
   $('#edForm').addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var vals = Array.prototype.map.call($('#edFields').querySelectorAll('input'), function (i) { return i.value.trim(); });
+    var vals = Array.prototype.map.call($('#edFields').querySelectorAll('input, textarea'), function (i) { return i.value.trim(); });
     var cb = ed.onSave; closeEditor(); if (cb) cb(vals);
   });
   $('#edCancel').addEventListener('click', closeEditor);
@@ -1042,15 +1370,75 @@ button, .chk { font: inherit; }
     var b = (state.meta.bands || []).filter(function (x) { return x.id === id; })[0];
     return b ? b.name : '';
   }
+  function toBE(iso) { var d = parseIso(iso); return p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear(); }
+  function fromDMY(v) {
+    var x = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/.exec(v || ''); if (!x) return null;
+    var y = +x[3]; if (y > 2400) y -= 543;
+    var iso = y + '-' + p2(+x[2]) + '-' + p2(+x[1]); return parseIso(iso) ? iso : null;
+  }
+  function renderQbar() {
+    var bar = $('#qbar'); if (!bar || !state || !state.meta) return;
+    var m = state.meta; bar.innerHTML = '';
+    var lab = mk('span', 'qlab'); lab.textContent = 'ปีงบประมาณ ' + (m.fy + 543); bar.appendChild(lab);
+    QIDS.forEach(function (q) {
+      var b = mk('button', 'qchip'); b.type = 'button'; b.dataset.q = q; b.setAttribute('aria-pressed', m.q === q ? 'true' : 'false');
+      b.innerHTML = '<b></b><small></small>'; b.querySelector('b').textContent = 'ไตรมาส ' + q.slice(1);
+      b.querySelector('small').textContent = '13 สัปดาห์ (จ.–ศ.) · ' + qRangeText(m.qs[q]);
+      bar.appendChild(b);
+    });
+  }
+  function switchQuarter(q) {
+    if (readOnly || state.meta.q === q || QIDS.indexOf(q) < 0) return;
+    var next = clone(state), cur = next.meta.q, plans = next.plans || {}, keep = {}, mine = {};
+    Object.keys(next.cells).forEach(function (k) {
+      if (/_d\d+$/.test(k)) keep[k] = next.cells[k]; else if (next.cells[k].length) mine[k] = next.cells[k];
+    });
+    plans[cur] = mine; var incoming = plans[q] || {}; delete plans[q];
+    if (!Object.keys(mine).length) delete plans[cur];
+    var cells = keep;
+    next.meta.order.forEach(function (pid) {
+      COLS.forEach(function (col) { if (col.view === 'd') return; var k = pid + '_' + col.key; cells[k] = incoming[k] || []; });
+    });
+    next.cells = cells; next.plans = plans; next.meta.q = q; next.meta.start = next.meta.qs[q];
+    selectedId = null; commit(next);
+  }
+  $('#qbar').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.qchip') : null; if (b) switchQuarter(b.dataset.q);
+  });
+  function setDates() {
+    if (readOnly) return;
+    var m = state.meta;
+    openEditor('ตั้งวันที่ตาราง', [
+      { label: 'ปีงบประมาณ (พ.ศ.) ถ้าเปลี่ยน ระบบจะตั้งวันที่ทุกไตรมาสให้ใหม่', val: String(m.fy + 543), max: 4 },
+      { label: 'วันจันทร์ของ Week 1 ไตรมาส 2 (วัน/เดือน/ปี ค.ศ.)', val: toBE(m.qs.q2), max: 10 },
+      { label: 'วันจันทร์ของ Week 1 ไตรมาส 3', val: toBE(m.qs.q3), max: 10 },
+      { label: 'วันจันทร์ของ Week 1 ไตรมาส 4', val: toBE(m.qs.q4), max: 10 },
+      { label: 'วันจันทร์แรกของมุมมอง 2 สัปดาห์', val: toBE(m.dstart), max: 10 }], function (v) {
+      var fyIn = parseInt(v[0], 10), fy = fyIn > 2400 ? fyIn - 543 : fyIn, q2 = fromDMY(v[1]), q3 = fromDMY(v[2]), q4 = fromDMY(v[3]), b = fromDMY(v[4]);
+      if (!(fy >= 2025 && fy <= 2100) || !q2 || !q3 || !q4 || !b) { setStatus('รูปแบบไม่ถูกต้อง ปีเป็น พ.ศ. เช่น 2570 วันที่ใช้ วัน/เดือน/ปี เช่น 04/01/2027', 'warn'); return; }
+      editMeta(function (mm) {
+        if (fy !== mm.fy) { mm.fy = fy; QIDS.forEach(function (q) { mm.qs[q] = qDefault(fy, q); }); }
+        else { mm.qs.q2 = q2; mm.qs.q3 = q3; mm.qs.q4 = q4; }
+        mm.start = mm.qs[mm.q]; mm.dstart = b;
+      });
+    }, $('#setdates'));
+  }
+  $('#setdates').addEventListener('click', setDates);
   function editMeta(fn) { var next = clone(state); fn(next.meta); commit(next); }
+  function sylFromText(txt, unit) {
+    txt = (txt || '').replace(/\s/g, '');
+    var hit = SYLS.filter(function (g) { return g.name.replace(/\s/g, '') === txt; })[0];
+    return hit ? hit.key : guessSyl(unit);
+  }
+  var SYL_HINT = 'หลักสูตร (ฝคบ. / ฝนบ.1 / ฝฟ. / ฝพ. / ฝป.)';
   function addPerson(pri) {
     if (readOnly) return;
     if (PEOPLE.length >= MAX_PEOPLE) { setStatus('เพิ่มคนได้สูงสุด ' + MAX_PEOPLE + ' คน', 'warn'); return; }
-    openEditor('เพิ่มคนใน ' + bandName(pri), [{ label: 'ชื่อ', val: '' }, { label: 'สังกัด หรือหมายเหตุ (เว้นว่างได้)', val: '' }], function (v) {
+    openEditor('เพิ่มคนใน ' + bandName(pri), [{ label: 'ชื่อ', val: '' }, { label: 'สังกัด หรือหมายเหตุ (เว้นว่างได้)', val: '' }, { label: SYL_HINT + ' เว้นว่างให้ระบบเดาจากสังกัด', val: '' }], function (v) {
       if (!v[0]) return;
       var next = clone(state), m = next.meta;
       var id = ('u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)).slice(0, 12);
-      m.people[id] = { name: v[0], unit: v[1], pri: pri, syl: guessSyl(v[1]) };
+      m.people[id] = { name: v[0], unit: v[1], pri: pri, syl: sylFromText(v[2], v[1]), x: 0, h: [], ln: {} };
       var at = -1, bi = m.bands.map(function (b) { return b.id; }).indexOf(pri);
       m.order.forEach(function (q, i) { if (m.bands.map(function (b) { return b.id; }).indexOf(m.people[q].pri) <= bi) at = i; });
       m.order.splice(at + 1, 0, id);
@@ -1080,7 +1468,7 @@ button, .chk { font: inherit; }
     if (readOnly || PEOPLE.length <= 1) return;
     var next = clone(state), m = next.meta;
     m.order = m.order.filter(function (q) { return q !== id; });
-    delete m.people[id]; delete next.status[id];
+    delete m.people[id]; delete next.status[id]; if (next.done) delete next.done[id];
     Object.keys(next.cells).forEach(function (k) {
       var pid = k.split('_')[0];
       if (pid === id) { next.cells[k].forEach(function (c) { /* cards of the removed row go with it */ }); delete next.cells[k]; return; }
@@ -1095,9 +1483,10 @@ button, .chk { font: inherit; }
     var kind = el.dataset.edit, m = state.meta;
     if (kind === 'person') {
       var id = el.dataset.person, x = m.people[id];
-      openEditor('แก้ไขรายชื่อ', [{ label: 'ชื่อ', val: x.name }, { label: 'สังกัด หรือหมายเหตุ (เว้นว่างได้)', val: x.unit }], function (v) {
+      var sg0 = (SYLS.filter(function (g) { return g.key === x.syl; })[0] || {}).name || '';
+      openEditor('แก้ไขรายชื่อ', [{ label: 'ชื่อ', val: x.name }, { label: 'สังกัด หรือหมายเหตุ (เว้นว่างได้)', val: x.unit }, { label: SYL_HINT, val: sg0 }], function (v) {
         if (!v[0]) return;
-        editMeta(function (mm) { mm.people[id].name = v[0]; mm.people[id].unit = v[1]; });
+        editMeta(function (mm) { mm.people[id].name = v[0]; mm.people[id].unit = v[1]; mm.people[id].syl = sylFromText(v[2], v[1]); });
       }, el, PEOPLE.length > 1 ? function () { removePerson(id); } : null);
     } else if (kind === 'band') {
       var k = +el.dataset.pri;
@@ -1107,11 +1496,8 @@ button, .chk { font: inherit; }
       }, el, (empty && m.bands.length > 1) ? function () { removeBand(k); } : null, 'ลบแถบนี้');
     } else if (kind === 'week') {
       var n = el.dataset.week, w = m.cols[n], day = COL_BY_KEY[n].view === 'd';
-      openEditor(day ? 'แก้ไขวัน' : 'แก้ไขสัปดาห์', [
-        { label: day ? 'ชื่อวัน' : 'ชื่อสัปดาห์', val: w.t, max: 24 },
-        { label: day ? 'วันที่' : 'ช่วงวันที่', val: w.r, max: 30 },
-        { label: day ? 'ชื่อกลุ่มด้านบน (สัปดาห์)' : 'เดือนที่แสดงด้านบน', val: w.m, max: 40 }], function (v) {
-        editMeta(function (mm) { mm.cols[n].t = v[0]; mm.cols[n].r = v[1]; mm.cols[n].m = v[2]; });
+      openEditor(day ? 'แก้ไขชื่อวัน' : 'แก้ไขชื่อสัปดาห์', [{ label: day ? 'ชื่อวัน' : 'ชื่อสัปดาห์ (วันที่คำนวณจากปุ่ม ตั้งวันที่ตาราง)', val: w.t, max: 24 }], function (v) {
+        if (!v[0]) return; editMeta(function (mm) { mm.cols[n].t = v[0]; });
       }, el);
     } else if (kind === 'month') {
       var ns = el.dataset.cols.split(','), a = COL_BY_KEY[ns[0]], z = COL_BY_KEY[ns[ns.length - 1]];
@@ -1124,35 +1510,46 @@ button, .chk { font: inherit; }
   /* ---------- Course status table ---------- */
   function renderStatus() {
     var head = $('#stHead'), body = $('#stBody'), foot = $('#stFoot');
-    var h = '<tr><th></th>'; SYLS.forEach(function (g) { h += '<th scope="col">' + g.name + '</th>'; }); head.innerHTML = h + '</tr>';
+    head.innerHTML = '<tr><th>ชื่อ</th><th>หลักสูตร</th><th>สถานะ</th><th>หมายเหตุ</th><th>เที่ยว (กดเพื่อเลือก)</th></tr>';
     body.innerHTML = '';
     PEOPLE.forEach(function (p) {
+      var g = SYLS.filter(function (x) { return x.key === p.syl; })[0] || SYLS[0];
+      var cur = (state.status[p.id] && state.status[p.id][p.syl]) || { s: 'none', n: '' };
+      var dd = (state.done || {})[p.id] || {};
+      if (dd.PASS && cur.s !== 'pass') cur = { s: 'pass', n: cur.n };
       var tr = document.createElement('tr'), th = mk('th', 'stname', '<span class="nm"></span><small></small>');
       th.scope = 'row'; th.dataset.edit = 'person'; th.dataset.person = p.id; th.tabIndex = 0; th.setAttribute('role', 'button');
-      th.querySelector('.nm').textContent = p.name; th.querySelector('small').textContent = p.unit;
+      th.querySelector('.nm').textContent = p.name; th.querySelector('small').textContent = bandName(p.pri);
       tr.appendChild(th);
-      SYLS.forEach(function (g) {
-        var cur = (state.status[p.id] && state.status[p.id][g.key]) || { s: 'none', n: '' };
-        var td = document.createElement('td'), sel = document.createElement('select'), inp = document.createElement('input');
-        sel.dataset.p = p.id; sel.dataset.g = g.key; sel.dataset.s = cur.s; sel.disabled = readOnly;
-        sel.setAttribute('aria-label', p.name + ' ' + g.name + ' สถานะ');
-        STATUS_OPTS.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; if (o[0] === cur.s) op.selected = true; sel.appendChild(op); });
-        inp.type = 'text'; inp.maxLength = 24; inp.value = cur.n; inp.placeholder = 'หมายเหตุ เช่น ถึงเที่ยวที่ 5'; inp.dataset.p = p.id; inp.dataset.g = g.key; inp.disabled = readOnly;
-        inp.setAttribute('aria-label', p.name + ' ' + g.name + ' หมายเหตุ');
-        td.appendChild(sel); td.appendChild(inp); tr.appendChild(td);
-      });
+      var tg = document.createElement('td'); tg.className = 'stsyl'; tg.dataset.l = 'หลักสูตร'; tg.textContent = g.name; tr.appendChild(tg);
+      var ts = document.createElement('td'), sel = document.createElement('select'); ts.dataset.l = 'สถานะ';
+      sel.dataset.p = p.id; sel.dataset.g = p.syl; sel.dataset.s = cur.s; sel.disabled = readOnly;
+      sel.setAttribute('aria-label', p.name + ' สถานะ');
+      STATUS_OPTS.forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; if (o[0] === cur.s) op.selected = true; sel.appendChild(op); });
+      ts.appendChild(sel); tr.appendChild(ts);
+      var tn = document.createElement('td'), inp = document.createElement('input'); tn.dataset.l = 'หมายเหตุ';
+      inp.type = 'text'; inp.maxLength = 24; inp.value = cur.n; inp.placeholder = 'หมายเหตุ เช่น ถึงเที่ยวที่ 5'; inp.dataset.p = p.id; inp.dataset.g = p.syl; inp.disabled = readOnly;
+      inp.setAttribute('aria-label', p.name + ' หมายเหตุ'); tn.appendChild(inp); tr.appendChild(tn);
+      var tp = document.createElement('td'); tp.className = 'own'; tp.dataset.l = 'เที่ยว (กดเพื่อเลือก)';
+      var sp = mk('div', 'stpucks'), rr = makePucks(p, sp), cap = mk('small', 'stcap'); cap.textContent = rr.n + '/' + rr.tot + ' เที่ยว';
+      tp.appendChild(sp); tp.appendChild(cap); tr.appendChild(tp);
       body.appendChild(tr);
     });
-    foot.innerHTML = ''; updateStatusFoot();
+    updateStatusFoot();
+    var add = $('#stAdd'); add.innerHTML = '';
+    state.meta.bands.forEach(function (b) {
+      var bt = mk('button', 'addp'); bt.type = 'button'; bt.dataset.addp = b.id; bt.textContent = '+ เพิ่มคนใน ' + b.name; add.appendChild(bt);
+    });
   }
   function updateStatusFoot() {
     var foot = $('#stFoot'); foot.innerHTML = '';
-    var tr = document.createElement('tr'), th = document.createElement('th'); th.textContent = 'สรุป'; tr.appendChild(th);
-    SYLS.forEach(function (g) {
-      var c = { doing: 0, check: 0, pass: 0 };
-      PEOPLE.forEach(function (p) { var x = state.status[p.id] && state.status[p.id][g.key]; if (x && c[x.s] != null) c[x.s]++; });
-      var td = document.createElement('td'); td.textContent = 'ฝึก ' + c.doing + ' · รอ CHECK ' + c.check + ' · ผ่าน ' + c.pass; tr.appendChild(td);
+    var c = { doing: 0, check: 0, pass: 0 };
+    PEOPLE.forEach(function (p) {
+      var x = state.status[p.id] && state.status[p.id][p.syl], pa = ((state.done || {})[p.id] || {}).PASS;
+      var sv = pa ? 'pass' : x && x.s; if (c[sv] != null) c[sv]++;
     });
+    var tr = document.createElement('tr'), th = document.createElement('th'); th.textContent = 'สรุป'; tr.appendChild(th);
+    var td = document.createElement('td'); td.colSpan = 4; td.textContent = 'กำลังฝึก ' + c.doing + ' คน · รอ CHECK ' + c.check + ' คน · ผ่านแล้ว ' + c.pass + ' คน จากทั้งหมด ' + PEOPLE.length + ' คน'; tr.appendChild(td);
     foot.appendChild(tr);
   }
   function saveSyl(pid, key, patch) {
@@ -1162,7 +1559,12 @@ button, .chk { font: inherit; }
     if (patch.s != null) cur.s = patch.s;
     if (patch.n != null) cur.n = patch.n.slice(0, 24);
     if (cur.s === 'none' && !cur.n) delete next.status[pid][key]; else next.status[pid][key] = cur;
-    commit(next, true); updateStatusFoot();
+    if (patch.s != null && key === sylOf(pid)) {
+      next.done = next.done || {}; next.done[pid] = next.done[pid] || {};
+      if (cur.s === 'pass') next.done[pid].PASS = next.done[pid].PASS || isoOf(new Date()); else delete next.done[pid].PASS;
+      if (!Object.keys(next.done[pid]).length) delete next.done[pid];
+    }
+    commit(next, true); updateStatusFoot(); renderDash();
   }
   $('#stBody').addEventListener('change', function (ev) {
     var t = ev.target; if (!t.dataset || !t.dataset.p) return;
@@ -1170,14 +1572,270 @@ button, .chk { font: inherit; }
     else saveSyl(t.dataset.p, t.dataset.g, { n: t.value.trim() });
   });
 
+  /* ---------- Dashboard (training board) ---------- */
+  var dq = (function () {
+    var t = new Date(), m = t.getMonth() + 1, y = t.getFullYear();
+    return m >= 10 ? { fy: y + 1, q: 1 } : { fy: y, q: Math.floor((m - 1) / 3) + 2 };
+  })();
+  var Q_NAME = ['', 'ต.ค.–ธ.ค.', 'ม.ค.–มี.ค.', 'เม.ย.–มิ.ย.', 'ก.ค.–ก.ย.'];
+  function qRange(fy, q) {
+    var a = q === 1 ? [fy - 1, 10] : [fy, (q - 2) * 3 + 1];
+    var st = new Date(a[0], a[1] - 1, 1), en = new Date(a[0], a[1] + 2, 0);
+    return [isoOf(st), isoOf(en)];
+  }
+  function dKey(code) { return String(code).replace(/[.$#\[\]\/]/g, '_'); }
+  function lessonsOf(p, all) {
+    var g = SYLS.filter(function (x) { return x.key === p.syl; })[0] || SYLS[0];
+    var out = g.items.filter(function (it) { return it.kind !== 'reserve'; }).map(function (it) { return { code: it.code, tag: it.tag, kind: it.kind }; });
+    var lnm = p.ln || {};
+    for (var i = 1; i <= (p.x || 0); i++) out.push({ code: 'x' + i, tag: '', kind: 'day', extra: i });
+    var hid = p.h || [];
+    out.forEach(function (it) { it.hidden = hid.indexOf(dKey(it.code)) >= 0; it.name = lnm[dKey(it.code)] || ''; });
+    return all ? out : out.filter(function (it) { return !it.hidden; });
+  }
+  function shortCode(code) { var i = code.lastIndexOf('.'); return i >= 0 ? code.slice(i + 1) : code; }
+  function plannedKeys(pid) {
+    var set = {};
+    WEEKS.forEach(function (w) {
+      (state.cells[pid + '_' + w.key] || []).forEach(function (c) { if (!c.pre && c.kind !== 'reserve') set[dKey(c.code)] = 1; });
+    });
+    return set;
+  }
+  var editRows = {};
+  function sylOf(pid) { return (PEOPLE_BY_ID[pid] || {}).syl; }
+  function makePucks(p, box, small) {
+    var ls = lessonsOf(p, true), d = (state.done || {})[p.id] || {}, pl = plannedKeys(p.id), edit = !!editRows[p.id], n = 0, tot = 0;
+    ls.forEach(function (it) {
+      var k = dKey(it.code), on = !!d[k];
+      if (it.hidden && !edit) return;
+      if (!it.hidden) { tot++; if (on) n++; }
+      var pk = mk('button', 'puck pk-' + it.kind + (on && !it.hidden ? ' on' : '') + (!on && !it.hidden && pl[k] ? ' plan' : '') + (it.hidden ? ' gone' : '') + (edit && !it.hidden ? ' edt' : '') + (it.extra ? ' pk-x' : '') + (it.name ? ' named' : ''));
+      pk.type = 'button'; pk.dataset.p = p.id; pk.dataset.k = k;
+      pk.textContent = it.name || (it.extra ? '+' + it.extra : it.kind === 'check' ? 'CHK' : it.kind === 'fam' ? 'FAM' : shortCode(it.code));
+      pk.setAttribute('aria-pressed', on && !it.hidden ? 'true' : 'false');
+      pk.title = (it.name ? it.name + ' (' : '') + (it.extra ? 'เที่ยวเพิ่ม ' + it.extra : it.code) + (it.name ? ')' : '') + (it.hidden ? ' · ซ่อนอยู่ กดเพื่อเพิ่มกลับ' : edit ? ' · กดเพื่อตั้งชื่อหรือลบเที่ยวนี้' : on ? ' · เสร็จเมื่อ ' + d[k] : pl[k] ? ' · วางแผนไว้แล้ว' : '');
+      pk.setAttribute('aria-label', pk.title);
+      box.appendChild(pk);
+    });
+    return { n: n, tot: tot };
+  }
+  function ctl(box, cls, attr, pid, text, title) {
+    var b = mk('button', cls); b.type = 'button'; b.dataset[attr] = pid; b.textContent = text; b.title = title; box.appendChild(b); return b;
+  }
+  function renderDash() {
+    var host = $('#dBoard'); if (!host || !state || !state.meta) return;
+    var done = state.done || {}, TH_DAY = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'], t0 = new Date();
+    $('#dDate').textContent = 'วัน' + TH_DAY[t0.getDay()] + 'ที่ ' + t0.getDate() + ' ' + TH_MON[t0.getMonth()] + ' ' + (t0.getFullYear() + 543);
+    var cnt = { day: 0, night: 0, check: 0, fam: 0 }, all = 0, fin = 0, planned = 0, passN = 0;
+    PEOPLE.forEach(function (p) {
+      var ls = lessonsOf(p), d = done[p.id] || {};
+      if (d.PASS) passN++;
+      ls.forEach(function (it) { all++; if (d[dKey(it.code)]) { fin++; cnt[it.kind] = (cnt[it.kind] || 0) + 1; } });
+      WEEKS.forEach(function (w) {
+        (state.cells[p.id + '_' + w.key] || []).forEach(function (c) { if (!c.pre && c.kind !== 'reserve' && c.kind !== 'fam') planned++; });
+      });
+    });
+    var pct = all ? Math.round(fin * 100 / all) : 0;
+    function kp(cls, n, lab) { return '<div class="kp ' + cls + '"><b>' + n + '</b><span>' + lab + '</span></div>'; }
+    $('#dKpi').innerHTML = kp('k-all', fin, 'เที่ยวที่เสร็จแล้ว') + kp('k-day', cnt.day, 'กลางวัน') + kp('k-night', cnt.night, 'กลางคืน') +
+      kp('k-chk', cnt.check, 'CHECK') + kp('k-plan', planned, 'วางแผนไว้ในตาราง') + kp('k-pass', passN + '/' + PEOPLE.length, 'ผ่านหลักสูตรแล้ว (คน)') + kp('k-pct', pct + '%', 'ความก้าวหน้ารวมทั้งฝูง');
+    host.innerHTML = '';
+    var any = false;
+    state.meta.bands.forEach(function (b, bi) {
+      var ppl = PEOPLE.filter(function (p) { return p.pri === b.id; });
+      var sec = mk('section', 'dband db' + (bi % 4));
+      var hd = mk('div', 'dbh'); var t1 = mk('b'); t1.textContent = b.name; t1.dataset.edit = 'band'; t1.dataset.pri = b.id; t1.tabIndex = 0; t1.setAttribute('role', 'button'); t1.title = 'คลิกเพื่อแก้ชื่อแถบ';
+      var t2 = mk('span'); t2.textContent = ppl.length + ' คน';
+      var ab = mk('button', 'addp'); ab.type = 'button'; ab.dataset.addp = b.id; ab.textContent = '+ เพิ่มคน';
+      hd.appendChild(t1); hd.appendChild(t2); hd.appendChild(ab); sec.appendChild(hd);
+      if (!ppl.length) { var e = mk('p', 'dempty'); e.textContent = 'ยังไม่มีรายชื่อในแถบนี้'; sec.appendChild(e); }
+      ppl.forEach(function (p) {
+        any = true;
+        var d = done[p.id] || {}, g = SYLS.filter(function (x) { return x.key === p.syl; })[0];
+        var row = mk('div', 'drow' + (d.PASS ? ' passed' : '') + (editRows[p.id] ? ' editing' : ''));
+        var who = mk('div', 'dwho'); var av = mk('span', 'dav'); av.textContent = (p.name.replace(/^[^ก-๙A-Za-z]+/, '').replace(/^(น\.ต\.หญิง|น\.ต\.|ร\.อ\.|ร\.ท\.|พ\.ต\.|LT\.COL\.|CAPT\.?)\s*/i, '') || p.name).charAt(0);
+        var nm = mk('div', 'dnm'); nm.dataset.edit = 'person'; nm.dataset.person = p.id; nm.tabIndex = 0; nm.setAttribute('role', 'button'); nm.title = 'คลิกเพื่อแก้ไขหรือลบชื่อ';
+        var a = mk('b'); a.textContent = p.name; var u = mk('small'); u.textContent = (p.unit && g && p.unit.indexOf(g.name) >= 0) ? p.unit : ((p.unit ? p.unit + ' · ' : '') + (g ? 'หลักสูตร ' + g.name : ''));
+        nm.appendChild(a); nm.appendChild(u); who.appendChild(av); who.appendChild(nm); row.appendChild(who);
+        var pucks = mk('div', 'dpucks');
+        var r = makePucks(p, pucks);
+        ctl(pucks, 'xbtn', 'xadd', p.id, '+ เที่ยว', 'เพิ่มเที่ยวอีก 1 ช่อง');
+        if (p.x > 0) ctl(pucks, 'xbtn', 'xsub', p.id, '− เที่ยว', 'ลดเที่ยวที่เพิ่มไว้ 1 ช่อง');
+        ctl(pucks, 'xbtn' + (editRows[p.id] ? ' act' : ''), 'xedit', p.id, editRows[p.id] ? 'เสร็จการแก้เที่ยว' : 'ตั้งชื่อ/ลบเที่ยว', 'กดเที่ยวเพื่อตั้งชื่อหรือลบ');
+        row.appendChild(pucks);
+        var pr = mk('div', 'dprog'), pc = r.tot ? Math.round(r.n * 100 / r.tot) : 0;
+        pr.innerHTML = '<div class="dbar"><i></i></div><span></span>';
+        pr.querySelector('i').style.width = pc + '%';
+        pr.querySelector('span').textContent = r.n + '/' + r.tot + ' เที่ยว';
+        var ps = mk('button', 'dpass'); ps.type = 'button'; ps.dataset.pass = p.id; ps.setAttribute('aria-pressed', d.PASS ? 'true' : 'false');
+        ps.textContent = d.PASS ? '✓ ผ่านแล้ว' : 'ทำเครื่องหมายผ่าน'; ps.title = d.PASS ? 'ผ่านหลักสูตรเมื่อ ' + d.PASS + ' (กดเพื่อยกเลิก)' : 'ผ่านหลักสูตรแล้ว';
+        pr.appendChild(ps); row.appendChild(pr);
+        sec.appendChild(row);
+      });
+      host.appendChild(sec);
+    });
+    var abd = mk('div', 'dfoot'); var ab2 = mk('button', 'addp'); ab2.type = 'button'; ab2.dataset.addband = '1'; ab2.textContent = '+ เพิ่มแถบ'; abd.appendChild(ab2); host.appendChild(abd);
+    if (!any) { var z = mk('p', 'dempty'); z.textContent = 'ยังไม่มีรายชื่อ กดเพิ่มคนที่หัวแถบ'; host.appendChild(z); }
+  }
+  function refreshAll() { renderDash(); renderStatus(); }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest ? ev.target.closest('#view_b button, #view_s .puck') : null; if (!t) return;
+    if (readOnly && !t.dataset.xedit) return;
+    if (t.dataset.xedit) { editRows[t.dataset.xedit] = !editRows[t.dataset.xedit]; refreshAll(); return; }
+    if (t.dataset.xadd || t.dataset.xsub) {
+      var xid = t.dataset.xadd || t.dataset.xsub, nx = clone(state), pp = nx.meta.people[xid];
+      if (!pp) return;
+      if (t.dataset.xadd) { if ((pp.x || 0) >= 30) return; pp.x = (pp.x || 0) + 1; }
+      else { if (!(pp.x > 0)) return; pp.x--; }
+      var dn = nx.done && nx.done[xid];
+      if (dn) { Object.keys(dn).forEach(function (k) { if (/^x\d+$/.test(k) && +k.slice(1) > pp.x) delete dn[k]; }); if (!Object.keys(dn).length) delete nx.done[xid]; }
+      commit(nx); return;
+    }
+    if (t.dataset.pass) {
+      var pid0 = t.dataset.pass, pn = clone(state), sy = sylOf(pid0), on0;
+      pn.done = pn.done || {}; pn.done[pid0] = pn.done[pid0] || {};
+      if (pn.done[pid0].PASS) { delete pn.done[pid0].PASS; on0 = false; } else { pn.done[pid0].PASS = isoOf(new Date()); on0 = true; }
+      if (!Object.keys(pn.done[pid0]).length) delete pn.done[pid0];
+      pn.status = pn.status || {}; pn.status[pid0] = pn.status[pid0] || {};
+      var cs = pn.status[pid0][sy] || { s: 'none', n: '' };
+      if (on0) cs.s = 'pass'; else if (cs.s === 'pass') cs.s = 'doing';
+      pn.status[pid0][sy] = cs;
+      commit(pn, true); refreshAll(); return;
+    }
+    if (t.classList.contains('puck')) {
+      var pid = t.dataset.p, k = t.dataset.k, next = clone(state), pe = next.meta.people[pid]; if (!pe) return;
+      if (editRows[pid] && t.closest('#view_b')) {
+        var hh = pe.h || (pe.h = []), at = hh.indexOf(k);
+        if (at >= 0) { hh.splice(at, 1); commit(next); return; }
+        var cur = (PEOPLE_BY_ID[pid].ln || {})[k] || '';
+        openEditor('ตั้งชื่อเที่ยว', [{ label: 'ชื่อเที่ยว (สั้นๆ ไม่เกิน 12 ตัวอักษร เว้นว่างเพื่อใช้ชื่อเดิม)', val: cur, max: 12 }], function (v) {
+          editMeta(function (mm) { var q = mm.people[pid]; q.ln = q.ln || {}; if (v[0]) q.ln[k] = v[0]; else delete q.ln[k]; });
+        }, t, function () {
+          editMeta(function (mm) { var q = mm.people[pid]; (q.h = q.h || []).push(k); });
+        }, 'ลบเที่ยวนี้');
+        return;
+      }
+      next.done = next.done || {}; next.done[pid] = next.done[pid] || {};
+      if (next.done[pid][k]) delete next.done[pid][k]; else next.done[pid][k] = isoOf(new Date());
+      if (!Object.keys(next.done[pid]).length) delete next.done[pid];
+      commit(next, true); refreshAll();
+    }
+  });
+
+  /* ---------- Orders (คำสั่งการ) ---------- */
+  var openLog = {};
+  function ordSt(id) { return (ORD_ST.filter(function (o) { return o[0] === id; })[0] || [0, ''])[1]; }
+  function fmtD(iso) { var d = parseIso(iso); return d ? d.getDate() + ' ' + TH_MON[d.getMonth()] + ' ' + String((d.getFullYear() + 543) % 100) : '–'; }
+  function isLate(o) { return o.due && o.s !== 'done' && o.s !== 'cancel' && o.due < isoOf(new Date()); }
+  function updOrders(fn) {
+    if (readOnly) return;
+    var n = clone(state); n.orders = n.orders || []; fn(n.orders); commit(n, true); renderOrders();
+  }
+  function ordFields(o) {
+    return [{ label: 'เลขที่คำสั่ง (เว้นว่างได้)', val: o.no, max: 16 }, { label: 'ชื่อภารกิจ', val: o.title, max: 60 },
+      { label: 'ผู้สั่งการ', val: o.by, max: 40 }, { label: 'ผู้รับผิดชอบ', val: o.owner, max: 40 },
+      { label: 'วันเริ่ม (วัน/เดือน/ปี เช่น 07/12/2026)', val: o.start ? toBE(o.start) : '', max: 10 },
+      { label: 'กำหนดเสร็จ (เว้นว่างได้)', val: o.due ? toBE(o.due) : '', max: 10 },
+      { label: 'รายละเอียด', val: o.detail, max: 240, area: true }];
+  }
+  function applyOrdVals(o, v) {
+    o.no = v[0]; o.title = v[1] || 'คำสั่งการ'; o.by = v[2]; o.owner = v[3];
+    o.start = fromDMY(v[4]) || ''; o.due = fromDMY(v[5]) || ''; o.detail = v[6];
+  }
+  function newOrder() {
+    var o = { id: 'o' + Math.random().toString(36).slice(2, 9), no: '', title: '', detail: '', by: '', owner: '', start: isoOf(new Date()), due: '', s: 'todo', pct: 0, log: [] };
+    openEditor('คำสั่งการใหม่', ordFields(o), function (v) {
+      if (!v[1]) return; applyOrdVals(o, v); o.log = [{ d: isoOf(new Date()), t: 'สั่งการ', p: 0 }];
+      updOrders(function (list) { if (list.length < 100) list.push(o); });
+    }, $('#oNew'));
+  }
+  function renderOrders() {
+    var body = $('#oBody'); if (!body || !state) return;
+    var list = (state.orders || []).slice(), fil = $('#oFil').value, today = isoOf(new Date());
+    var k = { all: list.length, doing: 0, done: 0, late: 0 };
+    list.forEach(function (o) { if (o.s === 'doing') k.doing++; if (o.s === 'done') k.done++; if (isLate(o)) k.late++; });
+    function kp(c, n, l) { return '<div class="kp ' + c + '"><b>' + n + '</b><span>' + l + '</span></div>'; }
+    $('#oKpi').innerHTML = kp('k-all', k.all, 'คำสั่งการทั้งหมด') + kp('k-day', k.doing, 'กำลังดำเนินการ') + kp('k-pass', k.done, 'เสร็จแล้ว') + kp('k-chk', k.late, 'เลยกำหนด');
+    list = list.filter(function (o) { return fil === 'all' || (fil === 'open' && o.s !== 'done' && o.s !== 'cancel') || (fil === 'done' && o.s === 'done') || (fil === 'late' && isLate(o)); });
+    list.sort(function (a, b) { return (a.due || '9999') < (b.due || '9999') ? -1 : 1; });
+    body.innerHTML = '';
+    if (!list.length) { var er = document.createElement('tr'), ec = document.createElement('td'); ec.colSpan = 8; ec.className = 'dempty'; ec.textContent = 'ยังไม่มีคำสั่งการ กด + คำสั่งการใหม่'; er.appendChild(ec); body.appendChild(er); return; }
+    list.forEach(function (o) {
+      var tr = document.createElement('tr'); tr.className = 'orow s-' + o.s + (isLate(o) ? ' late' : '');
+      function td(cls) { var c = document.createElement('td'); if (cls) c.className = cls; tr.appendChild(c); return c; }
+      td('ono').textContent = o.no || '–'; tr.lastChild.dataset.l = 'เลขที่';
+      var c2 = td('otitle'), t = mk('b'); t.textContent = o.title; c2.appendChild(t);
+      if (o.detail) { var dd = mk('small'); dd.textContent = o.detail; c2.appendChild(dd); }
+      td().textContent = o.by || '–'; tr.lastChild.dataset.l = 'ผู้สั่งการ'; td().textContent = o.owner || '–'; tr.lastChild.dataset.l = 'ผู้รับผิดชอบ';
+      var c5 = td('otl'); c5.dataset.l = 'ไทม์ไลน์'; var sd = parseIso(o.start), ed2 = parseIso(o.due), tt = parseIso(today), frac = 0;
+      if (sd && ed2 && ed2 > sd) frac = Math.max(0, Math.min(1, (tt - sd) / (ed2 - sd))); else if (ed2 && tt >= ed2) frac = 1;
+      c5.innerHTML = '<div class="obar"><i></i></div><small></small>';
+      c5.querySelector('i').style.width = Math.round(frac * 100) + '%';
+      c5.querySelector('small').textContent = fmtD(o.start) + ' → ' + fmtD(o.due);
+      var c6 = td(); c6.dataset.l = 'สถานะ'; var sel = document.createElement('select'); sel.dataset.oid = o.id; sel.disabled = readOnly; sel.dataset.s = o.s; sel.setAttribute('aria-label', 'สถานะ ' + o.title);
+      ORD_ST.forEach(function (x) { var op = document.createElement('option'); op.value = x[0]; op.textContent = x[1]; if (x[0] === o.s) op.selected = true; sel.appendChild(op); });
+      c6.appendChild(sel);
+      var c7 = td('oprog'); c7.dataset.l = 'ความก้าวหน้า'; c7.innerHTML = '<div class="dbar"><i></i></div><small></small>';
+      c7.querySelector('i').style.width = o.pct + '%'; c7.querySelector('small').textContent = o.pct + '%';
+      var c8 = td('oact');
+      function btn(txt, a) { var b = mk('button', 'xbtn'); b.type = 'button'; b.dataset.oa = a; b.dataset.oid = o.id; b.textContent = txt; c8.appendChild(b); }
+      btn('+ อัปเดต', 'upd'); btn('ประวัติ ' + o.log.length, 'log'); btn('แก้ไข', 'edit');
+      body.appendChild(tr);
+      if (openLog[o.id]) {
+        var lr = document.createElement('tr'), lc = document.createElement('td'); lc.colSpan = 8; lc.className = 'olog'; lr.className = 'ologrow';
+        var ul = document.createElement('ol');
+        o.log.slice().reverse().forEach(function (l) {
+          var li = document.createElement('li'), b1 = mk('b'), sp = mk('span');
+          b1.textContent = fmtD(l.d) + ' · ' + l.p + '%'; sp.textContent = l.t || '(ไม่มีข้อความ)'; li.appendChild(b1); li.appendChild(sp); ul.appendChild(li);
+        });
+        if (!o.log.length) { var li0 = document.createElement('li'); li0.textContent = 'ยังไม่มีประวัติ'; ul.appendChild(li0); }
+        lc.appendChild(ul); lr.appendChild(lc); body.appendChild(lr);
+      }
+    });
+  }
+  $('#oNew').addEventListener('click', newOrder);
+  $('#oFil').addEventListener('change', renderOrders);
+  $('#oBody').addEventListener('change', function (ev) {
+    var t = ev.target; if (t.tagName !== 'SELECT' || !t.dataset.oid) return;
+    updOrders(function (list) { list.forEach(function (o) { if (o.id === t.dataset.oid) { o.s = t.value; if (o.s === 'done') o.pct = 100; } }); });
+  });
+  $('#oBody').addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('button[data-oa]') : null; if (!b) return;
+    var id = b.dataset.oid, o = (state.orders || []).filter(function (x) { return x.id === id; })[0]; if (!o) return;
+    if (b.dataset.oa === 'log') { openLog[id] = !openLog[id]; renderOrders(); return; }
+    if (b.dataset.oa === 'upd') {
+      openEditor('อัปเดตความก้าวหน้า · ' + o.title, [{ label: 'ข้อความ (ทำอะไรไปแล้ว)', val: '', max: 120 }, { label: 'ความก้าวหน้าตอนนี้ (0–100)', val: String(o.pct), max: 3 }], function (v) {
+        var p = Math.max(0, Math.min(100, parseInt(v[1], 10) || 0));
+        updOrders(function (list) { list.forEach(function (x) {
+          if (x.id !== id) return;
+          x.log.push({ d: isoOf(new Date()), t: v[0], p: p }); if (x.log.length > 40) x.log.shift();
+          x.pct = p; if (p >= 100) x.s = 'done'; else if (x.s === 'todo' || x.s === 'done') x.s = 'doing';
+        }); });
+        openLog[id] = true; renderOrders();
+      }, b);
+      return;
+    }
+    if (b.dataset.oa === 'edit') {
+      openEditor('แก้ไขคำสั่งการ', ordFields(o), function (v) {
+        if (!v[1]) return;
+        updOrders(function (list) { list.forEach(function (x) { if (x.id === id) applyOrdVals(x, v); }); });
+      }, b, function () { updOrders(function (list) { for (var i = list.length - 1; i >= 0; i--) if (list[i].id === id) list.splice(i, 1); }); }, 'ลบคำสั่งการนี้');
+    }
+  });
+
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* offline cache is optional */ }); });
+  }
+
   /* ---------- View tabs ---------- */
   function showView(v) {
     curView = v;
-    ['w', 'd', 's'].forEach(function (x) {
-      $(x === 's' ? '#view_s' : '#board_' + x).hidden = x !== v;
+    ['b', 'w', 'd', 's', 'o'].forEach(function (x) {
+      $(x === 's' || x === 'b' || x === 'o' ? '#view_' + x : '#board_' + x).hidden = x !== v;
       $('#tab_' + x).setAttribute('aria-selected', x === v ? 'true' : 'false');
     });
-    $('#parkSec').hidden = v === 's'; $('#hint').hidden = v === 's'; $('#totNote').hidden = v === 's';
+    var plain = v === 's' || v === 'b' || v === 'o'; $('#parkSec').hidden = plain; $('#hint').hidden = plain; $('#totNote').hidden = plain;
+    $('#qbar').hidden = v !== 'w'; $('.bar').classList.toggle('slim', v === 'b' || v === 'o'); $('.head').hidden = v === 'b' || v === 'o';
     selectedId = null; refreshSel(); updateTotals();
     try { localStorage.setItem('flight-timeline-view', v); } catch (e) { /* storage unavailable */ }
   }
@@ -1387,7 +2045,7 @@ button, .chk { font: inherit; }
       return;
     }
     clearTimeout(resetTimer); resetArmed = false; b.textContent = 'คืนค่าตารางเดิม'; b.classList.remove('warn');
-    selectedId = null; commit(clone(BASE));
+    selectedId = null; var rb = clone(BASE); rb.done = clone(state.done || {}); rb.orders = clone(state.orders || []); rb.plans = clone(state.plans || {}); commit(rb);
   });
 
   /* ---------- Boot ---------- */
@@ -1397,7 +2055,8 @@ button, .chk { font: inherit; }
   register(state);
   render();
   setupSortable();
-  try { var sv = localStorage.getItem('flight-timeline-view'); if (sv === 'w' || sv === 'd' || sv === 's') showView(sv); } catch (e) { /* storage unavailable */ }
+  try { var sv = localStorage.getItem('flight-timeline-view'); if (sv === 'w' || sv === 'd' || sv === 's' || sv === 'o') curView = sv; } catch (e) { /* storage unavailable */ }
+  showView('b');
   if (!window.claude) $('#gate').hidden = false;
   setStatus(baseStatus());
   initDb();

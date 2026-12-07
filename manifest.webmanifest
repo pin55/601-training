@@ -1,0 +1,17 @@
+{
+  "name": "Timeline วางแผนการฝึก นบ.ฝูง.601",
+  "short_name": "601 Training",
+  "description": "บอร์ดความก้าวหน้าและตารางวางแผนการฝึก ฝูงบิน 601",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07090a",
+  "theme_color": "#07090a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
