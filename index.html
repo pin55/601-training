@@ -483,6 +483,15 @@ button, .chk { font: inherit; }
 #grid_w .lab .nm, #grid_d .lab .nm { font-size: 12.5px; }
 #grid_w .lab .ct, #grid_d .lab .ct { font-size: 10px; }
 @media (min-width: 761px) and (max-width: 1100px) { #grid_w { --label-w: 110px; } #grid_w .lab .nm, #grid_d .lab .nm { font-size: 11.5px; } #grid_d { --label-w: 124px; } }
+.band span.bmv { display: inline-flex; gap: 4px; margin-left: 0; padding: 0 0 0 4px; vertical-align: middle; position: static; background: transparent; }
+.bmv button { border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 6px; font-size: 9px; line-height: 1; padding: 3px 7px; cursor: pointer; opacity: .6; }
+.bmv button:hover { opacity: 1; }
+.ro .bmv { display: none; }
+.lmv { display: flex; gap: 4px; justify-content: center; margin-top: 3px; }
+.lmv button { border: 1px solid var(--line); background: var(--well); color: var(--ink-2); border-radius: 6px; font-size: 9px; line-height: 1; padding: 3px 7px; cursor: pointer; }
+.lmv button:hover { color: var(--ink); border-color: var(--ink-2); }
+body.ro-mode .lmv, .ro .lmv { display: none; }
+@media (orientation: landscape) and (max-height: 520px) { .lmv button { padding: 2px 4px; font-size: 7px; } }
 /* Phone and tablet */
 .tabs, .qbar { -webkit-overflow-scrolling: touch; }
 @media (max-width: 760px) {
@@ -1064,11 +1073,11 @@ button, .chk { font: inherit; }
     grid.appendChild(mk('div', 'corner', 'รายชื่อ'));
     BANDS.forEach(function (bd, bi) {
       var pri = bd.id;
-      var band = mk('div', 'band p' + (bi % 2 + 1), '<span data-edit="band" data-pri="' + pri + '" tabindex="0" role="button" title="คลิกเพื่อแก้ไขชื่อ"></span>');
+      var band = mk('div', 'band p' + (bi % 2 + 1), '<span data-edit="band" data-pri="' + pri + '" tabindex="0" role="button" title="คลิกเพื่อแก้ไขชื่อ"></span><span class="bmv"><button type="button" data-bmv="-1" data-b="' + pri + '" title="เลื่อนแถบขึ้น" aria-label="เลื่อนแถบขึ้น">▲</button><button type="button" data-bmv="1" data-b="' + pri + '" title="เลื่อนแถบลง" aria-label="เลื่อนแถบลง">▼</button></span>');
       band.dataset.band = pri;
       grid.appendChild(band);
       PEOPLE.filter(function (p) { return bandIn(p, view) === pri; }).forEach(function (p) {
-        var lab = mk('div', 'lab', '<span class="nm"></span><span class="un"></span><span class="ct" data-ct="' + p.id + '"></span>');
+        var lab = mk('div', 'lab', '<span class="nm"></span><span class="un"></span><span class="ct" data-ct="' + p.id + '"></span><span class="lmv"><button type="button" data-lmv="-1" data-p="' + p.id + '" title="เลื่อนขึ้น" aria-label="เลื่อนขึ้น">▲</button><button type="button" data-lmv="1" data-p="' + p.id + '" title="เลื่อนลง" aria-label="เลื่อนลง">▼</button></span>');
         lab.dataset.edit = 'person'; lab.dataset.person = p.id; lab.tabIndex = 0; lab.setAttribute('role', 'button'); lab.title = 'คลิกเพื่อแก้ไขชื่อ';
         grid.appendChild(lab);
         cols.forEach(function (w) {
@@ -1152,7 +1161,7 @@ button, .chk { font: inherit; }
       if (p.ph) { if (!im) { im = document.createElement('img'); im.className = 'pho'; im.alt = ''; l.insertBefore(im, l.firstChild); } if (im.getAttribute('src') !== p.ph) im.src = p.ph; }
       else if (im) im.remove();
     });
-    document.querySelectorAll('.band span').forEach(function (e) { e.textContent = bandName(+e.dataset.pri); });
+    document.querySelectorAll('.band span[data-edit]').forEach(function (e) { e.textContent = bandName(+e.dataset.pri); });
     document.querySelectorAll('.cell').forEach(function (c) {
       c.setAttribute('aria-label', PEOPLE_BY_ID[c.dataset.person].name + ' ' + COL_BY_KEY[c.dataset.week].t);
     });
@@ -1380,6 +1389,20 @@ button, .chk { font: inherit; }
   document.addEventListener('click', function (ev) {
     if (ev.target.closest && ev.target.closest('#picker, #editor')) return;
     if (Date.now() - lastDragEnd < 300) return;
+    var bm = ev.target.closest && ev.target.closest('[data-bmv]');
+    if (bm) {
+      if (!readOnly) {
+        var bid = +bm.dataset.b, dir = parseInt(bm.dataset.bmv, 10);
+        editMeta(function (mm) {
+          var bs = mm.bands, i = -1; bs.forEach(function (x, k) { if (x.id === bid) i = k; });
+          var j = i + dir; if (i < 0 || j < 0 || j >= bs.length) return;
+          var t = bs[i]; bs[i] = bs[j]; bs[j] = t;
+        });
+      }
+      return;
+    }
+    var lm = ev.target.closest && ev.target.closest('[data-lmv]');
+    if (lm) { if (!readOnly) moveInTable(lm); return; }
     var pd = ev.target.closest && ev.target.closest('[data-photodel]');
     if (pd) { if (!readOnly) editMeta(function (mm) { if (mm.people[pd.dataset.photodel]) mm.people[pd.dataset.photodel].ph = ''; }); return; }
     var pf = ev.target.closest && ev.target.closest('[data-photo]');
@@ -1696,6 +1719,18 @@ button, .chk { font: inherit; }
     selectedId = null;
     commit(next);
     setStatus('ลบรายชื่อแล้ว กดย้อนกลับได้', 'warn');
+  }
+  function moveInTable(btn) {
+    var pid = btn.dataset.p, dir = parseInt(btn.dataset.lmv, 10), grid = btn.closest('.grid'), lab = btn.closest('.lab');
+    if (!grid || !lab) return;
+    var band = bandIn(PEOPLE_BY_ID[pid], grid.dataset.view);
+    var ids = PEOPLE.filter(function (p) { return bandIn(p, grid.dataset.view) === band && !hiddenIn(p.id, grid.dataset.view); }).map(function (p) { return p.id; });
+    var i = ids.indexOf(pid), j = i + dir; if (i < 0 || j < 0 || j >= ids.length) return;
+    var other = ids[j];
+    editMeta(function (mm) {
+      var o = mm.order, a = o.indexOf(pid), b = o.indexOf(other); if (a < 0 || b < 0) return;
+      o[a] = other; o[b] = pid;
+    });
   }
   var photoInp = null;
   function loadImg(file, cb) {
