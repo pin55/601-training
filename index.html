@@ -133,7 +133,7 @@ button, .chk { font: inherit; }
 
 .lab { padding: 8px 8px 8px 4px; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
 .lab .nm { font-weight: 600; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
-.lab .un { font-size: 12px; color: var(--ink-2); }
+.lab .un { display: none; }
 .lab .ct { font-family: var(--font-code); font-size: 11.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
 .cellbox { background: var(--well); border-radius: 10px; padding: 6px; display: flex; flex-direction: column; gap: 4px; min-height: 80px; }
@@ -183,7 +183,7 @@ button, .chk { font: inherit; }
 .sttable th { font-size: 13px; font-weight: 700; text-align: left; padding: 6px 8px; }
 .sttable thead th { text-align: center; border-bottom: 2px solid var(--ink); }
 .sttable th.stname { font-weight: 600; min-width: 150px; }
-.sttable th.stname small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-2); }
+.sttable th.stname small { display: none; }
 .sttable td { background: var(--well); border-radius: 10px; padding: 8px; vertical-align: top; min-width: 120px; }
 .sttable td select, .sttable td input { font: inherit; font-size: 13px; width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: var(--surface); color: var(--ink); }
 .sttable td input { margin-top: 6px; font-size: 12.5px; }
@@ -429,7 +429,7 @@ button, .chk { font: inherit; }
 .themes button[data-t="dark"] { background: #07090a; } .themes button[data-t="light"] { background: #ffffff; } .themes button[data-t="cream"] { background: #efe6d0; }
 .themes button[aria-pressed="true"] { border-color: var(--k-amber); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--k-amber); }
 .stclear { margin-left: auto; }
-.stmv { white-space: nowrap; } .stmv .sb { margin-right: 4px; } .stmv .sb:disabled { opacity: .3; cursor: default; }
+.stmv { white-space: nowrap; } .stmv .stdel { color: var(--k-red); } .stmv .stdel.warn { background: var(--k-red); color: var(--k-on); } .stmv .sb { margin-right: 4px; } .stmv .sb:disabled { opacity: .3; cursor: default; }
 .vtabs .themes { margin-left: auto; padding-left: 10px; flex: none; }
 .vtabs .themes button { padding: 0; border-radius: 50%; width: 26px; height: 26px; background-clip: padding-box; }
 .hid { display: none !important; }
@@ -443,7 +443,7 @@ button, .chk { font: inherit; }
 .pplrow select { font: inherit; font-size: 13px; max-width: 46%; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; }
 .pplfoot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
 /* Quarter table: all 13 weeks fit on one screen */
-#grid_w { --label-w: 110px; --col-w: 58px; gap: 4px; }
+#grid_w { --label-w: 128px; --col-w: 58px; gap: 4px; }
 #grid_w .wk b { font-size: 12px; } #grid_w .wk small { font-size: 9.5px; letter-spacing: -.03em; white-space: nowrap; }
 #grid_w .month { font-size: 11.5px; overflow: hidden; white-space: nowrap; }
 #grid_w .card { padding: 4px 4px; gap: 2px 4px; border-radius: 6px; }
@@ -452,6 +452,37 @@ button, .chk { font: inherit; }
 #grid_w .lab .nm { font-size: 13px; } #grid_w .lab .un, #grid_w .lab .ct { font-size: 10.5px; }
 #grid_w .cell { min-width: 0; }
 @media (max-width: 760px) { #grid_w { --label-w: 104px; --col-w: 104px; gap: 6px; } #grid_w .card .code { font-size: 12px; } }
+/* 2-week table: all 10 days fit on one screen */
+#grid_d { --label-w: 132px; --col-w: 70px; gap: 5px; }
+#grid_d .card { padding: 4px 5px; gap: 2px 4px; border-radius: 7px; }
+#grid_d .card .code { font-size: 11.5px; } #grid_d .card .tag { font-size: 9.5px; padding: 0 4px; }
+#grid_d .lab .nm { font-size: 13px; } #grid_d .lab .ct { font-size: 10.5px; }
+#grid_d .cell { min-width: 0; }
+@media (max-width: 760px) { #grid_d { --label-w: 104px; --col-w: 104px; gap: 6px; } }
+/* Person photos */
+.sttable th.stname { text-align: center; vertical-align: middle; min-width: 170px; font-size: 16px; line-height: 1.3; }
+
+.avatar { position: relative; width: 104px; height: 104px; border-radius: 16px; overflow: hidden; margin: 0 auto 8px; background: var(--well); border: 1px dashed var(--line); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.avatar.has { border: 1px solid var(--line); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar .avadd { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.avatar .avx { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(0,0,0,.6); color: #fff; font-size: 10px; line-height: 1; padding: 0; cursor: pointer; opacity: 0; }
+.avatar:hover .avx, .avatar:focus-within .avx { opacity: 1; }
+@media (hover: none) { .avatar .avx { opacity: 1; } }
+.ro .avatar { cursor: default; } .ro .avatar:not(.has) { display: none; }
+#crCv { width: 260px; height: 260px; max-width: 100%; border-radius: 14px; border: 1px solid var(--line); background: #fff; cursor: grab; display: block; margin: 0 auto; }
+.cropp { align-items: center; text-align: center; padding: 18px; width: min(340px, 100%) !important; }
+.cropp .edact { justify-content: center; }
+/* photo + name centred and filling the label column */
+.grid .lab { align-items: center; text-align: center; }
+.lab .pho, #grid_w .lab .pho { width: 100%; height: auto; aspect-ratio: 1 / 1; max-width: 96px; border-radius: 9px; }
+#grid_w .lab .pho { max-width: 100px; }
+@media (orientation: landscape) and (max-height: 520px) { .lab .pho, #grid_w .lab .pho { max-width: 60px; border-radius: 6px; } }
+/* one-line names */
+.grid .lab .nm, .grid .lab .ct { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; overflow-wrap: normal; }
+#grid_w .lab .nm, #grid_d .lab .nm { font-size: 12.5px; }
+#grid_w .lab .ct, #grid_d .lab .ct { font-size: 10px; }
+@media (min-width: 761px) and (max-width: 1100px) { #grid_w { --label-w: 110px; } #grid_w .lab .nm, #grid_d .lab .nm { font-size: 11.5px; } #grid_d { --label-w: 124px; } }
 /* Phone and tablet */
 .tabs, .qbar { -webkit-overflow-scrolling: touch; }
 @media (max-width: 760px) {
@@ -486,6 +517,21 @@ button, .chk { font: inherit; }
   .otable { min-width: 860px; }
   .puck { width: 36px; height: 36px; }
 }
+/* Phone held sideways: show every week / day without scrolling */
+@media (orientation: landscape) and (max-height: 520px) {
+  #grid_w { --label-w: 86px; --col-w: 20px; gap: 2px; }
+  #grid_d { --label-w: 90px; --col-w: 40px; gap: 3px; }
+  #grid_w .card, #grid_d .card { padding: 3px 2px; gap: 1px 2px; border-radius: 5px; }
+  #grid_w .card .code, #grid_d .card .code { font-size: 9.5px; }
+  #grid_w .card .tag, #grid_d .card .tag { font-size: 8px; padding: 0 2px; }
+  #grid_w .lab .nm, #grid_d .lab .nm { font-size: 8.5px; line-height: 1.2; }
+  #grid_w .lab .un, #grid_w .lab .ct, #grid_d .lab .ct { font-size: 8px; }
+  #grid_w .wk b, #grid_d .wk b { font-size: 10px; } #grid_w .wk small, #grid_d .wk small { font-size: 8px; }
+  #grid_w .month { font-size: 10px; }
+  #grid_w .wk small, #grid_d .wk small { display: none; }
+  #grid_w .card .rm, #grid_d .card .rm { width: 16px; height: 16px; top: -5px; right: -3px; font-size: 12px; }
+  #grid_w .card:not(.sel) .rm, #grid_d .card:not(.sel) .rm { opacity: 0; pointer-events: none; }
+}
 @media (hover: none) { .card .rm { opacity: 1; pointer-events: auto; } }
 </style>
 </head>
@@ -505,10 +551,9 @@ button, .chk { font: inherit; }
   </header>
 
   <nav class="vtabs" role="tablist" aria-label="มุมมองแผนการฝึก">
-    <button type="button" role="tab" id="tab_b" data-view="b" aria-selected="true">บอร์ดความก้าวหน้า</button>
-    <button type="button" role="tab" id="tab_w" data-view="w" aria-selected="false">ตารางรายไตรมาส 13 สัปดาห์</button>
-    <button type="button" role="tab" id="tab_d" data-view="d" aria-selected="false">2 สัปดาห์ (จันทร์–ศุกร์ 10 วัน)</button>
-    <button type="button" role="tab" id="tab_s" data-view="s" aria-selected="false">สถานะแต่ละหลักสูตร</button>
+    <button type="button" role="tab" id="tab_s" data-view="s" aria-selected="true">บอร์ดความก้าวหน้า</button>
+    <button type="button" role="tab" id="tab_w" data-view="w" aria-selected="false">วางแผนรายไตรมาส</button>
+    <button type="button" role="tab" id="tab_d" data-view="d" aria-selected="false">วางแผนล่วงหน้า 2 สัปดาห์</button>
     <button type="button" role="tab" id="tab_o" data-view="o" aria-selected="false">คำสั่งการ</button>
     <div class="themes" id="themes" role="group" aria-label="ธีมสี"><button type="button" data-t="dark" aria-label="ธีมดำ" title="ดำ"></button><button type="button" data-t="light" aria-label="ธีมขาว" title="ขาว"></button><button type="button" data-t="cream" aria-label="ธีมครีม" title="ครีม"></button></div>
   </nav>
@@ -524,7 +569,10 @@ button, .chk { font: inherit; }
   </div>
   <p class="hint" id="hint">คลิกที่ชื่อคน ชื่อแถบ หรือชื่อสัปดาห์ เพื่อแก้ไขข้อความได้เอง กดปุ่ม ตั้งวันที่ตาราง เพื่อเลื่อนวันที่ทั้งตาราง กดปุ่ม + ใต้แต่ละช่องเพื่อเพิ่มหรือลดเที่ยวบิน หรือชี้ที่การ์ดแล้วกดปุ่มลบ (บนจอสัมผัสให้แตะการ์ดก่อน) ลากการ์ดไปวางสัปดาห์หรือแถวอื่นได้ (บนจอสัมผัสให้แตะค้างเล็กน้อยก่อนลาก) หรือแตะการ์ดแล้วแตะช่องปลายทาง ใช้ลูกศรย้ายการ์ดที่โฟกัสอยู่ได้ ลากไปที่คลังด้านล่างเพื่อพักไว้ กดปุ่ม "+ เพิ่มคน" ที่แถบกลุ่มเพื่อเพิ่มรายชื่อ กด "+ เพิ่มแถบ" ด้านล่างรายชื่อเพื่อเพิ่มกลุ่มใหม่ (คลิกชื่อแถบเพื่อเปลี่ยนชื่อ หรือลบแถบที่ไม่มีคนอยู่) และกดที่ชื่อคนเพื่อแก้ไขหรือลบ</p>
 
-  <section class="view dash" id="view_b" aria-label="บอร์ดความก้าวหน้าการฝึก">
+  <div class="qbar" id="qbar" hidden></div>
+  <div class="board view" id="board_w" hidden><div class="grid" id="grid_w" data-view="w"></div></div>
+  <div class="board view" id="board_d" hidden><div class="grid" id="grid_d" data-view="d"></div></div>
+  <section class="view dash" id="view_s" aria-label="บอร์ดความก้าวหน้าการฝึก">
     <div class="dhero">
       <div class="dtitle">
         <div><small>601 SQN · C-130</small>
@@ -533,13 +581,6 @@ button, .chk { font: inherit; }
       <div class="ddate" id="dDate"></div>
     </div>
     <div class="dkpi" id="dKpi"></div>
-    <div id="dBoard"></div>
-    <p class="note">กดที่เม็ดแม่เหล็กเพื่อใส่หรือเอาออก กดชื่อคนเพื่อแก้ไข เปลี่ยนหลักสูตร หรือลบ กด + เที่ยว หรือ − เที่ยว เพื่อเพิ่มลดช่องเที่ยว กดปุ่มทำเครื่องหมายผ่านเมื่อจบหลักสูตร เม็ดที่มีเส้นประคือเที่ยวที่วางแผนไว้ในตารางแล้วแต่ยังไม่เสร็จ วันที่ที่บันทึกคือวันที่กด กด ลบเที่ยว เพื่อเลือกเที่ยวที่ไม่ต้องการ เที่ยวที่ถูกลบกดเพิ่มกลับได้</p>
-  </section>
-  <div class="qbar" id="qbar" hidden></div>
-  <div class="board view" id="board_w" hidden><div class="grid" id="grid_w" data-view="w"></div></div>
-  <div class="board view" id="board_d" hidden><div class="grid" id="grid_d" data-view="d"></div></div>
-  <section class="view" id="view_s" hidden aria-label="สถานะแต่ละหลักสูตร">
     <div class="stwrap">
       <table class="sttable">
         <thead id="stHead"></thead>
@@ -548,7 +589,7 @@ button, .chk { font: inherit; }
       </table>
     </div>
     <div class="stadd" id="stAdd"></div>
-    <p class="note">แต่ละคนมีสถานะของหลักสูตรตัวเองหลักสูตรเดียว ตรงกับบอร์ดความก้าวหน้า เปลี่ยนหลักสูตรได้โดยกดที่ชื่อคน พิมพ์หมายเหตุสั้นๆ ได้ เช่น "ถึงเที่ยวที่ 5" ข้อมูลบันทึกอัตโนมัติและใช้ร่วมกับทุกคนที่มีสิทธิ์แก้ไข</p>
+    <p class="note">กดที่เม็ดแม่เหล็กเพื่อใส่หรือเอาออก · "+ เที่ยว" เพิ่มช่องเที่ยว · "ตั้งชื่อ/ลบเที่ยว" แล้วกดที่เม็ดเพื่อตั้งชื่อหรือลบ · กดชื่อคนเพื่อแก้ชื่อ · เลือกหลักสูตรและสถานะที่ช่องของแต่ละคน ข้อมูลบันทึกอัตโนมัติและใช้ร่วมกับทุกคนที่มีสิทธิ์แก้ไข</p>
   </section>
 
   <section class="view orders" id="view_o" hidden aria-label="คำสั่งการ">
@@ -570,6 +611,15 @@ button, .chk { font: inherit; }
   <p class="note" id="totNote">แถวรวมเที่ยวฝึกคำนวณสดจากการ์ดในตาราง นับเที่ยวกลางวันและกลางคืนรวมกัน (รวม CHECK และ FAM ไม่นับ CHECK สำรอง และไม่นับการ์ดในแท็บอื่นๆ) ค่าตั้งต้นตรงกับแถวรวมของตารางเดิมทุกสัปดาห์ ช่องที่เขียนรวมกันในตารางเดิม เช่น "1-14 (คัว) /CHECK" และ "1-12 /1-11 (NIGHT)" ถูกแยกเป็นการ์ดคนละใบ</p>
 </div>
 
+<div class="picker" id="cropper" hidden>
+  <div class="panel cropp" role="dialog" aria-modal="true" aria-labelledby="crT">
+    <h2 id="crT" style="margin:0 0 4px;font-size:17px">ปรับรูปให้พอดีกรอบ</h2>
+    <p class="hint" style="margin:0 0 10px">ลากรูปเพื่อเลื่อน และเลื่อนแถบด้านล่างเพื่อขยาย</p>
+    <canvas id="crCv" width="260" height="260" style="touch-action:none"></canvas>
+    <input type="range" id="crZ" min="100" max="400" value="100" aria-label="ขยายรูป" style="width:260px;margin:12px 0">
+    <div class="edact"><button class="btn" id="crNo" type="button">ยกเลิก</button><button class="btn prime" id="crOk" type="button">ใช้รูปนี้</button></div>
+  </div>
+</div>
 <div class="picker" id="editor" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="edT">
     <div class="pkhead"><h3 id="edT"></h3></div>
@@ -860,6 +910,7 @@ button, .chk { font: inherit; }
           syl: SYL_BY_KEY[x.syl] ? x.syl : (def ? def.syl : 'nb1'),
           x: Math.max(0, Math.min(30, parseInt(x.x, 10) || 0)),
           ln: normLn(x.ln),
+          ph: (typeof x.ph === 'string' && x.ph.length <= 40000 && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x.ph)) ? x.ph : '',
           h: (Array.isArray(x.h) ? x.h : []).filter(function (k, i, a) { return typeof k === 'string' && k.length <= 40 && a.indexOf(k) === i; }).slice(0, 80)
         };
         order.push(id);
@@ -1075,7 +1126,7 @@ button, .chk { font: inherit; }
     m.bands.forEach(function (b) { BANDS.push({ id: b.id, name: b.name }); });
     Object.keys(PEOPLE_BY_ID).forEach(function (k) { delete PEOPLE_BY_ID[k]; });
     m.order.forEach(function (id) {
-      var x = m.people[id], q = { id: id, name: x.name, unit: x.unit, pri: x.pri, syl: x.syl, x: x.x || 0, h: x.h || [], ln: x.ln || {} };
+      var x = m.people[id], q = { id: id, name: x.name, unit: x.unit, pri: x.pri, syl: x.syl, x: x.x || 0, h: x.h || [], ln: x.ln || {}, ph: x.ph || '' };
       PEOPLE.push(q); PEOPLE_BY_ID[id] = q;
     });
   }
@@ -1097,6 +1148,9 @@ button, .chk { font: inherit; }
     document.querySelectorAll('.lab[data-person]').forEach(function (l) {
       var p = PEOPLE_BY_ID[l.dataset.person];
       l.querySelector('.nm').textContent = p.name; l.querySelector('.un').textContent = p.unit;
+      var im = l.querySelector('.pho');
+      if (p.ph) { if (!im) { im = document.createElement('img'); im.className = 'pho'; im.alt = ''; l.insertBefore(im, l.firstChild); } if (im.getAttribute('src') !== p.ph) im.src = p.ph; }
+      else if (im) im.remove();
     });
     document.querySelectorAll('.band span').forEach(function (e) { e.textContent = bandName(+e.dataset.pri); });
     document.querySelectorAll('.cell').forEach(function (c) {
@@ -1326,6 +1380,10 @@ button, .chk { font: inherit; }
   document.addEventListener('click', function (ev) {
     if (ev.target.closest && ev.target.closest('#picker, #editor')) return;
     if (Date.now() - lastDragEnd < 300) return;
+    var pd = ev.target.closest && ev.target.closest('[data-photodel]');
+    if (pd) { if (!readOnly) editMeta(function (mm) { if (mm.people[pd.dataset.photodel]) mm.people[pd.dataset.photodel].ph = ''; }); return; }
+    var pf = ev.target.closest && ev.target.closest('[data-photo]');
+    if (pf) { if (!readOnly) pickPhoto(pf.dataset.photo); return; }
     var ap = ev.target.closest && ev.target.closest('[data-addp]');
     if (ap) { selectedId = null; refreshSel(); addPerson(parseInt(ap.dataset.addp, 10), ap.closest('.grid') ? ap.closest('.grid').dataset.view : null); return; }
     var ab = ev.target.closest && ev.target.closest('[data-addband]');
@@ -1639,6 +1697,73 @@ button, .chk { font: inherit; }
     commit(next);
     setStatus('ลบรายชื่อแล้ว กดย้อนกลับได้', 'warn');
   }
+  var photoInp = null;
+  function loadImg(file, cb) {
+    function viaImg() {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function () { cb(im, im.naturalWidth, im.naturalHeight); };
+      im.onerror = function () { URL.revokeObjectURL(u); cb(null); };
+      im.src = u;
+    }
+    if (window.createImageBitmap) createImageBitmap(file).then(function (bm) { cb(bm, bm.width, bm.height); }, viaImg); else viaImg();
+  }
+  var cr = null;
+  function crDraw(cv, out) {
+    var S = cv.width, g = cv.getContext('2d'), sc = cr.base * cr.z;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, S, S);
+    g.drawImage(cr.im, cr.cx - cr.w * sc / 2, cr.cy - cr.h * sc / 2, cr.w * sc, cr.h * sc);
+  }
+  function crClamp() {
+    var S = 260, sc = cr.base * cr.z, hw = cr.w * sc / 2, hh = cr.h * sc / 2;
+    cr.cx = Math.max(S - hw, Math.min(hw, cr.cx)); cr.cy = Math.max(S - hh, Math.min(hh, cr.cy));
+  }
+  function openCropper(file, done) {
+    loadImg(file, function (im, w, h) {
+      if (!im) { done(null); return; }
+      var S = 260, base = S / Math.min(w, h);
+      cr = { im: im, w: w, h: h, base: base, z: 1, cx: S / 2, cy: h > w ? (h * base) / 2 - (h * base - S) * 0.2 : S / 2, done: done };
+      crClamp();
+      var el = $('#cropper'), cv = $('#crCv'); $('#crZ').value = 100; el.hidden = false; crDraw(cv);
+    });
+  }
+  (function () {
+    var cv = $('#crCv'), drag = null;
+    cv.addEventListener('pointerdown', function (e) { if (!cr) return; drag = { x: e.clientX, y: e.clientY, cx: cr.cx, cy: cr.cy }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', function (e) { if (!drag || !cr) return; var k = 260 / cv.getBoundingClientRect().width; cr.cx = drag.cx + (e.clientX - drag.x) * k; cr.cy = drag.cy + (e.clientY - drag.y) * k; crClamp(); crDraw(cv); });
+    cv.addEventListener('pointerup', function () { drag = null; }); cv.addEventListener('pointercancel', function () { drag = null; });
+    $('#crZ').addEventListener('input', function () {
+      if (!cr) return; var old = cr.z, nz = this.value / 100, f = nz / old;
+      cr.cx = 130 + (cr.cx - 130) * f; cr.cy = 130 + (cr.cy - 130) * f; cr.z = nz; crClamp(); crDraw(cv);
+    });
+    function shut(r) { var cb = cr && cr.done; $('#cropper').hidden = true; cr = null; if (cb && r !== undefined) cb(r); }
+    $('#crNo').addEventListener('click', function () { shut(); });
+    $('#cropper').addEventListener('click', function (e) { if (e.target === this) shut(); });
+    $('#crOk').addEventListener('click', function () {
+      if (!cr) return;
+      var c = document.createElement('canvas'); c.width = c.height = 192;
+      var g = c.getContext('2d'), k = 192 / 260, sc = cr.base * cr.z * k;
+      g.fillStyle = '#fff'; g.fillRect(0, 0, 192, 192);
+      g.drawImage(cr.im, cr.cx * k - cr.w * sc / 2, cr.cy * k - cr.h * sc / 2, cr.w * sc, cr.h * sc);
+      var out = c.toDataURL('image/jpeg', 0.82); if (out.length > 40000) out = c.toDataURL('image/jpeg', 0.6);
+      shut(out.length <= 40000 ? out : null);
+    });
+  })();
+  function pickPhoto(pid) {
+    if (!photoInp) {
+      photoInp = document.createElement('input'); photoInp.type = 'file'; photoInp.accept = 'image/*'; photoInp.style.display = 'none';
+      document.body.appendChild(photoInp);
+      photoInp.addEventListener('change', function () {
+        var f = photoInp.files && photoInp.files[0], id = photoInp.dataset.pid; photoInp.value = '';
+        if (!f || !id) return;
+        openCropper(f, function (data) {
+          if (!data) { setStatus('ใช้รูปนี้ไม่ได้ ลองรูปอื่น', 'warn'); return; }
+          editMeta(function (mm) { if (mm.people[id]) mm.people[id].ph = data; });
+          setStatus('เพิ่มรูปแล้ว');
+        });
+      });
+    }
+    photoInp.dataset.pid = pid; photoInp.click();
+  }
   function startEdit(el) {
     var kind = el.dataset.edit, m = state.meta;
     if (kind === 'person') {
@@ -1698,6 +1823,14 @@ button, .chk { font: inherit; }
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest ? ev.target.closest('#view_s [data-mv]') : null;
     if (b) { moveRow(b.dataset.p, parseInt(b.dataset.mv, 10)); return; }
+    var dl = ev.target.closest ? ev.target.closest('#view_s [data-del]') : null;
+    if (dl && !readOnly) {
+      if (dl.dataset.armed !== '1') {
+        dl.dataset.armed = '1'; dl.textContent = 'ยืนยันลบ'; dl.classList.add('warn');
+        setTimeout(function () { if (dl.isConnected) { dl.dataset.armed = ''; dl.textContent = '✕'; dl.classList.remove('warn'); } }, 3500);
+      } else removePerson(dl.dataset.del);
+      return;
+    }
     var a = ev.target.closest ? ev.target.closest('#stAuto') : null;
     if (a && !readOnly) { var next = clone(state); delete next.meta.stOrder; commit(next); }
   });
@@ -1708,7 +1841,7 @@ button, .chk { font: inherit; }
   });
   function renderStatus() {
     var head = $('#stHead'), body = $('#stBody'), foot = $('#stFoot');
-    head.innerHTML = '<tr><th>ชื่อ</th><th>หลักสูตร</th><th>สถานะ</th><th>หมายเหตุ</th><th>เที่ยว (กดเพื่อเลือก)</th><th>ลำดับ</th></tr>';
+    head.innerHTML = '<tr><th>ชื่อ</th><th>หลักสูตร</th><th>สถานะ</th><th>หมายเหตุ</th><th>เที่ยว (กดเพื่อเลือก)</th><th>ลำดับ / ลบ</th></tr>';
     body.innerHTML = '';
     var rowsOrd = stRows();
     rowsOrd.forEach(function (p, ri) {
@@ -1718,7 +1851,14 @@ button, .chk { font: inherit; }
       if (dd.PASS && cur.s !== 'pass') cur = { s: 'pass', n: cur.n };
       var tr = document.createElement('tr'), th = mk('th', 'stname', '<span class="nm"></span><small></small>');
       th.scope = 'row'; th.dataset.edit = 'person'; th.dataset.person = p.id; th.tabIndex = 0; th.setAttribute('role', 'button');
-      th.querySelector('.nm').textContent = p.name; th.querySelector('small').textContent = bandName(p.pri);
+      th.querySelector('.nm').textContent = p.name;
+      var av = mk('div', 'avatar' + (p.ph ? ' has' : ''));
+      av.dataset.photo = p.id; av.setAttribute('role', 'button'); av.tabIndex = 0;
+      av.title = readOnly ? '' : (p.ph ? 'เปลี่ยนรูป' : 'เพิ่มรูป');
+      if (p.ph) { var ai = document.createElement('img'); ai.src = p.ph; ai.alt = ''; av.appendChild(ai); }
+      else av.appendChild(mk('span', 'avadd', readOnly ? '' : '+ รูป'));
+      if (p.ph && !readOnly) { var ax = mk('button', 'avx'); ax.type = 'button'; ax.dataset.photodel = p.id; ax.textContent = '✕'; ax.title = 'ลบรูป'; ax.setAttribute('aria-label', 'ลบรูป ' + p.name); av.appendChild(ax); }
+      th.insertBefore(av, th.firstChild);
       tr.appendChild(th);
       var tg = document.createElement('td'); tg.className = 'stsyl'; tg.dataset.l = 'หลักสูตร';
       var sg = document.createElement('select'); sg.dataset.cp = p.id; sg.disabled = readOnly; sg.setAttribute('aria-label', p.name + ' หลักสูตร');
@@ -1733,13 +1873,21 @@ button, .chk { font: inherit; }
       inp.type = 'text'; inp.maxLength = 24; inp.value = cur.n; inp.placeholder = 'หมายเหตุ เช่น ถึงเที่ยวที่ 5'; inp.dataset.p = p.id; inp.dataset.g = p.syl; inp.disabled = readOnly;
       inp.setAttribute('aria-label', p.name + ' หมายเหตุ'); tn.appendChild(inp); tr.appendChild(tn);
       var tp = document.createElement('td'); tp.className = 'own'; tp.dataset.l = 'เที่ยว (กดเพื่อเลือก)';
-      var sp = mk('div', 'stpucks'), rr = makePucks(p, sp), cap = mk('small', 'stcap'); cap.textContent = rr.n + '/' + rr.tot + ' เที่ยว · ' + (dd.PASS ? 100 : (rr.tot ? Math.round(rr.n * 100 / rr.tot) : 0)) + '%' + (dd.PASS ? ' · ผ่านแล้ว' : '');
+      var sp = mk('div', 'stpucks'), rr = makePucks(p, sp);
+      if (!readOnly) {
+        ctl(sp, 'xbtn', 'xadd', p.id, '+ เที่ยว', 'เพิ่มเที่ยวอีก 1 ช่อง');
+        if (p.x > 0) ctl(sp, 'xbtn', 'xsub', p.id, '− เที่ยว', 'ลดเที่ยวที่เพิ่มไว้ 1 ช่อง');
+        ctl(sp, 'xbtn' + (editRows[p.id] ? ' act' : ''), 'xedit', p.id, editRows[p.id] ? 'เสร็จการแก้เที่ยว' : 'ตั้งชื่อ/ลบเที่ยว', 'กดเที่ยวเพื่อตั้งชื่อหรือลบ');
+      }
+      var cap = mk('small', 'stcap'); cap.textContent = rr.n + '/' + rr.tot + ' เที่ยว · ' + (dd.PASS ? 100 : (rr.tot ? Math.round(rr.n * 100 / rr.tot) : 0)) + '%' + (dd.PASS ? ' · ผ่านแล้ว' : '');
       tp.appendChild(sp); tp.appendChild(cap); tr.appendChild(tp);
       var tm = document.createElement('td'); tm.className = 'stmv'; tm.dataset.l = 'ลำดับ';
       [['▲', -1, 'เลื่อนขึ้น'], ['▼', 1, 'เลื่อนลง']].forEach(function (x) {
         var mb = mk('button', 'sb'); mb.type = 'button'; mb.dataset.mv = x[1]; mb.dataset.p = p.id; mb.textContent = x[0]; mb.title = x[2] + ' ' + p.name; mb.setAttribute('aria-label', mb.title);
         mb.disabled = readOnly || (x[1] < 0 && ri === 0) || (x[1] > 0 && ri === rowsOrd.length - 1); tm.appendChild(mb);
       });
+      var db = mk('button', 'sb stdel'); db.type = 'button'; db.dataset.del = p.id; db.textContent = '✕'; db.title = 'ลบ ' + p.name; db.setAttribute('aria-label', db.title); db.disabled = readOnly || PEOPLE.length <= 1;
+      tm.appendChild(db);
       tr.appendChild(tm);
       body.appendChild(tr);
     });
@@ -1841,7 +1989,7 @@ button, .chk { font: inherit; }
     var b = mk('button', cls); b.type = 'button'; b.dataset[attr] = pid; b.textContent = text; b.title = title; box.appendChild(b); return b;
   }
   function renderDash() {
-    var host = $('#dBoard'); if (!host || !state || !state.meta) return;
+    if (!state || !state.meta) return;
     var done = state.done || {}, TH_DAY = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'], t0 = new Date();
     $('#dDate').textContent = 'วัน' + TH_DAY[t0.getDay()] + 'ที่ ' + t0.getDate() + ' ' + TH_MON[t0.getMonth()] + ' ' + (t0.getFullYear() + 543);
     var cnt = { day: 0, night: 0, check: 0, fam: 0 }, all = 0, fin = 0, planned = 0, passN = 0;
@@ -1857,47 +2005,10 @@ button, .chk { font: inherit; }
     function kp(cls, n, lab) { return '<div class="kp ' + cls + '"><b>' + n + '</b><span>' + lab + '</span></div>'; }
     $('#dKpi').innerHTML = kp('k-all', fin, 'เที่ยวที่เสร็จแล้ว') + kp('k-day', cnt.day, 'กลางวัน') + kp('k-night', cnt.night, 'กลางคืน') +
       kp('k-chk', cnt.check, 'CHECK') + kp('k-plan', planned, 'วางแผนไว้ในตาราง') + kp('k-pass', passN + '/' + PEOPLE.length, 'ผ่านหลักสูตรแล้ว (คน)') + kp('k-pct', pct + '%', 'ความก้าวหน้ารวมทั้งฝูง');
-    host.innerHTML = '';
-    var any = false;
-    state.meta.bands.forEach(function (b, bi) {
-      var ppl = PEOPLE.filter(function (p) { return p.pri === b.id; });
-      var sec = mk('section', 'dband db' + (bi % 4));
-      var hd = mk('div', 'dbh'); var t1 = mk('b'); t1.textContent = b.name; t1.dataset.edit = 'band'; t1.dataset.pri = b.id; t1.tabIndex = 0; t1.setAttribute('role', 'button'); t1.title = 'คลิกเพื่อแก้ชื่อแถบ';
-      var t2 = mk('span'); t2.textContent = ppl.length + ' คน';
-      var ab = mk('button', 'addp'); ab.type = 'button'; ab.dataset.addp = b.id; ab.textContent = '+ เพิ่มคน';
-      hd.appendChild(t1); hd.appendChild(t2); hd.appendChild(ab); sec.appendChild(hd);
-      if (!ppl.length) { var e = mk('p', 'dempty'); e.textContent = 'ยังไม่มีรายชื่อในแถบนี้'; sec.appendChild(e); }
-      ppl.forEach(function (p) {
-        any = true;
-        var d = done[p.id] || {}, g = SYLS.filter(function (x) { return x.key === p.syl; })[0];
-        var row = mk('div', 'drow' + (d.PASS ? ' passed' : '') + (editRows[p.id] ? ' editing' : ''));
-        var who = mk('div', 'dwho'); var av = mk('span', 'dav'); av.textContent = (p.name.replace(/^[^ก-๙A-Za-z]+/, '').replace(/^(น\.ต\.หญิง|น\.ต\.|ร\.อ\.|ร\.ท\.|พ\.ต\.|LT\.COL\.|CAPT\.?)\s*/i, '') || p.name).charAt(0);
-        var nm = mk('div', 'dnm'); nm.dataset.edit = 'person'; nm.dataset.person = p.id; nm.tabIndex = 0; nm.setAttribute('role', 'button'); nm.title = 'คลิกเพื่อแก้ไขหรือลบชื่อ';
-        var a = mk('b'); a.textContent = p.name; var u = mk('small'); u.textContent = (p.unit && g && p.unit.indexOf(g.name) >= 0) ? p.unit : ((p.unit ? p.unit + ' · ' : '') + (g ? 'หลักสูตร ' + g.name : ''));
-        nm.appendChild(a); nm.appendChild(u); who.appendChild(av); who.appendChild(nm); row.appendChild(who);
-        var pucks = mk('div', 'dpucks');
-        var r = makePucks(p, pucks);
-        ctl(pucks, 'xbtn', 'xadd', p.id, '+ เที่ยว', 'เพิ่มเที่ยวอีก 1 ช่อง');
-        if (p.x > 0) ctl(pucks, 'xbtn', 'xsub', p.id, '− เที่ยว', 'ลดเที่ยวที่เพิ่มไว้ 1 ช่อง');
-        ctl(pucks, 'xbtn' + (editRows[p.id] ? ' act' : ''), 'xedit', p.id, editRows[p.id] ? 'เสร็จการแก้เที่ยว' : 'ตั้งชื่อ/ลบเที่ยว', 'กดเที่ยวเพื่อตั้งชื่อหรือลบ');
-        row.appendChild(pucks);
-        var pr = mk('div', 'dprog'), pc = r.tot ? Math.round(r.n * 100 / r.tot) : 0;
-        pr.innerHTML = '<div class="dbar"><i></i></div><span></span>';
-        pr.querySelector('i').style.width = pc + '%';
-        pr.querySelector('span').textContent = r.n + '/' + r.tot + ' เที่ยว';
-        var ps = mk('button', 'dpass'); ps.type = 'button'; ps.dataset.pass = p.id; ps.setAttribute('aria-pressed', d.PASS ? 'true' : 'false');
-        ps.textContent = d.PASS ? '✓ ผ่านแล้ว' : 'ทำเครื่องหมายผ่าน'; ps.title = d.PASS ? 'ผ่านหลักสูตรเมื่อ ' + d.PASS + ' (กดเพื่อยกเลิก)' : 'ผ่านหลักสูตรแล้ว';
-        pr.appendChild(ps); row.appendChild(pr);
-        sec.appendChild(row);
-      });
-      host.appendChild(sec);
-    });
-    var abd = mk('div', 'dfoot'); var ab2 = mk('button', 'addp'); ab2.type = 'button'; ab2.dataset.addband = '1'; ab2.textContent = '+ เพิ่มแถบ'; abd.appendChild(ab2); host.appendChild(abd);
-    if (!any) { var z = mk('p', 'dempty'); z.textContent = 'ยังไม่มีรายชื่อ กดเพิ่มคนที่หัวแถบ'; host.appendChild(z); }
   }
   function refreshAll() { renderDash(); renderStatus(); }
   document.addEventListener('click', function (ev) {
-    var t = ev.target.closest ? ev.target.closest('#view_b button, #view_s .puck') : null; if (!t) return;
+    var t = ev.target.closest ? ev.target.closest('#view_s .puck, #view_s [data-xadd], #view_s [data-xsub], #view_s [data-xedit]') : null; if (!t) return;
     if (readOnly && !t.dataset.xedit) return;
     if (t.dataset.xedit) { editRows[t.dataset.xedit] = !editRows[t.dataset.xedit]; refreshAll(); return; }
     if (t.dataset.xadd || t.dataset.xsub) {
@@ -1922,7 +2033,7 @@ button, .chk { font: inherit; }
     }
     if (t.classList.contains('puck')) {
       var pid = t.dataset.p, k = t.dataset.k, next = clone(state), pe = next.meta.people[pid]; if (!pe) return;
-      if (editRows[pid] && t.closest('#view_b')) {
+      if (editRows[pid]) {
         var hh = pe.h || (pe.h = []), at = hh.indexOf(k);
         if (at >= 0) { hh.splice(at, 1); commit(next); return; }
         var cur = (PEOPLE_BY_ID[pid].ln || {})[k] || '';
@@ -2048,12 +2159,12 @@ button, .chk { font: inherit; }
   /* ---------- View tabs ---------- */
   function showView(v) {
     curView = v;
-    ['b', 'w', 'd', 's', 'o'].forEach(function (x) {
-      $(x === 's' || x === 'b' || x === 'o' ? '#view_' + x : '#board_' + x).hidden = x !== v;
+    ['w', 'd', 's', 'o'].forEach(function (x) {
+      $(x === 's' || x === 'o' ? '#view_' + x : '#board_' + x).hidden = x !== v;
       $('#tab_' + x).setAttribute('aria-selected', x === v ? 'true' : 'false');
     });
-    var plain = v === 's' || v === 'b' || v === 'o'; $('#parkSec').hidden = plain; $('#hint').hidden = plain; $('#totNote').hidden = plain;
-    $('#qbar').hidden = v !== 'w'; $('.bar').classList.toggle('slim', v === 'b' || v === 'o'); $('.head').hidden = v === 'b' || v === 'o';
+    var plain = v === 's' || v === 'o'; $('#parkSec').hidden = plain; $('#hint').hidden = plain; $('#totNote').hidden = plain;
+    $('#qbar').hidden = v !== 'w'; $('.bar').classList.toggle('slim', v === 's' || v === 'o'); $('.head').hidden = v === 's' || v === 'o';
     closePeople(); $('#pickPpl').hidden = v !== 'w' && v !== 'd'; pickLabel();
     selectedId = null; refreshSel(); updateTotals();
     try { localStorage.setItem('flight-timeline-view', v); } catch (e) { /* storage unavailable */ }
@@ -2174,11 +2285,21 @@ button, .chk { font: inherit; }
   async function initFirebase() {
     var gate = $('#gate'), msg = $('#gateMsg'), fields = $('#gateFields'), pw = $('#gatePw'),
         btn = $('#gateBtn'), err = $('#gateErr'), logout = $('#logout');
-    var m;
+    var m, slowT = setTimeout(function () { msg.textContent = 'กำลังโหลดระบบกลาง… อินเทอร์เน็ตช้า รอสักครู่'; }, 6000);
     try {
-      m = await Promise.all([import(FB_BASE + 'firebase-app.js'), import(FB_BASE + 'firebase-auth.js'), import(FB_BASE + 'firebase-database.js')]);
+      m = await new Promise(function (res, rej) {
+        var t = setTimeout(function () { rej(new Error('timeout')); }, 25000);
+        Promise.all([import(FB_BASE + 'firebase-app.js'), import(FB_BASE + 'firebase-auth.js'), import(FB_BASE + 'firebase-database.js')]).then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); });
+      });
+      clearTimeout(slowT);
     } catch (e) {
-      gate.hidden = true; setStatus('เชื่อมต่อระบบกลางไม่ได้: เก็บไว้ในเครื่องนี้', 'warn'); return;
+      clearTimeout(slowT);
+      msg.textContent = 'โหลดระบบกลางไม่สำเร็จ อินเทอร์เน็ตช้าหรือไม่เสถียร'; fields.hidden = true; gate.hidden = false;
+      var box = $('#gateForm'), row = document.createElement('div'); row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-top:8px';
+      var b1 = document.createElement('button'); b1.type = 'button'; b1.className = 'btn prime'; b1.textContent = 'ลองใหม่'; b1.addEventListener('click', function () { location.reload(); });
+      var b2 = document.createElement('button'); b2.type = 'button'; b2.className = 'btn'; b2.textContent = 'ใช้ในเครื่องนี้ก่อน (ไม่ซิงก์)';
+      b2.addEventListener('click', function () { gate.hidden = true; setStatus('เชื่อมต่อระบบกลางไม่ได้: เก็บไว้ในเครื่องนี้', 'warn'); });
+      row.appendChild(b1); row.appendChild(b2); box.appendChild(row); return;
     }
     var A = m[1], D = m[2];
     var app = m[0].initializeApp(FB_CONFIG), auth = A.getAuth(app), db = D.getDatabase(app);
@@ -2206,7 +2327,12 @@ button, .chk { font: inherit; }
       attachDoc(doc, true);
     }
 
+    var authSeen = false, authT = setTimeout(function () {
+      if (authSeen) return;
+      msg.textContent = 'ใส่รหัสผ่านของฝูงเพื่อดูและแก้แผน'; fields.hidden = false; gate.hidden = false;
+    }, 8000);
     A.onAuthStateChanged(auth, function (user) {
+      authSeen = true; clearTimeout(authT);
       if (user) {
         gate.hidden = true; logout.hidden = false; pw.value = ''; err.textContent = '';
         startSync();
@@ -2275,7 +2401,7 @@ button, .chk { font: inherit; }
   render();
   setupSortable();
   try { var sv = localStorage.getItem('flight-timeline-view'); if (sv === 'w' || sv === 'd' || sv === 's' || sv === 'o') curView = sv; } catch (e) { /* storage unavailable */ }
-  showView('b');
+  showView('s');
   if (!window.claude) $('#gate').hidden = false;
   setStatus(baseStatus());
   initDb();
