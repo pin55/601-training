@@ -575,9 +575,13 @@ button, .chk { font: inherit; }
 #grid_w .lab .pho { max-width: 100px; }
 @media (orientation: landscape) and (max-height: 520px) { .lab .pho, #grid_w .lab .pho { max-width: 60px; border-radius: 6px; } }
 /* fit: header + A/C + 4 people fill one screen (sizes set by fitRows) */
-.grid.fit .lab, .grid.fit .cellbox { height: var(--rowh); min-height: 0; overflow: hidden; }
+.grid.fit .lab, .grid.fit .cellbox { min-height: var(--rowh); }
+.grid.fit .lab > * { flex: none; }
+.grid.fit.lmvside .lab .lmv { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 3px; margin: 0; }
+.grid.fit.lmvside .lab { padding-right: 24px; }
+html:has(#board_d:not([hidden])) .vtabs, html:has(#board_w:not([hidden])) .vtabs { position: static; }
 .grid.fit .lab { padding-top: 4px; padding-bottom: 4px; }
-.grid.fit .cell { min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.grid.fit .cell { min-height: 0; }
 #grid_w.fit .lab .pho, #grid_d.fit .lab .pho { flex: none; width: auto; height: var(--phoh, 60px); max-width: 100%; object-fit: cover; }
 #grid_w.fit.nopho .lab .pho, #grid_d.fit.nopho .lab .pho { display: none; }
 .grid.fit.rowsm .cellbox { padding: 3px; gap: 2px; }
@@ -595,6 +599,7 @@ button, .chk { font: inherit; }
 .grid.fit.acsm .acc .pos i { height: 3px; }
 .grid.fit.acsm .acband { padding: 3px 10px; }
 .grid.fit.acsm .aclegend .f { display: none; }
+.grid.fit.acxs .acc input { font-size: 12px; } .grid.fit.acxs .acc .pos b { font-size: 11px; } .grid.fit.acxs .acc .pos i { display: none; }
 .grid.fit.rowsm .lab { padding-top: 2px; padding-bottom: 2px; }
 .grid.fit.rowsm .band span { padding-top: 2px; padding-bottom: 2px; }
 .grid.fit.rowsm .bmv button { padding: 1px 5px; }
@@ -2027,13 +2032,14 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     if (!labs.length) return;
     if (!grid.classList.contains('fit')) { grid.style.setProperty('--rowh', '100px'); grid.style.setProperty('--ach', '120px'); grid.classList.add('fit'); }
     var hasAc = !!grid.querySelector('.acc');
-    var r0 = parseFloat(grid.style.getPropertyValue('--rowh')) || 100, a0 = parseFloat(grid.style.getPropertyValue('--ach')) || 120;
     var k = Math.min(4, labs.length), last = labs[k - 1], cs = getComputedStyle(board);
     var used = last.getBoundingClientRect().bottom - board.getBoundingClientRect().top + parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth);
-    var fixed = used - k * r0 - (hasAc ? a0 : 0);
+    var rows = 0; for (var j = 0; j < k; j++) rows += labs[j].getBoundingClientRect().height;
+    var acEl = grid.querySelector('.acc'), fixed = used - rows - (acEl ? acEl.getBoundingClientRect().height : 0);
     var top = 0;
     document.querySelectorAll('.vtabs, .toprow').forEach(function (e) { var p = getComputedStyle(e).position; if (p === 'sticky' || p === 'fixed') top = Math.max(top, e.getBoundingClientRect().height); });
-    var avail = screenH() - top - 4, small = avail < 560;
+    var avail = screenH() - top - 4, small = avail < 560 || window.innerWidth <= 760;
+    grid.classList.toggle('lmvside', small);
     var room = avail - fixed, minAc = small ? 76 : 120, rowh, ach = 0;
     if (hasAc) { rowh = room / 5; ach = rowh; if (rowh < minAc) { ach = minAc; rowh = (room - minAc) / 4; } }
     else rowh = room / 4;
@@ -2041,20 +2047,28 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     if (hasAc) ach = Math.floor(Math.max(minAc, Math.min(240, ach)));
     /* photo gets whatever the name, numbers and arrows leave over */
     var lab = labs[0], ls = getComputedStyle(lab), txt = parseFloat(ls.paddingTop) + parseFloat(ls.paddingBottom), cnt = 0;
-    [].forEach.call(lab.children, function (c) { if (!c.classList.contains('pho') && c.getClientRects().length) { txt += c.getBoundingClientRect().height; cnt++; } });
+    [].forEach.call(lab.children, function (c) { if (!c.classList.contains('pho') && c.getClientRects().length && getComputedStyle(c).position !== 'absolute') { txt += c.getBoundingClientRect().height; cnt++; } });
     txt += cnt * (parseFloat(ls.rowGap) || 0) + 2;
-    var phoh = Math.min(96, Math.floor(rowh - txt));
+    /* computer and phone held upright: always name + photo; phone on its side: name only */
+    var wantPho = !(window.matchMedia && matchMedia('(orientation: landscape) and (max-height: 520px)').matches);
+    if (wantPho && grid.querySelector('.lab .pho') && rowh < txt + (small ? 44 : 56)) {
+      rowh = Math.ceil(txt + (small ? 44 : 56));
+      if (hasAc) ach = Math.max(small ? 72 : 96, Math.floor(room - 4 * rowh)); /* A/C gives up some height first */
+    }
+    var phoh = wantPho ? Math.min(96, Math.floor(rowh - txt)) : 0;
     grid.style.setProperty('--rowh', rowh + 'px');
     grid.style.setProperty('--ach', ach + 'px');
     grid.style.setProperty('--phoh', Math.max(0, phoh) + 'px');
-    grid.classList.toggle('nopho', phoh < 26);
-    grid.classList.toggle('rowsm', rowh < 64);
-    grid.classList.toggle('rowtiny', rowh < 46);
+    grid.classList.toggle('nopho', !wantPho);
+    grid.classList.toggle('rowsm', !wantPho && rowh < 64);
+    grid.classList.toggle('rowtiny', !wantPho && rowh < 46);
     grid.classList.toggle('acsm', hasAc && ach < 136);
+    grid.classList.toggle('acxs', hasAc && ach < 100);
   }
-  var fitTimer = null;
+  var fitTimer = null, fitSize = '';
   function refit() { clearTimeout(fitTimer); fitTimer = setTimeout(function () { fitRows(curView); }, 80); }
-  window.addEventListener('resize', refit);
+  /* the phone's address bar sliding away is a resize too: only refit when the screen itself changed */
+  window.addEventListener('resize', function () { var z = window.innerWidth + 'x' + Math.round(screenH()); if (z !== fitSize) { fitSize = z; refit(); } });
   window.addEventListener('orientationchange', refit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
   function setAc(iso, f, raw) {
