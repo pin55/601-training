@@ -154,6 +154,26 @@ button, .chk { font: inherit; }
 .wk b { display: block; font-size: 14px; font-weight: 700; }
 .wk small { display: block; font-family: var(--font-code); font-size: 11.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .wk.now { background: var(--accent-soft); }
+/* holidays (2-week view) */
+#grid_d .wk { cursor: pointer; }
+#grid_d .wk.hol { background: color-mix(in srgb, var(--k-red) 12%, transparent); }
+#grid_d .wk.hol b, #grid_d .wk.hol small { color: var(--k-red); }
+.holtag { display: block; margin: 4px auto 0; width: fit-content; max-width: 100%; padding: 1px 8px; border-radius: 99px; background: var(--k-red); color: #fff; font-size: 10.5px; font-weight: 600; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cellbox.hol { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--k-red) 10%, transparent) 0 7px, transparent 7px 14px), var(--well); }
+.cellbox.hol .add { display: none; }
+.tot.hol .nums, .tot.hol .meter { visibility: hidden; }
+.tot.hol { position: relative; }
+.tot.hol::after { content: "หยุด"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--k-red); }
+.edchoice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.edchoice label { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; }
+.edchoice input { position: absolute; opacity: 0; pointer-events: none; }
+.edchoice b { font-size: 15px; color: var(--ink); }
+.edchoice small { font-size: 12px; color: var(--ink-2); line-height: 1.35; }
+.edchoice .sw { display: block; height: 26px; border-radius: 7px; margin-bottom: 6px; background: var(--well); border: 1px solid var(--line); }
+.edchoice .sw.hol { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--k-red) 22%, transparent) 0 5px, transparent 5px 10px), var(--well); border-color: color-mix(in srgb, var(--k-red) 40%, transparent); }
+.edchoice label:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.edchoice label.c-hol:has(input:checked) { border-color: var(--k-red); box-shadow: 0 0 0 1px var(--k-red); background: color-mix(in srgb, var(--k-red) 6%, var(--surface)); }
+.edchoice label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wk.now b::after { content: " · สัปดาห์นี้"; font-weight: 500; font-size: 11px; color: var(--accent-ink); }
 
 .band { grid-column: 1 / -1; border-radius: 8px; padding: 0; font-weight: 700; font-size: 13px; letter-spacing: .03em; }
@@ -609,7 +629,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
     <span class="status" id="status" role="status" aria-live="polite"></span>
     <button class="btn" id="logout" type="button" hidden>ออกจากระบบ</button>
   </div>
-  <p class="hint" id="hint">คลิกที่ชื่อคน ชื่อแถบ หรือชื่อสัปดาห์ เพื่อแก้ไขข้อความได้เอง กดปุ่ม ตั้งวันที่ตาราง เพื่อเลื่อนวันที่ทั้งตาราง กดปุ่ม + ใต้แต่ละช่องเพื่อเพิ่มหรือลดเที่ยวบิน หรือชี้ที่การ์ดแล้วกดปุ่มลบ (บนจอสัมผัสให้แตะการ์ดก่อน) ลากการ์ดไปวางสัปดาห์หรือแถวอื่นได้ (บนจอสัมผัสให้แตะค้างเล็กน้อยก่อนลาก) หรือแตะการ์ดแล้วแตะช่องปลายทาง ใช้ลูกศรย้ายการ์ดที่โฟกัสอยู่ได้ ลากไปที่คลังด้านล่างเพื่อพักไว้ กดปุ่ม "+ เพิ่มคน" ที่แถบกลุ่มเพื่อเพิ่มรายชื่อ กด "+ เพิ่มแถบ" ด้านล่างรายชื่อเพื่อเพิ่มกลุ่มใหม่ (คลิกชื่อแถบเพื่อเปลี่ยนชื่อ หรือลบแถบที่ไม่มีคนอยู่) และกดที่ชื่อคนเพื่อแก้ไขหรือลบ</p>
+  <p class="hint" id="hint">คลิกที่ชื่อคน ชื่อแถบ หรือชื่อสัปดาห์ เพื่อแก้ไขข้อความได้เอง กดปุ่ม ตั้งวันที่ตาราง เพื่อเลื่อนวันที่ทั้งตาราง กดปุ่ม + ใต้แต่ละช่องเพื่อเพิ่มหรือลดเที่ยวบิน หรือชี้ที่การ์ดแล้วกดปุ่มลบ (บนจอสัมผัสให้แตะการ์ดก่อน) ลากการ์ดไปวางสัปดาห์หรือแถวอื่นได้ (บนจอสัมผัสให้แตะค้างเล็กน้อยก่อนลาก) หรือแตะการ์ดแล้วแตะช่องปลายทาง ใช้ลูกศรย้ายการ์ดที่โฟกัสอยู่ได้ ลากไปที่คลังด้านล่างเพื่อพักไว้ กดปุ่ม "+ เพิ่มคน" ที่แถบกลุ่มเพื่อเพิ่มรายชื่อ กด "+ เพิ่มแถบ" ด้านล่างรายชื่อเพื่อเพิ่มกลุ่มใหม่ (คลิกชื่อแถบเพื่อเปลี่ยนชื่อ หรือลบแถบที่ไม่มีคนอยู่) และกดที่ชื่อคนเพื่อแก้ไขหรือลบ ในหน้าวางแผน 2 สัปดาห์ กดที่หัววันเพื่อตั้งเป็นวันหยุดราชการ</p>
 
   <div class="qbar" id="qbar" hidden></div>
   <div class="board view" id="board_w" hidden><div class="grid" id="grid_w" data-view="w"></div></div>
@@ -974,6 +994,10 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
     });
     d.stOrder = (Array.isArray(m.stOrder) ? m.stOrder : []).filter(function (id, i, a) { return typeof id === 'string' && d.people[id] && a.indexOf(id) === i; });
     if (!d.stOrder.length) delete d.stOrder;
+    if (m.hol && typeof m.hol === 'object') {
+      var hh = {}; Object.keys(m.hol).forEach(function (k) { if (parseIso(k) && typeof m.hol[k] === 'string') hh[k] = m.hol[k].slice(0, 30).trim() || 'วันหยุดราชการ'; });
+      if (Object.keys(hh).length) d.hol = hh;
+    }
     d.place = {};
     QIDS.concat(['d']).forEach(function (k) {
       var src = m.place && m.place[k] && typeof m.place[k] === 'object' ? m.place[k] : null, out = {}, any = false;
@@ -1196,7 +1220,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
     COLS.forEach(function (w) { var x = m.cols[w.key]; w.t = x.t; });
     applyDates(m.start, m.dstart);
     renderQbar();
-    renderHead('w'); renderHead('d');
+    renderHead('w'); renderHead('d'); markHolidays();
     document.querySelectorAll('.lab[data-person]').forEach(function (l) {
       var p = PEOPLE_BY_ID[l.dataset.person];
       l.querySelector('.nm').textContent = p.name; l.querySelector('.un').textContent = p.unit;
@@ -1404,6 +1428,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
   }
   function moveTo(id, key) {
     if (readOnly) return;
+    if (key !== 'park' && holOfKey(key.split('_')[1]) != null) { setStatus('วันนั้นเป็นวันหยุด ใส่เที่ยวไม่ได้', 'warn'); return; }
     var next = clone(state), card = withoutCard(next, id);
     if (!card) return;
     if (key === 'park') next.parked.push(card); else next.cells[key].push(card);
@@ -1622,12 +1647,28 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
     $('#edT').textContent = title;
     var box = $('#edFields'); box.innerHTML = '';
     fields.forEach(function (fd) {
+      if (fd.choice) {
+        var g = mk('div', 'edrow edchoice'); g.setAttribute('role', 'radiogroup');
+        fd.choice.forEach(function (o) {
+          var lb = mk('label', 'c-' + o[0], '<input type="radio" name="edc"><i class="sw' + (o[0] === 'hol' ? ' hol' : '') + '"></i><b></b><small></small>');
+          var r = lb.querySelector('input'); r.value = o[0]; r.checked = fd.val === o[0];
+          lb.querySelector('b').textContent = o[1]; lb.querySelector('small').textContent = o[2];
+          g.appendChild(lb);
+        });
+        g.addEventListener('change', function () { edShow(); });
+        box.appendChild(g); return;
+      }
       var l = mk('label', 'edrow'), sp = mk('span'), inp = document.createElement(fd.area ? 'textarea' : 'input');
+      if (fd.show) l.dataset.show = fd.show;
       sp.textContent = fd.label; if (fd.area) inp.rows = 3; else inp.type = 'text'; inp.maxLength = fd.max || 40; inp.value = fd.val; inp.autocomplete = 'off';
       l.appendChild(sp); l.appendChild(inp); box.appendChild(l);
     });
-    editorEl.hidden = false;
-    var first = box.querySelector('input, textarea'); first.focus(); first.select();
+    editorEl.hidden = false; edShow();
+    var first = box.querySelector('input:checked, input, textarea'); first.focus(); if (first.type !== 'radio') first.select();
+  }
+  function edShow() {
+    var c = $('#edFields input[name="edc"]:checked');
+    $('#edFields').querySelectorAll('[data-show]').forEach(function (r) { r.hidden = !c || c.value !== r.dataset.show; });
   }
   function closeEditor() {
     editorEl.hidden = true;
@@ -1635,7 +1676,10 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
   }
   $('#edForm').addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var vals = Array.prototype.map.call($('#edFields').querySelectorAll('input, textarea'), function (i) { return i.value.trim(); });
+    var vals = Array.prototype.map.call($('#edFields').children, function (row) {
+      var c = row.querySelector('input:checked'); if (c && c.type === 'radio') return c.value;
+      var i = row.querySelector('input, textarea'); return i ? i.value.trim() : '';
+    });
     var cb = ed.onSave; closeEditor(); if (cb) cb(vals);
   });
   $('#edCancel').addEventListener('click', closeEditor);
@@ -1725,6 +1769,51 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
       else if (iso >= cut) keep[fk] = far[fk];
     });
     if (Object.keys(keep).length) s.dfar = keep; else delete s.dfar;
+  }
+  /* ---------- Holidays (2-week view) ---------- */
+  var TH_DAY = { 'จันทร์': 'วันจันทร์', 'อังคาร': 'วันอังคาร', 'พุธ': 'วันพุธ', 'พฤหัสบดี': 'วันพฤหัสบดี', 'ศุกร์': 'วันศุกร์' };
+  var HOL_DEF = 'วันหยุดราชการ';
+  function colIso(c) { return isoOf(new Date(c.s[0], c.s[1] - 1, c.s[2])); }
+  function holOfKey(key) { var c = COL_BY_KEY[key]; return c && c.view === 'd' ? ((state.meta.hol || {})[colIso(c)]) : undefined; }
+  function openDay(key, el) {
+    if (readOnly) return;
+    var c = COL_BY_KEY[key], iso = colIso(c), d = parseIso(iso), h = (state.meta.hol || {})[iso];
+    var title = (TH_DAY[c.t] || c.t) + ' ' + d.getDate() + ' ' + TH_MON[d.getMonth()] + ' ' + String((d.getFullYear() + 543) % 100);
+    openEditor(title, [
+      { choice: [['work', 'วันปกติ', 'ใส่เที่ยวบินได้ตามปกติ'], ['hol', 'วันหยุดราชการ', 'ปิดทั้งคอลัมน์ ไม่มีเที่ยวบิน']], val: h != null ? 'hol' : 'work' },
+      { label: 'ชื่อวันหยุด (เว้นว่างได้) เช่น วันสิ้นปี', val: h && h !== HOL_DEF ? h : '', max: 30, show: 'hol' }
+    ], function (v) { setHoliday(iso, v[0] === 'hol', v[1]); }, el);
+  }
+  function setHoliday(iso, on, name) {
+    var next = clone(state), m = next.meta, moved = 0;
+    m.hol = m.hol || {};
+    if (on) {
+      m.hol[iso] = name || HOL_DEF;
+      var key = null; DAYS.forEach(function (c) { if (colIso(c) === iso) key = c.key; });
+      m.order.forEach(function (pid) {
+        var lists = [];
+        if (key && next.cells[pid + '_' + key]) { lists.push(next.cells[pid + '_' + key]); next.cells[pid + '_' + key] = []; }
+        if (next.dfar && next.dfar[pid + '_' + iso]) { lists.push(next.dfar[pid + '_' + iso]); delete next.dfar[pid + '_' + iso]; }
+        lists.forEach(function (l) { moved += l.length; next.parked = next.parked.concat(l); });
+      });
+      if (next.dfar && !Object.keys(next.dfar).length) delete next.dfar;
+    } else delete m.hol[iso];
+    if (!Object.keys(m.hol).length) delete m.hol;
+    commit(next);
+    if (moved) setStatus('ย้าย ' + moved + ' เที่ยวในวันหยุดไปคลังพักแล้ว', 'warn');
+  }
+  function markHolidays() {
+    var hol = state.meta.hol || {};
+    DAYS.forEach(function (c) {
+      var h = hol[colIso(c)], on = h != null;
+      var hd = GRIDS.d.querySelector('.wk[data-week="' + c.key + '"]');
+      if (hd) {
+        hd.classList.toggle('hol', on); hd.title = readOnly ? (on ? h : '') : (on ? 'วันหยุด: ' + h + ' · คลิกเพื่อแก้ไข' : 'คลิกเพื่อตั้งเป็นวันหยุด');
+        if (on) { var t = mk('span', 'holtag'); t.textContent = h; hd.appendChild(t); }
+      }
+      PEOPLE.forEach(function (p) { var e = cellEls[p.id + '_' + c.key]; if (e && e.parentElement) e.parentElement.classList.toggle('hol', on); });
+      var tt = $('#tot_' + c.key); if (tt) tt.classList.toggle('hol', on);
+    });
   }
   function editMeta(fn) { var next = clone(state); fn(next.meta); commit(next); }
   function sylFromText(txt, unit) {
@@ -1880,6 +1969,8 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
       openEditor('แก้ไขชื่อแถบ', [{ label: 'ชื่อ', val: bandName(k), max: 24 }], function (v) {
         if (!v[0]) return; editMeta(function (mm) { mm.bands.forEach(function (b) { if (b.id === k) b.name = v[0]; }); });
       }, el, (empty && m.bands.length > 1) ? function () { removeBand(k); } : null, 'ลบแถบนี้');
+    } else if (kind === 'week' && COL_BY_KEY[el.dataset.week].view === 'd') {
+      openDay(el.dataset.week, el);
     } else if (kind === 'week') {
       var n = el.dataset.week, w = m.cols[n], day = COL_BY_KEY[n].view === 'd';
       openEditor(day ? 'แก้ไขชื่อวัน' : 'แก้ไขชื่อสัปดาห์', [{ label: day ? 'ชื่อวัน' : 'ชื่อสัปดาห์ (วันที่คำนวณจากปุ่ม ตั้งวันที่ตาราง)', val: w.t, max: 24 }], function (v) {
@@ -2287,6 +2378,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
         group: {
           name: 'sorties', pull: true,
           put: function (to, from, drag) {
+            if (to.el.dataset.week && holOfKey(to.el.dataset.week) != null) return false;
             if (!lockOwner) return true;
             var host = to.el;
             return host.id === 'park' || host.dataset.person === drag.dataset.owner;
