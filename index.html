@@ -1061,6 +1061,15 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
       });
     });
     (Array.isArray(s.parked) ? s.parked : []).forEach(function (x) { var c = take(x); if (c) out.parked.push(c); });
+    if (s.dfar && typeof s.dfar === 'object') {
+      out.dfar = {};
+      Object.keys(s.dfar).forEach(function (fk) {
+        var mm = /^([a-z0-9]{1,12})_(\d{4}-\d{2}-\d{2})$/i.exec(fk); if (!mm || !idSet[mm[1]] || !Array.isArray(s.dfar[fk])) return;
+        var l = []; s.dfar[fk].forEach(function (x) { var c = take(x); if (c) l.push(c); });
+        if (l.length) out.dfar[fk] = l;
+      });
+      if (!Object.keys(out.dfar).length) delete out.dfar;
+    }
     out.plans = {};
     QIDS.forEach(function (q) {
       var src = s.plans && s.plans[q] && typeof s.plans[q] === 'object' ? s.plans[q] : null; if (!src || q === meta.q) return;
@@ -1371,6 +1380,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
   }
   function readDOM() {
     var s = { cells: {}, parked: [], meta: state.meta, status: state.status, done: state.done, orders: state.orders, plans: state.plans, splans: state.splans };
+    if (state.dfar) s.dfar = state.dfar;
     function ids(el) {
       return Array.prototype.map.call(el.querySelectorAll(':scope > .card'), function (x) { return CARDS[x.dataset.id]; }).filter(Boolean);
     }
@@ -1686,14 +1696,36 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
       { label: 'วันจันทร์แรกของมุมมอง 2 สัปดาห์', val: toBE(m.dstart), max: 10 }], function (v) {
       var fyIn = parseInt(v[0], 10), fy = fyIn > 2400 ? fyIn - 543 : fyIn, q2 = fromDMY(v[1]), q3 = fromDMY(v[2]), q4 = fromDMY(v[3]), b = fromDMY(v[4]);
       if (!(fy >= 2025 && fy <= 2100) || !q2 || !q3 || !q4 || !b) { setStatus('รูปแบบไม่ถูกต้อง ปีเป็น พ.ศ. เช่น 2570 วันที่ใช้ วัน/เดือน/ปี เช่น 04/01/2027', 'warn'); return; }
-      editMeta(function (mm) {
-        if (fy !== mm.fy) { mm.fy = fy; QIDS.forEach(function (q) { mm.qs[q] = qDefault(fy, q); }); }
-        else { mm.qs.q2 = q2; mm.qs.q3 = q3; mm.qs.q4 = q4; }
-        mm.start = mm.qs[mm.q]; mm.dstart = b;
-      });
+      var next = clone(state), mm = next.meta, oldD = mm.dstart;
+      if (fy !== mm.fy) { mm.fy = fy; QIDS.forEach(function (q) { mm.qs[q] = qDefault(fy, q); }); }
+      else { mm.qs.q2 = q2; mm.qs.q3 = q3; mm.qs.q4 = q4; }
+      mm.start = mm.qs[mm.q]; mm.dstart = b;
+      if (oldD !== b) shiftDays(next, oldD, b);
+      commit(next);
     }, $('#setdates'));
   }
   $('#setdates').addEventListener('click', setDates);
+  /* 2-week cards follow their date: when the window moves, each card goes to the column of its own day.
+     Cards outside the window wait in s.dfar (keyed person_date) and come back when the window reaches them. */
+  function dayIso(base, i) { return isoOf(addDays(parseIso(base) || parseIso(BASE.meta.dstart), Math.floor(i / 5) * 7 + i % 5)); }
+  function shiftDays(s, from, to) {
+    var far = s.dfar || {}, keep = {}, at = {}, cut = isoOf(addDays(parseIso(to), -180));
+    s.meta.order.forEach(function (pid) {
+      DAYS.forEach(function (c, i) {
+        var k = pid + '_' + c.key, l = s.cells[k] || [];
+        if (l.length) { var fk = pid + '_' + dayIso(from, i); far[fk] = (far[fk] || []).concat(l); }
+        s.cells[k] = [];
+      });
+    });
+    DAYS.forEach(function (c, i) { at[dayIso(to, i)] = c.key; });
+    Object.keys(far).forEach(function (fk) {
+      var j = fk.lastIndexOf('_'), pid = fk.slice(0, j), iso = fk.slice(j + 1);
+      if (!s.meta.people[pid]) return;
+      if (at[iso]) s.cells[pid + '_' + at[iso]] = s.cells[pid + '_' + at[iso]].concat(far[fk]);
+      else if (iso >= cut) keep[fk] = far[fk];
+    });
+    if (Object.keys(keep).length) s.dfar = keep; else delete s.dfar;
+  }
   function editMeta(fn) { var next = clone(state); fn(next.meta); commit(next); }
   function sylFromText(txt, unit) {
     txt = (txt || '').replace(/\s/g, '');
