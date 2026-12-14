@@ -6,7 +6,7 @@
 <title>Timeline วางแผนการฝึก นบ.ฝูง.601</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#07090a">
-<script>try{var t=localStorage.getItem("theme601");if(t==="dark"||t==="light"||t==="cream"||t==="blue")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme601");if(t==="dark"||t==="light"||t==="blue"||t==="red"||t==="gold")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -45,24 +45,12 @@
   --label-w: 176px;
   --col-w: 128px;
 }
-/* Themes: black (default cockpit), white, cream */
+/* Themes: black (default cockpit), white, blue, red, gold */
 :root { color-scheme: light;
   --bg: #f1f2f4; --surface: #ffffff; --well: #f5f6f8; --ink: #14181f; --ink-2: #5a6472; --line: #d9dde3;
   --k-amber: #b45f06; --k-amberdim: #e2bf86; --k-green: #1b8a50; --k-blue: #2c5fc4; --k-violet: #6b4fd6; --k-red: #d12f2f; --k-redsoft: #b42323;
   --k-on: #ffffff; --k-hi: #14181f; --k-panel: #ffffff; --k-well: #f1f3f6; --k-line: #d9dde3; --k-line2: #e6e9ee; --k-line3: #c3cad5;
   --k-mute: #6b7788; --k-plan: #fff3d6; --k-av: #e3f4ea;
-}
-:root[data-theme="cream"] { color-scheme: light;
-  --bg: #efe6d0; --surface: #fbf5e6; --well: #f4ead2; --ink: #2d2616; --ink-2: #706346; --line: #dccfae; --scrim: rgba(45, 38, 22, .45);
-  --accent: #b5560f; --accent-soft: #f3dcc0; --accent-ink: #7a3a08; --p2-soft: #eadfc4; --p2-ink: #6a4a30;
-  --day-bg: #e3e6ec; --day-fg: #243a63; --day-line: #c5cbd8;
-  --night-bg: #5d5a52; --night-fg: #fbf5e6;
-  --check-bg: #dfe9cc; --check-fg: #2f4a17; --check-line: #b5c995;
-  --fam-bg: #e9e0f1; --fam-fg: #43306b; --fam-line: #cdbfe0;
-  --shadow: 0 1px 2px rgba(60, 45, 15, .14), 0 4px 10px rgba(60, 45, 15, .08);
-  --k-amber: #a65a00; --k-amberdim: #d8b97a; --k-green: #2f7d4a; --k-blue: #2f5aa8; --k-violet: #6a4cae; --k-red: #b83a2a; --k-redsoft: #9c2f20;
-  --k-on: #fbf5e6; --k-hi: #2d2616; --k-panel: #fbf5e6; --k-well: #f1e7cd; --k-line: #dccfae; --k-line2: #e8dcc0; --k-line3: #cdbf9c;
-  --k-mute: #8a7d63; --k-plan: #f6e6bd; --k-av: #e1ead2;
 }
 :root[data-theme="blue"] { color-scheme: light;
   --bg: #dcebf9; --surface: #f4f9ff; --well: #e6f0fb; --ink: #12253d; --ink-2: #4d6584; --line: #bcd2ea; --scrim: rgba(18, 37, 61, .45);
@@ -75,6 +63,30 @@
   --k-amber: #0b64b8; --k-amberdim: #9cc2e8; --k-green: #1b8a50; --k-blue: #1f5fc0; --k-violet: #6b4fd6; --k-red: #c93030; --k-redsoft: #a82424;
   --k-on: #f4f9ff; --k-hi: #12253d; --k-panel: #f4f9ff; --k-well: #e3eefa; --k-line: #bcd2ea; --k-line2: #cfe0f2; --k-line3: #a3bfdd;
   --k-mute: #5f7897; --k-plan: #d9ebfb; --k-av: #dff1e8;
+}
+:root[data-theme="red"] { color-scheme: light;
+  --bg: #ec9d98; --surface: #fff3f1; --well: #f8cdc9; --ink: #3a0c0f; --ink-2: #7f3434; --line: #de8f8a; --scrim: rgba(58, 12, 15, .5);
+  --accent: #c0141d; --accent-soft: #f4a8a2; --accent-ink: #6a0a10; --p2-soft: #f3c0bb; --p2-ink: #6e2420;
+  --day-bg: #fbd3c4; --day-fg: #70200f; --day-line: #e8a58f;
+  --night-bg: #5a3338; --night-fg: #fff3f1;
+  --check-bg: #d3eed7; --check-fg: #0c4a26; --check-line: #9fd3ac;
+  --fam-bg: #eadff6; --fam-fg: #3f2a73; --fam-line: #cdbfe8;
+  --shadow: 0 1px 2px rgba(110, 10, 15, .2), 0 4px 10px rgba(110, 10, 15, .1);
+  --k-amber: #c0141d; --k-amberdim: #de8f8a; --k-green: #1b8a50; --k-blue: #2c5fc4; --k-violet: #6b4fd6; --k-red: #b3101a; --k-redsoft: #8a0d15;
+  --k-on: #fff3f1; --k-hi: #3a0c0f; --k-panel: #fff3f1; --k-well: #f9d6d2; --k-line: #de8f8a; --k-line2: #eab0ab; --k-line3: #cf7a74;
+  --k-mute: #8f4846; --k-plan: #f9cfc5; --k-av: #dff0e2;
+}
+:root[data-theme="gold"] { color-scheme: light;
+  --bg: #f4e2a2; --surface: #fffaE6; --well: #f9edc0; --ink: #2e2308; --ink-2: #7a6422; --line: #e2c872; --scrim: rgba(46, 38, 16, .45);
+  --accent: #c28f0a; --accent-soft: #f2d27a; --accent-ink: #5e4202; --p2-soft: #f6e7b4; --p2-ink: #6e5420;
+  --day-bg: #fbe9a8; --day-fg: #5a3f04; --day-line: #e3c25e;
+  --night-bg: #5e5a4c; --night-fg: #fffdf5;
+  --check-bg: #def0d3; --check-fg: #1f4a12; --check-line: #b2d79e;
+  --fam-bg: #ece6f7; --fam-fg: #3f2e73; --fam-line: #d2c8ea;
+  --shadow: 0 1px 2px rgba(110, 85, 10, .14), 0 4px 10px rgba(110, 85, 10, .08);
+  --k-amber: #c28f0a; --k-amberdim: #e3c868; --k-green: #2c8450; --k-blue: #2c5fc4; --k-violet: #6b4fd6; --k-red: #c23a2a; --k-redsoft: #9c2f20;
+  --k-on: #fffaE6; --k-hi: #2e2308; --k-panel: #fffaE6; --k-well: #f7e8b4; --k-line: #e2c872; --k-line2: #ecd896; --k-line3: #cfae4a;
+  --k-mute: #8a6f2a; --k-plan: #f8e19a; --k-av: #e3f0d6;
 }
 :root[data-theme="dark"] {
   --k-amber: #ffb000; --k-amberdim: #6b4f00; --k-green: #3ddc84; --k-blue: #8fb4ff; --k-violet: #b9a6ff; --k-red: #ff5d5d; --k-redsoft: #ff9a9a;
@@ -438,7 +450,7 @@ button, .chk { font: inherit; }
 
 .themes { display: inline-flex; gap: 6px; align-items: center; }
 .themes button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; }
-.themes button[data-t="dark"] { background: #07090a; } .themes button[data-t="light"] { background: #ffffff; } .themes button[data-t="cream"] { background: #efe6d0; } .themes button[data-t="blue"] { background: #9cc9f2; }
+.themes button[data-t="dark"] { background: #07090a; } .themes button[data-t="light"] { background: #ffffff; } .themes button[data-t="blue"] { background: #9cc9f2; } .themes button[data-t="red"] { background: #c0141d; } .themes button[data-t="gold"] { background: linear-gradient(135deg, #fff3c4 30%, #d9a21b); }
 .themes button[aria-pressed="true"] { border-color: var(--k-amber); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--k-amber); }
 .stclear { margin-left: auto; }
 .stmv { white-space: nowrap; } .stmv .stdel { color: var(--k-red); } .stmv .stdel.warn { background: var(--k-red); color: var(--k-on); } .stmv .sb { margin-right: 4px; } .stmv .sb:disabled { opacity: .3; cursor: default; }
@@ -507,9 +519,10 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
 /* Phone and tablet */
 .tabs, .qbar { -webkit-overflow-scrolling: touch; }
 @media (max-width: 760px) {
-  .vtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 8px 16px; margin: 0 -16px 10px; }
+  .vtabs { flex-wrap: wrap; row-gap: 6px; position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 8px 16px; margin: 0 -16px 10px; }
   .vtabs::-webkit-scrollbar { display: none; }
-  .vtabs button { flex: none; white-space: nowrap; padding: 8px 14px; }
+  .vtabs button { flex: none; white-space: nowrap; padding: 7px 11px; font-size: 13px; }
+  .vtabs .themes { margin-left: 0; padding-left: 0; width: 100%; justify-content: center; gap: 12px; }
   .qbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .qchip { flex: none; }
   .head h1 { font-size: 22px; }
@@ -576,7 +589,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
     <button type="button" role="tab" id="tab_w" data-view="w" aria-selected="false">วางแผนรายไตรมาส</button>
     <button type="button" role="tab" id="tab_d" data-view="d" aria-selected="false">วางแผนล่วงหน้า 2 สัปดาห์</button>
     <button type="button" role="tab" id="tab_o" data-view="o" aria-selected="false">คำสั่งการ</button>
-    <div class="themes" id="themes" role="group" aria-label="ธีมสี"><button type="button" data-t="dark" aria-label="ธีมดำ" title="ดำ"></button><button type="button" data-t="light" aria-label="ธีมขาว" title="ขาว"></button><button type="button" data-t="cream" aria-label="ธีมครีม" title="ครีม"></button><button type="button" data-t="blue" aria-label="ธีมฟ้า" title="ฟ้า"></button></div>
+    <div class="themes" id="themes" role="group" aria-label="ธีมสี"><button type="button" data-t="light" aria-label="ธีมขาว" title="ขาว"></button><button type="button" data-t="blue" aria-label="ธีมฟ้า" title="ฟ้า"></button><button type="button" data-t="dark" aria-label="ธีมดำ" title="ดำ"></button><button type="button" data-t="red" aria-label="ธีมแดง" title="แดง"></button><button type="button" data-t="gold" aria-label="ธีมทอง" title="ทอง"></button></div>
   </nav>
 
   <div class="bar">
@@ -2457,7 +2470,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
 
 <script>
 (function () {
-  var COL = { dark: '#07090a', light: '#ffffff', cream: '#efe6d0', blue: '#dcebf9' };
+  var COL = { dark: '#07090a', light: '#ffffff', blue: '#dcebf9', red: '#ec9d98', gold: '#f4e2a2' };
   function set(t, save) {
     document.documentElement.setAttribute('data-theme', t);
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', COL[t]);
