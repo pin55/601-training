@@ -269,6 +269,24 @@ button, .chk { font: inherit; }
 #editor .panel { width: min(440px, 100%); }
 
 /* Totals */
+/* A/C status (2-week view) */
+.acband { grid-column: 1 / -1; border-radius: 8px; font-weight: 700; font-size: 13px; letter-spacing: .03em; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent-ink); }
+.acband span { position: sticky; left: 0; display: inline-block; padding: 5px 12px; }
+.acl, .acc { display: grid; grid-template-rows: repeat(4, 1fr); gap: 4px; min-height: 128px; }
+.acl { position: sticky; left: 0; z-index: 3; background: var(--surface); padding: 6px 8px 6px 4px; }
+.acl span { display: flex; align-items: center; justify-content: flex-end; font-size: 11.5px; font-weight: 600; color: var(--ink-2); text-align: right; line-height: 1.15; }
+.acc { background: var(--well); border-radius: 10px; padding: 6px; }
+.acc input { width: 100%; min-width: 0; height: 100%; min-height: 24px; text-align: center; font: 600 14px var(--font-code); font-variant-numeric: tabular-nums; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 0 4px; -moz-appearance: textfield; }
+.acc input::-webkit-outer-spin-button, .acc input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.acc input::placeholder { color: var(--ink-2); opacity: .7; font-weight: 500; }
+.acc input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+.acc input:disabled { background: transparent; border-color: transparent; color: var(--ink); opacity: 1; }
+.acc .pos { display: grid; place-items: center; border-radius: 7px; font: 700 14px var(--font-code); font-variant-numeric: tabular-nums; color: var(--ink-2); background: transparent; border: 1px dashed var(--line); }
+.acc .pos.g { background: #1b8a50; color: #fff; border-color: transparent; }
+.acc .pos.y { background: #f2c200; color: #2b2100; border-color: transparent; }
+.acc .pos.r { background: #d12f2f; color: #fff; border-color: transparent; }
+.acc.hol { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--k-red) 10%, transparent) 0 7px, transparent 7px 14px), var(--well); }
+.acc.hol input, .acc.hol .pos { visibility: hidden; }
 .tlab { font-weight: 700; font-size: 13px; padding: 10px 8px 10px 4px; display: flex; align-items: center; }
 .tot { padding: 8px 6px 6px; border-radius: 10px; background: var(--well); text-align: center; }
 .tot .nums { display: flex; justify-content: center; gap: 8px; align-items: baseline; font-family: var(--font-code); font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
@@ -1129,6 +1147,15 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
       Object.keys(st).forEach(function (p) { if (Object.keys(st[p]).length) any = true; });
       if (any) out.splans[q] = st;
     });
+    if (s.ac && typeof s.ac === 'object') {
+      var ac = {}, oldest = isoOf(addDays(new Date(), -400));
+      Object.keys(s.ac).forEach(function (k) {
+        var x = s.ac[k]; if (!parseIso(k) || k < oldest || !x || typeof x !== 'object') return;
+        var o = {}; ['m', 'n', 'e'].forEach(function (f) { var n = parseInt(x[f], 10); if (n >= 0 && n <= 999) o[f] = n; });
+        if (Object.keys(o).length) ac[k] = o;
+      });
+      if (Object.keys(ac).length) out.ac = ac;
+    }
     register(out);
     return out;
   }
@@ -1152,6 +1179,19 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     var grid = GRIDS[view], cols = VIEWCOLS[view];
     grid.style.setProperty('--n', cols.length);
     grid.appendChild(mk('div', 'corner', 'รายชื่อ'));
+    if (view === 'd') {
+      grid.appendChild(mk('div', 'acband', '<span>A/C Status</span>'));
+      grid.appendChild(mk('div', 'acl', '<span>Missions</span><span>Now FMC</span><span>Expect FMC</span><span>Possibility</span>'));
+      cols.forEach(function (w) {
+        var a = mk('div', 'acc'); a.dataset.week = w.key;
+        [['m', 'Missions'], ['n', 'Now FMC'], ['e', 'Expect FMC']].forEach(function (f) {
+          var i = document.createElement('input'); i.type = 'text'; i.inputMode = 'numeric'; i.maxLength = 3; i.autocomplete = 'off';
+          i.dataset.f = f[0]; i.setAttribute('aria-label', f[1] + ' ' + w.t + ' ' + w.r); a.appendChild(i);
+        });
+        a.appendChild(mk('div', 'pos'));
+        grid.appendChild(a);
+      });
+    }
     BANDS.forEach(function (bd, bi) {
       var pri = bd.id;
       var band = mk('div', 'band p' + (bi % 2 + 1), '<span data-edit="band" data-pri="' + pri + '" tabindex="0" role="button" title="คลิกเพื่อแก้ไขชื่อ"></span><span class="bmv"><button type="button" data-bmv="-1" data-b="' + pri + '" title="เลื่อนแถบขึ้น" aria-label="เลื่อนแถบขึ้น">▲</button><button type="button" data-bmv="1" data-b="' + pri + '" title="เลื่อนแถบลง" aria-label="เลื่อนแถบลง">▼</button></span>');
@@ -1187,7 +1227,7 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
   function renderHead(view) {
     var grid = GRIDS[view];
     grid.querySelectorAll('.month, .wk').forEach(function (e) { e.remove(); });
-    var anchor = grid.querySelector('.band'), months = [], cols = VIEWCOLS[view];
+    var anchor = grid.querySelector('.acband, .band'), months = [], cols = VIEWCOLS[view];
     cols.forEach(function (w) {
       var last = months[months.length - 1];
       if (last && last.m === w.m) { last.span++; last.ns.push(w.key); } else months.push({ m: w.m, span: 1, ns: [w.key] });
@@ -1234,7 +1274,7 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     COLS.forEach(function (w) { var x = m.cols[w.key]; w.t = x.t; });
     applyDates(m.start, m.dstart);
     renderQbar();
-    renderHead('w'); renderHead('d'); markHolidays();
+    renderHead('w'); renderHead('d'); markHolidays(); renderAc();
     document.querySelectorAll('.lab[data-person]').forEach(function (l) {
       var p = PEOPLE_BY_ID[l.dataset.person];
       l.querySelector('.nm').textContent = p.name; l.querySelector('.un').textContent = p.unit;
@@ -1422,6 +1462,7 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
   function readDOM() {
     var s = { cells: {}, parked: [], meta: state.meta, status: state.status, done: state.done, orders: state.orders, plans: state.plans, splans: state.splans };
     if (state.dfar) s.dfar = state.dfar;
+    if (state.ac) s.ac = state.ac;
     function ids(el) {
       return Array.prototype.map.call(el.querySelectorAll(':scope > .card'), function (x) { return CARDS[x.dataset.id]; }).filter(Boolean);
     }
@@ -1889,6 +1930,57 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
       var tt = $('#tot_' + c.key); if (tt) tt.classList.toggle('hol', on);
     });
   }
+  /* ---------- A/C status (2-week view): kept by date, editable by admins and trainees ---------- */
+  function acPos(d) {
+    var n = d.n, e = d.e != null ? d.e : n, m = d.m || 0;
+    if (e == null || e <= 0) return null;
+    return (e - m) / e * 100;
+  }
+  function renderAc() {
+    var grid = GRIDS.d; if (!grid.querySelector('.acc')) return;
+    var ac = state.ac || {}, hol = state.meta.hol || {}, can = !readOnly || TRAINEE;
+    DAYS.forEach(function (c) {
+      var box = grid.querySelector('.acc[data-week="' + c.key + '"]'); if (!box) return;
+      var iso = colIso(c), d = ac[iso] || {};
+      box.dataset.iso = iso; box.classList.toggle('hol', hol[iso] != null);
+      box.querySelectorAll('input').forEach(function (i) {
+        i.disabled = !can;
+        if (document.activeElement !== i) i.value = d[i.dataset.f] != null ? String(d[i.dataset.f]) : '';
+        if (i.dataset.f === 'e') i.placeholder = d.n != null ? String(d.n) : '';
+      });
+      var p = acPos(d), pe = box.querySelector('.pos');
+      pe.className = 'pos' + (p == null ? '' : Math.abs(p - 50) < 1e-9 ? ' y' : p > 50 ? ' g' : ' r');
+      pe.textContent = p == null ? '–' : Math.round(p) + '%';
+      pe.title = p == null ? 'ใส่ Now FMC หรือ Expect FMC ก่อน' : '(Expect FMC − Missions) ÷ Expect FMC';
+    });
+    sizeAc();
+  }
+  function sizeAc() {
+    requestAnimationFrame(function () {
+      var lab = GRIDS.d.querySelector('.lab'), h = lab ? lab.getBoundingClientRect().height : 0;
+      GRIDS.d.querySelectorAll('.acl, .acc').forEach(function (e) { e.style.height = h > 128 ? h + 'px' : ''; });
+    });
+  }
+  window.addEventListener('resize', function () { if (curView === 'd') sizeAc(); });
+  function setAc(iso, f, raw) {
+    if (readOnly && !TRAINEE) return;
+    var v = String(raw || '').replace(/[^\d]/g, ''), next = clone(state);
+    next.ac = next.ac || {};
+    var d = next.ac[iso] = next.ac[iso] || {};
+    if (v === '') delete d[f]; else d[f] = Math.min(999, parseInt(v, 10));
+    if (!Object.keys(d).length) delete next.ac[iso];
+    if (!Object.keys(next.ac).length) delete next.ac;
+    if (JSON.stringify(next.ac || {}) === JSON.stringify(state.ac || {})) { renderAc(); return; }
+    commit(next, true); renderAc();
+  }
+  document.addEventListener('change', function (ev) {
+    var i = ev.target; if (!i || !i.dataset || !i.dataset.f || !i.closest('.acc')) return;
+    setAc(i.closest('.acc').dataset.iso, i.dataset.f, i.value);
+  });
+  document.addEventListener('keydown', function (ev) {
+    var i = ev.target; if (!i || !i.closest || !i.closest('.acc')) return;
+    if (ev.key === 'Enter') { ev.preventDefault(); i.blur(); }
+  }, true);
   function editMeta(fn) { var next = clone(state); fn(next.meta); commit(next); }
   function sylFromText(txt, unit) {
     txt = (txt || '').replace(/\s/g, '');
@@ -2558,6 +2650,7 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
   var BOARD_PF = ['name', 'unit', 'syl', 'x', 'ln', 'ph', 'h'];
   function boardOf(st) {
     var b = { status: st.status || {}, done: st.done || {}, people: {} }, mp = (st.meta && st.meta.people) || {};
+    if (st.ac) b.ac = st.ac;
     if (st.meta && st.meta.stOrder) b.stOrder = st.meta.stOrder;
     if (st.meta && st.meta.order) b.order = st.meta.order;
     if (st.meta && st.meta.bands) b.bands = st.meta.bands.map(function (x) { return x.id; });
@@ -2569,6 +2662,7 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     if (!st || !b) return st;
     st = clone(st); st.meta = st.meta || {};
     st.status = b.status || {}; st.done = b.done || {};
+    if (b.ac) st.ac = b.ac; else delete st.ac;
     if (b.stOrder) st.meta.stOrder = b.stOrder; else delete st.meta.stOrder;
     function follow(list, want) { // items of list in the order of want; anything want lacks keeps its place at the end
       var ok = list.slice(), out = [];
@@ -2720,7 +2814,7 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
       return;
     }
     clearTimeout(resetTimer); resetArmed = false; b.textContent = 'คืนค่าตารางเดิม'; b.classList.remove('warn');
-    selectedId = null; var rb = clone(BASE); rb.done = clone(state.done || {}); rb.orders = clone(state.orders || []); rb.plans = clone(state.plans || {}); rb.splans = clone(state.splans || {}); commit(rb);
+    selectedId = null; var rb = clone(BASE); rb.done = clone(state.done || {}); rb.orders = clone(state.orders || []); rb.plans = clone(state.plans || {}); rb.splans = clone(state.splans || {}); if (state.ac) rb.ac = clone(state.ac); commit(rb);
   });
 
   /* ---------- Boot ---------- */
