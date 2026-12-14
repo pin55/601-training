@@ -6,6 +6,7 @@
 <title>8 days a week</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#07090a">
+<script>window.TRAINEE601=/^\/601(\/|$)/.test(location.pathname)||/^\?601(&|$)/.test(location.search);if(window.TRAINEE601)document.documentElement.classList.add("trainee");</script>
 <script>try{var t=localStorage.getItem("theme601");if(t==="dark"||t==="light"||t==="blue"||t==="red"||t==="gold")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -117,6 +118,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-body); 
 .eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--ink-2); font-weight: 500; }
 h1 { margin: 2px 0 0; font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; font-weight: 700; text-wrap: balance; }
 .phlogo { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; margin-bottom: 10px; border-radius: 8px; background: #000; font: 700 22px/1 Arial, "Liberation Sans", Helvetica, sans-serif; letter-spacing: -.02em; }
+.trainee #tab_o, .trainee #view_o, .trainee #setdates, .trainee #reset, .trainee #pickPpl, .trainee .bar .chk, .trainee #hint, .trainee .stdel, .trainee #stClear, .trainee #stAdd [data-addp], .trainee .ro #undo { display: none !important; }
 .toprow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 18px; }
 .toprow .phlogo, .toprow .head { margin-bottom: 0; }
 .phlogo b { color: #fff; }
@@ -849,7 +851,8 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
   var lastDragEnd = 0;
   var sortables = [];
   var seq = 0;
-  var LS_KEY = 'flight-timeline-layout-v2';
+  var TRAINEE = !!window.TRAINEE601;
+  var LS_KEY = TRAINEE ? 'flight-timeline-layout-601' : 'flight-timeline-layout-v2';
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function $(s) { return document.querySelector(s); }
@@ -1699,7 +1702,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
   }
   var SYL_HINT = 'หลักสูตร (ฝคบ. / ฝนบ.1 / ฝฟ. / ฝพ. / ฝป.)';
   function addPerson(pri, fromView) {
-    if (readOnly) return;
+    if (readOnly || TRAINEE) return;
     if (PEOPLE.length >= MAX_PEOPLE) { setStatus('เพิ่มคนได้สูงสุด ' + MAX_PEOPLE + ' คน', 'warn'); return; }
     openEditor('เพิ่มคน', [{ label: 'ชื่อ', val: '' }, { label: 'สังกัด หรือหมายเหตุ (เว้นว่างได้)', val: '' }], function (v) {
       if (!v[0]) return;
@@ -1737,7 +1740,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
     setStatus('ลบแถบแล้ว กดย้อนกลับได้', 'warn');
   }
   function removePerson(id) {
-    if (readOnly || PEOPLE.length <= 1) return;
+    if (readOnly || TRAINEE || PEOPLE.length <= 1) return;
     var next = clone(state), m = next.meta;
     m.order = m.order.filter(function (q) { return q !== id; });
     delete m.people[id]; delete next.status[id]; if (next.done) delete next.done[id];
@@ -1838,7 +1841,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
       openEditor('แก้ไขรายชื่อ', flds, function (v) {
         if (!v[0]) return;
         editMeta(function (mm) { mm.people[id].name = v[0]; mm.people[id].unit = v[1]; });
-      }, el, PEOPLE.length > 1 ? function () { removePerson(id); } : null);
+      }, el, PEOPLE.length > 1 && !TRAINEE ? function () { removePerson(id); } : null);
     } else if (kind === 'band') {
       var k = +el.dataset.pri;
       var empty = !bandUsed(k);
@@ -1965,7 +1968,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
   }
   var clrArmed = false, clrTimer = null;
   document.addEventListener('click', function (ev) {
-    var b = ev.target.closest ? ev.target.closest('#stClear') : null; if (!b || readOnly) return;
+    var b = ev.target.closest ? ev.target.closest('#stClear') : null; if (!b || readOnly || TRAINEE) return;
     if (!clrArmed) {
       clrArmed = true; b.textContent = 'กดอีกครั้งเพื่อยืนยันล้างสถานะ'; b.classList.add('warn');
       clrTimer = setTimeout(function () { clrArmed = false; b.textContent = 'ล้างสถานะทั้งหมด'; b.classList.remove('warn'); }, 3500); return;
@@ -2219,12 +2222,14 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
   });
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* offline cache is optional */ }); });
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () { /* offline cache is optional */ }); });
   }
 
   /* ---------- View tabs ---------- */
   function showView(v) {
+    if (TRAINEE && v === 'o') v = 's';
     curView = v;
+    if (TRAINEE && readOnly !== (v !== 's')) { readOnly = v !== 's'; applyReadOnly(); render(); setStatus(baseStatus()); }
     ['w', 'd', 's', 'o'].forEach(function (x) {
       $(x === 's' || x === 'o' ? '#view_' + x : '#board_' + x).hidden = x !== v;
       $('#tab_' + x).setAttribute('aria-selected', x === v ? 'true' : 'false');
@@ -2345,8 +2350,33 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
     projectId: 'training-601',
     appId: '1:327837336535:web:4aae4a5ecce856a21d4192'
   };
-  var FB_EMAIL = 'piboon.pin@gmail.com';
+  var FB_ADMIN_EMAIL = 'piboon.pin@gmail.com', FB_TRAINEE_EMAIL = 'trainee601@piboon.com';
+  var FB_EMAIL = TRAINEE ? FB_TRAINEE_EMAIL : FB_ADMIN_EMAIL;
   var FB_BASE = 'https://www.gstatic.com/firebasejs/10.14.1/';
+
+  var GATE_MSG = TRAINEE ? 'ใส่รหัสผ่านผู้ฝึกเพื่อเข้าดูแผนและบอร์ดความก้าวหน้า' : 'ใส่รหัสผ่านของฝูงเพื่อดูและแก้แผน';
+  /* Data nodes: plan/layout = everything (admin only); plan/pub = layout without orders (trainees read);
+     plan/board = progress-board fields (admins and trainees write). The board overlays layout/pub on load. */
+  var BOARD_PF = ['name', 'unit', 'syl', 'x', 'ln', 'ph', 'h'];
+  function boardOf(st) {
+    var b = { status: st.status || {}, done: st.done || {}, people: {} }, mp = (st.meta && st.meta.people) || {};
+    if (st.meta && st.meta.stOrder) b.stOrder = st.meta.stOrder;
+    Object.keys(mp).forEach(function (id) { var o = {}; BOARD_PF.forEach(function (f) { if (mp[id][f] != null) o[f] = mp[id][f]; }); b.people[id] = o; });
+    return JSON.parse(JSON.stringify(b));
+  }
+  function pubOf(st) { var o = JSON.parse(JSON.stringify(st)); delete o.orders; return o; }
+  function overlayBoard(st, b) {
+    if (!st || !b) return st;
+    st = clone(st); st.meta = st.meta || {};
+    st.status = b.status || {}; st.done = b.done || {};
+    if (b.stOrder) st.meta.stOrder = b.stOrder; else delete st.meta.stOrder;
+    var bp = b.people || {}, mp = st.meta.people || {};
+    Object.keys(bp).forEach(function (id) {
+      if (!mp[id]) return;
+      BOARD_PF.forEach(function (f) { if (bp[id][f] != null) mp[id][f] = bp[id][f]; else delete mp[id][f]; });
+    });
+    return st;
+  }
 
   async function initFirebase() {
     var gate = $('#gate'), msg = $('#gateMsg'), fields = $('#gateFields'), pw = $('#gatePw'),
@@ -2368,34 +2398,58 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
       row.appendChild(b1); row.appendChild(b2); box.appendChild(row); return;
     }
     var A = m[1], D = m[2];
-    var app = m[0].initializeApp(FB_CONFIG), auth = A.getAuth(app), db = D.getDatabase(app);
-    var unsub = null, pending = 0;
+    var app = TRAINEE ? m[0].initializeApp(FB_CONFIG, 'trainee601') : m[0].initializeApp(FB_CONFIG), auth = A.getAuth(app), db = D.getDatabase(app);
+    var pending = 0;
 
-    function stopSync() { if (unsub) { try { unsub(); } catch (e) { /* ignore */ } unsub = null; } dbDoc = null; }
+    var unsubs = [];
+    function stopSync() { unsubs.forEach(function (u) { try { u(); } catch (e) { /* ignore */ } }); unsubs = []; dbDoc = null; }
     function startSync() {
       stopSync();
-      var r = D.ref(db, 'plan/layout');
+      var baseRef = D.ref(db, TRAINEE ? 'plan/pub' : 'plan/layout'), pubRef = D.ref(db, 'plan/pub'), boardRef = D.ref(db, 'plan/board');
+      var sent = { pub: null, board: null };
+      function put(ref, val) {
+        pending++;
+        var p = D.set(ref, val), done = function () { pending--; };
+        p.then(done, done); return p;
+      }
       var doc = {
         set: function (obj) {
-          pending++;
-          var p = D.set(r, JSON.parse(JSON.stringify(obj)));
-          var done = function () { pending--; };
-          p.then(done, done); return p;
+          var st = obj.state, ps = [], at = obj.updatedAt;
+          var bj = JSON.stringify(boardOf(st));
+          if (bj !== sent.board) { sent.board = bj; ps.push(put(boardRef, { v: 1, data: JSON.parse(bj), updatedAt: at })); }
+          if (!TRAINEE) {
+            ps.push(put(baseRef, JSON.parse(JSON.stringify(obj))));
+            var pj = JSON.stringify(pubOf(st));
+            if (pj !== sent.pub) { sent.pub = pj; ps.push(put(pubRef, { v: obj.v, state: JSON.parse(pj), updatedAt: at })); }
+          }
+          return Promise.all(ps).catch(function (e) { sent.pub = sent.board = null; throw e; });
         },
         onSnapshot: function (ok, bad) {
-          unsub = D.onValue(r, function (snap) {
-            ok({ exists: snap.exists(), data: function () { return snap.val(); }, metadata: { hasPendingWrites: pending > 0 } });
-          }, bad);
+          var got = { base: false, board: false }, val = { base: null, board: null }, first = true;
+          function emit() {
+            if (!got.base || !got.board) return;
+            var b = val.base, exists = !!(b && b.state);
+            var st = exists ? overlayBoard(b.state, val.board && val.board.data) : null;
+            ok({ exists: exists, data: function () { return { state: st }; }, metadata: { hasPendingWrites: pending > 0 } });
+            if (TRAINEE && !exists) setStatus('ยังไม่มีข้อมูล ให้แอดมินเปิดหน้าหลักก่อน 1 ครั้ง', 'warn');
+            if (first && exists && !TRAINEE) {
+              first = false;
+              var hadBoard = !!val.board;
+              D.get(pubRef).then(function (ps) { if (!ps.exists() || !hadBoard) { dirty = true; flush(); } }, function () { /* ignore */ });
+            }
+          }
+          unsubs.push(D.onValue(baseRef, function (snap) { got.base = true; val.base = snap.val(); emit(); }, bad));
+          unsubs.push(D.onValue(boardRef, function (snap) { got.board = true; val.board = snap.val(); emit(); }, bad));
         }
       };
       dbDoc = doc; seeded = false;
       setStatus('กำลังเชื่อมต่อ…');
-      attachDoc(doc, true);
+      attachDoc(doc, !TRAINEE);
     }
 
     var authSeen = false, authT = setTimeout(function () {
       if (authSeen) return;
-      msg.textContent = 'ใส่รหัสผ่านของฝูงเพื่อดูและแก้แผน'; fields.hidden = false; gate.hidden = false;
+      msg.textContent = GATE_MSG; fields.hidden = false; gate.hidden = false;
     }, 8000);
     A.onAuthStateChanged(auth, function (user) {
       authSeen = true; clearTimeout(authT);
@@ -2404,7 +2458,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
         startSync();
       } else {
         stopSync(); logout.hidden = true; setStatus(baseStatus());
-        msg.textContent = 'ใส่รหัสผ่านของฝูงเพื่อดูและแก้แผน';
+        msg.textContent = GATE_MSG;
         fields.hidden = false; gate.hidden = false;
         setTimeout(function () { try { pw.focus(); } catch (e) { /* ignore */ } }, 50);
       }
@@ -2467,6 +2521,10 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
   render();
   setupSortable();
   try { var sv = localStorage.getItem('flight-timeline-view'); if (sv === 'w' || sv === 'd' || sv === 's' || sv === 'o') curView = sv; } catch (e) { /* storage unavailable */ }
+  if (TRAINEE) {
+    var mf = document.querySelector('link[rel="manifest"]'); if (mf) mf.href = '/601/manifest.webmanifest';
+    if (/^\?601/.test(location.search) && history.replaceState) history.replaceState(null, '', '/601/' + location.hash);
+  }
   showView('s');
   if (!window.claude) $('#gate').hidden = false;
   setStatus(baseStatus());
