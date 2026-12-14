@@ -574,6 +574,40 @@ button, .chk { font: inherit; }
 .lab .pho, #grid_w .lab .pho { width: 100%; height: auto; aspect-ratio: 1 / 1; max-width: 96px; border-radius: 9px; }
 #grid_w .lab .pho { max-width: 100px; }
 @media (orientation: landscape) and (max-height: 520px) { .lab .pho, #grid_w .lab .pho { max-width: 60px; border-radius: 6px; } }
+/* fit: header + A/C + 4 people fill one screen (sizes set by fitRows) */
+.grid.fit .lab, .grid.fit .cellbox { height: var(--rowh); min-height: 0; overflow: hidden; }
+.grid.fit .lab { padding-top: 4px; padding-bottom: 4px; }
+.grid.fit .cell { min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+#grid_w.fit .lab .pho, #grid_d.fit .lab .pho { flex: none; width: auto; height: var(--phoh, 60px); max-width: 100%; object-fit: cover; }
+#grid_w.fit.nopho .lab .pho, #grid_d.fit.nopho .lab .pho { display: none; }
+.grid.fit.rowsm .cellbox { padding: 3px; gap: 2px; }
+.grid.fit.rowsm .add { height: 14px; font-size: 11px; }
+.grid.fit.rowsm .lab .lmv { margin-top: 1px; }
+.grid.fit .acl, .grid.fit .acc { height: var(--ach); min-height: 0; }
+.grid.fit.acsm .acl { padding-top: 2px; padding-bottom: 2px; }
+.grid.fit.acsm .acl span { font-size: 10px; margin: 1px 0; }
+.grid.fit.acsm .acl span small { display: none; }
+.grid.fit.acsm .acc { padding: 2px 4px 3px; border-radius: 9px; }
+.grid.fit.acsm .acr { margin: 1px 0; }
+.grid.fit.acsm .acc input { font-size: 13px; min-height: 0; height: 100%; }
+.grid.fit.acsm .acc .pos { min-height: 0; height: 100%; margin-top: 1px; padding: 2px 5px 3px; gap: 2px; }
+.grid.fit.acsm .acc .pos b { font-size: 12px; }
+.grid.fit.acsm .acc .pos i { height: 3px; }
+.grid.fit.acsm .acband { padding: 3px 10px; }
+.grid.fit.acsm .aclegend .f { display: none; }
+.grid.fit.rowsm .lab { padding-top: 2px; padding-bottom: 2px; }
+.grid.fit.rowsm .band span { padding-top: 2px; padding-bottom: 2px; }
+.grid.fit.rowsm .bmv button { padding: 1px 5px; }
+.grid.fit.rowsm.acsm .acband { padding: 2px 8px; font-size: 11px; }
+.grid.fit.rowsm.acsm .acband .act { font-size: 11.5px; } .grid.fit.rowsm.acsm .acband .act i { width: 16px; height: 16px; font-size: 9px; }
+.grid.fit.rowsm.acsm .aclegend { font-size: 10px; gap: 8px; }
+.grid.fit.rowsm .month { padding: 1px 0; }
+.grid.fit.rowsm .wk { padding: 2px 2px 3px; }
+.grid.fit.rowsm .band span { padding-top: 1px; padding-bottom: 1px; }
+.grid.fit.rowtiny .lab .ct { display: none; }
+.grid.fit.rowtiny .cellbox { position: relative; padding: 2px; }
+.grid.fit.rowtiny .add { position: absolute; top: 1px; right: 1px; width: 15px; height: 15px; border-radius: 50%; font-size: 11px; z-index: 1; background: var(--surface); opacity: .8; }
+.grid.fit.rowtiny .cell { gap: 2px; }
 /* one-line names */
 .grid .lab .nm, .grid .lab .ct { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; overflow-wrap: normal; }
 #grid_w .lab .nm, #grid_d .lab .nm { font-size: 12.5px; }
@@ -627,6 +661,7 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
 }
 /* Phone held sideways: show every week / day without scrolling */
 @media (orientation: landscape) and (max-height: 520px) {
+  .vtabs { position: static; margin-bottom: 8px; }
   #grid_w { --label-w: 86px; --col-w: 20px; gap: 2px; }
   #grid_d { --label-w: 90px; --col-w: 40px; gap: 3px; }
   #grid_w .card, #grid_d .card { padding: 3px 2px; gap: 1px 2px; border-radius: 5px; }
@@ -1354,6 +1389,7 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     state.parked.forEach(function (card) { park.appendChild(cardEl(card)); });
     if (selectedId && !CARDS[selectedId]) selectedId = null;
     relabel(); refreshSel(); updateTotals(); updateUndo(); renderDash(); renderOrders();
+    fitRows(curView);
   }
 
   function hiddenIn(pid, view) {
@@ -1970,15 +2006,57 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
       pe.querySelector('i').style.setProperty('--p', p == null ? '0%' : Math.max(0, Math.min(100, p)) + '%');
       pe.title = p == null ? 'ใส่ Now FMC หรือ Expect FMC ก่อน' : '(Expect FMC − Missions) ÷ Expect FMC';
     });
-    sizeAc();
   }
-  function sizeAc() {
-    requestAnimationFrame(function () {
-      var lab = GRIDS.d.querySelector('.lab'), h = lab ? lab.getBoundingClientRect().height : 0;
-      GRIDS.d.querySelectorAll('.acl, .acc').forEach(function (e) { e.style.height = h > 128 ? h + 'px' : ''; });
-    });
+  /* Size rows so the day header, the A/C rows and four people fill exactly one screen. */
+  var vhProbe = null;
+  function screenH() {
+    if (!vhProbe) {
+      vhProbe = document.createElement('div');
+      vhProbe.style.cssText = 'position:fixed;left:-10px;top:0;width:1px;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+      document.body.appendChild(vhProbe);
+    }
+    return vhProbe.getBoundingClientRect().height || window.innerHeight;
   }
-  window.addEventListener('resize', function () { if (curView === 'd') sizeAc(); });
+  function fitRows(v) { fitOnce(v); fitOnce(v); }
+  function fitOnce(v) {
+    var grid = GRIDS[v];
+    if (!grid || (v !== 'w' && v !== 'd')) return;
+    var board = grid.parentElement;
+    if (!board || board.hidden) return;
+    var labs = [].filter.call(grid.querySelectorAll('.lab'), function (l) { return l.getClientRects().length; });
+    if (!labs.length) return;
+    if (!grid.classList.contains('fit')) { grid.style.setProperty('--rowh', '100px'); grid.style.setProperty('--ach', '120px'); grid.classList.add('fit'); }
+    var hasAc = !!grid.querySelector('.acc');
+    var r0 = parseFloat(grid.style.getPropertyValue('--rowh')) || 100, a0 = parseFloat(grid.style.getPropertyValue('--ach')) || 120;
+    var k = Math.min(4, labs.length), last = labs[k - 1], cs = getComputedStyle(board);
+    var used = last.getBoundingClientRect().bottom - board.getBoundingClientRect().top + parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth);
+    var fixed = used - k * r0 - (hasAc ? a0 : 0);
+    var top = 0;
+    document.querySelectorAll('.vtabs, .toprow').forEach(function (e) { var p = getComputedStyle(e).position; if (p === 'sticky' || p === 'fixed') top = Math.max(top, e.getBoundingClientRect().height); });
+    var avail = screenH() - top - 4, small = avail < 560;
+    var room = avail - fixed, minAc = small ? 76 : 120, rowh, ach = 0;
+    if (hasAc) { rowh = room / 5; ach = rowh; if (rowh < minAc) { ach = minAc; rowh = (room - minAc) / 4; } }
+    else rowh = room / 4;
+    rowh = Math.floor(Math.max(small ? 30 : 56, Math.min(240, rowh)));
+    if (hasAc) ach = Math.floor(Math.max(minAc, Math.min(240, ach)));
+    /* photo gets whatever the name, numbers and arrows leave over */
+    var lab = labs[0], ls = getComputedStyle(lab), txt = parseFloat(ls.paddingTop) + parseFloat(ls.paddingBottom), cnt = 0;
+    [].forEach.call(lab.children, function (c) { if (!c.classList.contains('pho') && c.getClientRects().length) { txt += c.getBoundingClientRect().height; cnt++; } });
+    txt += cnt * (parseFloat(ls.rowGap) || 0) + 2;
+    var phoh = Math.min(96, Math.floor(rowh - txt));
+    grid.style.setProperty('--rowh', rowh + 'px');
+    grid.style.setProperty('--ach', ach + 'px');
+    grid.style.setProperty('--phoh', Math.max(0, phoh) + 'px');
+    grid.classList.toggle('nopho', phoh < 26);
+    grid.classList.toggle('rowsm', rowh < 64);
+    grid.classList.toggle('rowtiny', rowh < 46);
+    grid.classList.toggle('acsm', hasAc && ach < 136);
+  }
+  var fitTimer = null;
+  function refit() { clearTimeout(fitTimer); fitTimer = setTimeout(function () { fitRows(curView); }, 80); }
+  window.addEventListener('resize', refit);
+  window.addEventListener('orientationchange', refit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
   function setAc(iso, f, raw) {
     if (readOnly && !TRAINEE) return;
     var v = String(raw || '').replace(/[^\d]/g, ''), next = clone(state);
@@ -2544,6 +2622,7 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     $('#qbar').hidden = v !== 'w'; $('.bar').classList.toggle('slim', v === 's' || v === 'o'); $('.head').hidden = v === 's' || v === 'o';
     closePeople(); $('#pickPpl').hidden = v !== 'w' && v !== 'd'; pickLabel();
     selectedId = null; refreshSel(); updateTotals();
+    fitRows(v);
     try { localStorage.setItem('flight-timeline-view', v); } catch (e) { /* storage unavailable */ }
   }
   document.querySelectorAll('.vtabs button[data-view]').forEach(function (b) {
