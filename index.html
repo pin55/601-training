@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Timeline วางแผนการฝึก นบ.ฝูง.601</title>
+<title>8 days a week</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#07090a">
 <script>try{var t=localStorage.getItem("theme601");if(t==="dark"||t==="light"||t==="blue"||t==="red"||t==="gold")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -12,7 +12,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="601 Training">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -115,7 +116,9 @@ body { background: var(--bg); color: var(--ink); font-family: var(--font-body); 
 .head > div { min-width: 0; }
 .eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--ink-2); font-weight: 500; }
 h1 { margin: 2px 0 0; font-size: clamp(24px, 3.2vw, 32px); line-height: 1.2; font-weight: 700; text-wrap: balance; }
-.phlogo { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; margin-bottom: 6px; border-radius: 8px; background: #000; font: 700 22px/1 Arial, "Liberation Sans", Helvetica, sans-serif; letter-spacing: -.02em; }
+.phlogo { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; margin-bottom: 10px; border-radius: 8px; background: #000; font: 700 22px/1 Arial, "Liberation Sans", Helvetica, sans-serif; letter-spacing: -.02em; }
+.toprow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 18px; }
+.toprow .phlogo, .toprow .head { margin-bottom: 0; }
 .phlogo b { color: #fff; }
 .phlogo i { font-style: normal; color: #000; background: #f7971d; padding: 3px 7px 4px; border-radius: 5px; }
 .stats { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -576,17 +579,16 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
 
 
 <div class="page">
+  <div class="toprow">
+  <div class="phlogo" aria-hidden="true"><b>601</b><i>SQN</i></div>
   <header class="head">
-    <div>
-      <div class="phlogo" aria-hidden="true"><b>601</b><i>SQN</i></div>
-      <h1>Timeline วางแผนการฝึก นบ.ฝูง.601</h1>
-    </div>
     <div class="stats" aria-label="สรุปเที่ยวบินทั้งตาราง">
       <div class="stat"><b id="sD">0</b><span>เที่ยวกลางวัน (D)</span></div>
       <div class="stat"><b id="sN">0</b><span>เที่ยวกลางคืน (N)</span></div>
       <div class="stat"><b id="sR">0</b><span>สำรอง</span></div>
     </div>
   </header>
+  </div>
 
   <nav class="vtabs" role="tablist" aria-label="มุมมองแผนการฝึก">
     <button type="button" role="tab" id="tab_s" data-view="s" aria-selected="true">บอร์ดความก้าวหน้า</button>
