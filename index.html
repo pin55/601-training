@@ -538,11 +538,13 @@ button, .chk { font: inherit; }
 .band span.bmv { display: inline-flex; gap: 4px; margin-left: 0; padding: 0 0 0 4px; vertical-align: middle; position: static; background: transparent; }
 .bmv button { border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 6px; font-size: 9px; line-height: 1; padding: 3px 7px; cursor: pointer; opacity: .6; }
 .bmv button:hover { opacity: 1; }
-.ro .bmv { display: none; }
+.ro .band span.bmv { display: none; }
 .lmv { display: flex; gap: 4px; justify-content: center; margin-top: 3px; }
 .lmv button { border: 1px solid var(--line); background: var(--well); color: var(--ink-2); border-radius: 6px; font-size: 9px; line-height: 1; padding: 3px 7px; cursor: pointer; }
 .lmv button:hover { color: var(--ink); border-color: var(--ink-2); }
 body.ro-mode .lmv, .ro .lmv { display: none; }
+html.trainee body.ro .lmv { display: flex; }
+html.trainee body.ro .band span.bmv { display: inline-flex; }
 @media (orientation: landscape) and (max-height: 520px) { .lmv button { padding: 2px 4px; font-size: 7px; } }
 /* Phone and tablet */
 .tabs, .qbar { -webkit-overflow-scrolling: touch; }
@@ -1460,7 +1462,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
     if (Date.now() - lastDragEnd < 300) return;
     var bm = ev.target.closest && ev.target.closest('[data-bmv]');
     if (bm) {
-      if (!readOnly) {
+      if (!readOnly || TRAINEE) {
         var bid = +bm.dataset.b, dir = parseInt(bm.dataset.bmv, 10);
         editMeta(function (mm) {
           var bs = mm.bands, i = -1; bs.forEach(function (x, k) { if (x.id === bid) i = k; });
@@ -1471,7 +1473,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
       return;
     }
     var lm = ev.target.closest && ev.target.closest('[data-lmv]');
-    if (lm) { if (!readOnly) moveInTable(lm); return; }
+    if (lm) { if (!readOnly || TRAINEE) moveInTable(lm); return; }
     var pd = ev.target.closest && ev.target.closest('[data-photodel]');
     if (pd) { if (!readOnly) editMeta(function (mm) { if (mm.people[pd.dataset.photodel]) mm.people[pd.dataset.photodel].ph = ''; }); return; }
     var pf = ev.target.closest && ev.target.closest('[data-photo]');
@@ -2485,6 +2487,8 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
   function boardOf(st) {
     var b = { status: st.status || {}, done: st.done || {}, people: {} }, mp = (st.meta && st.meta.people) || {};
     if (st.meta && st.meta.stOrder) b.stOrder = st.meta.stOrder;
+    if (st.meta && st.meta.order) b.order = st.meta.order;
+    if (st.meta && st.meta.bands) b.bands = st.meta.bands.map(function (x) { return x.id; });
     Object.keys(mp).forEach(function (id) { var o = {}; BOARD_PF.forEach(function (f) { if (mp[id][f] != null) o[f] = mp[id][f]; }); b.people[id] = o; });
     return JSON.parse(JSON.stringify(b));
   }
@@ -2494,6 +2498,16 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
     st = clone(st); st.meta = st.meta || {};
     st.status = b.status || {}; st.done = b.done || {};
     if (b.stOrder) st.meta.stOrder = b.stOrder; else delete st.meta.stOrder;
+    function follow(list, want) { // items of list in the order of want; anything want lacks keeps its place at the end
+      var ok = list.slice(), out = [];
+      want.forEach(function (w) { var i = ok.indexOf(w); if (i >= 0) { out.push(w); ok.splice(i, 1); } });
+      return out.concat(ok);
+    }
+    if (Array.isArray(b.order) && Array.isArray(st.meta.order)) st.meta.order = follow(st.meta.order, b.order);
+    if (Array.isArray(b.bands) && Array.isArray(st.meta.bands)) {
+      var byId = {}; st.meta.bands.forEach(function (x) { if (x) byId[x.id] = x; });
+      st.meta.bands = follow(st.meta.bands.filter(Boolean).map(function (x) { return x.id; }), b.bands).map(function (id) { return byId[id]; });
+    }
     var bp = b.people || {}, mp = st.meta.people || {};
     Object.keys(bp).forEach(function (id) {
       if (!mp[id]) return;
