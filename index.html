@@ -217,6 +217,16 @@ button, .chk { font: inherit; }
 @media (hover: hover) { .card:hover .rm { opacity: 1; pointer-events: auto; } }
 .card.sel .rm, .rm:focus-visible { opacity: 1; pointer-events: auto; }
 .ro .rm { display: none; }
+/* card notes */
+.card .ed { position: absolute; top: -7px; right: 16px; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--ink); background: var(--surface); color: var(--ink); font-size: 11px; line-height: 1; padding: 0; cursor: pointer; opacity: 0; pointer-events: none; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); z-index: 2; }
+@media (hover: hover) { .card:hover .ed { opacity: 1; pointer-events: auto; } }
+.card.sel .ed, .card .ed:focus-visible { opacity: 1; pointer-events: auto; }
+.ro .card .ed { display: none; }
+.card.has-note::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; background: linear-gradient(135deg, transparent 50%, var(--accent) 50%); border-bottom-right-radius: 8px; pointer-events: none; }
+#notetip { position: fixed; z-index: 60; max-width: 280px; padding: 10px 12px; border-radius: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 6px 22px rgba(0, 0, 0, .18); font-size: 13.5px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; pointer-events: none; }
+#notetip small { display: block; margin-bottom: 3px; font-size: 11.5px; font-weight: 600; color: var(--accent-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#notetip::after { content: ""; position: absolute; left: var(--ax, 50%); width: 10px; height: 10px; background: inherit; border: inherit; border-width: 0 1px 1px 0; transform: translateX(-50%) rotate(45deg); bottom: -6px; }
+#notetip.below::after { bottom: auto; top: -6px; border-width: 1px 0 0 1px; }
 .legend .card, .pkitem .card { cursor: default; }
 .card.k-other { border-color: transparent; color: #fff; }
 .card.c0 { background: #d6336c; } .card.c1 { background: #e8590c; } .card.c2 { background: #f5b800; color: #2b2100; }
@@ -247,7 +257,8 @@ button, .chk { font: inherit; }
 .sttable tfoot th { text-align: left; }
 .otherform { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; padding: 4px 0 6px; }
 .otherform label { font-size: 12.5px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; }
-.otherform input, .edrow input { font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
+.edrow textarea { resize: vertical; min-height: 84px; line-height: 1.45; }
+.otherform input, .edrow input, .edrow textarea { font: inherit; font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
 .sw { display: flex; flex-wrap: wrap; gap: 8px; }
 .sw button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
 .sw button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -631,7 +642,7 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     <span class="status" id="status" role="status" aria-live="polite"></span>
     <button class="btn" id="logout" type="button" hidden>ออกจากระบบ</button>
   </div>
-  <p class="hint" id="hint">คลิกที่ชื่อคน ชื่อแถบ หรือชื่อสัปดาห์ เพื่อแก้ไขข้อความได้เอง กดปุ่ม ตั้งวันที่ตาราง เพื่อเลื่อนวันที่ทั้งตาราง กดปุ่ม + ใต้แต่ละช่องเพื่อเพิ่มหรือลดเที่ยวบิน หรือชี้ที่การ์ดแล้วกดปุ่มลบ (บนจอสัมผัสให้แตะการ์ดก่อน) ลากการ์ดไปวางสัปดาห์หรือแถวอื่นได้ (บนจอสัมผัสให้แตะค้างเล็กน้อยก่อนลาก) หรือแตะการ์ดแล้วแตะช่องปลายทาง ใช้ลูกศรย้ายการ์ดที่โฟกัสอยู่ได้ ลากไปที่คลังด้านล่างเพื่อพักไว้ กดปุ่ม "+ เพิ่มคน" ที่แถบกลุ่มเพื่อเพิ่มรายชื่อ กด "+ เพิ่มแถบ" ด้านล่างรายชื่อเพื่อเพิ่มกลุ่มใหม่ (คลิกชื่อแถบเพื่อเปลี่ยนชื่อ หรือลบแถบที่ไม่มีคนอยู่) และกดที่ชื่อคนเพื่อแก้ไขหรือลบ ในหน้าวางแผน 2 สัปดาห์ กดที่หัววันเพื่อตั้งเป็นวันหยุดราชการ</p>
+  <p class="hint" id="hint">คลิกที่ชื่อคน ชื่อแถบ หรือชื่อสัปดาห์ เพื่อแก้ไขข้อความได้เอง กดปุ่ม ตั้งวันที่ตาราง เพื่อเลื่อนวันที่ทั้งตาราง กดปุ่ม + ใต้แต่ละช่องเพื่อเพิ่มหรือลดเที่ยวบิน หรือชี้ที่การ์ดแล้วกดปุ่มลบ (บนจอสัมผัสให้แตะการ์ดก่อน) ลากการ์ดไปวางสัปดาห์หรือแถวอื่นได้ (บนจอสัมผัสให้แตะค้างเล็กน้อยก่อนลาก) หรือแตะการ์ดแล้วแตะช่องปลายทาง ใช้ลูกศรย้ายการ์ดที่โฟกัสอยู่ได้ ลากไปที่คลังด้านล่างเพื่อพักไว้ กดปุ่ม "+ เพิ่มคน" ที่แถบกลุ่มเพื่อเพิ่มรายชื่อ กด "+ เพิ่มแถบ" ด้านล่างรายชื่อเพื่อเพิ่มกลุ่มใหม่ (คลิกชื่อแถบเพื่อเปลี่ยนชื่อ หรือลบแถบที่ไม่มีคนอยู่) และกดที่ชื่อคนเพื่อแก้ไขหรือลบ ในหน้าวางแผน 2 สัปดาห์ กดที่หัววันเพื่อตั้งเป็นวันหยุดราชการ กด ✎ บนการ์ด (หรือดับเบิลคลิกการ์ด) เพื่อใส่รายละเอียด ผู้ฝึกจะเห็นเมื่อชี้ที่การ์ด</p>
 
   <div class="qbar" id="qbar" hidden></div>
   <div class="board view" id="board_w" hidden><div class="grid" id="grid_w" data-view="w"></div></div>
@@ -1072,6 +1083,7 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
       if (typeof x === 'string') { c = SEEDMAP[x] ? clone(SEEDMAP[x]) : null; }
       else if (x && typeof x === 'object' && typeof x.id === 'string' && typeof x.code === 'string' && KINDS[x.kind]) {
         c = { id: x.id.slice(0, 40), owner: typeof x.owner === 'string' ? x.owner : '', pre: str(x.pre, 20), code: str(x.code, 40), tag: str(x.tag, 20), kind: x.kind };
+        if (typeof x.note === 'string' && x.note.trim()) c.note = x.note.trim().slice(0, 300);
         if (c.tag === 'NIGHT') c.tag = 'NITE';
         if (c.kind === 'other') c.color = Math.max(0, Math.min(9, parseInt(x.color, 10) || 0));
       }
@@ -1248,6 +1260,7 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     e.innerHTML = h;
     if (c.pre) e.querySelector('.pre').textContent = c.pre;
     e.querySelector('.code').textContent = c.code;
+    e.classList.toggle('has-note', !!c.note);
     if (c.tag) e.querySelector('.post').textContent = c.tag;
   }
   function cardEl(c) {
@@ -1255,6 +1268,8 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     e.dataset.id = c.id; e.dataset.owner = c.owner; e.dataset.kind = c.kind;
     e.tabIndex = 0; e.setAttribute('role', 'button');
     fillCard(e, c);
+    var eb = mk('button', 'ed', '✎'); eb.type = 'button'; eb.title = 'รายละเอียด'; eb.setAttribute('aria-label', 'เพิ่มหรือแก้รายละเอียด');
+    e.appendChild(eb);
     var rm = mk('button', 'rm', '−'); rm.type = 'button';
     rm.setAttribute('aria-label', 'ลบเที่ยวบินนี้');
     e.appendChild(rm);
@@ -1267,7 +1282,7 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     var host = el.parentElement, where = 'อยู่ในคลังพัก';
     if (host && host.dataset.cell && PEOPLE_BY_ID[host.dataset.person]) where = PEOPLE_BY_ID[host.dataset.person].name + ' ' + COL_BY_KEY[host.dataset.week].t;
     var own = PEOPLE_BY_ID[c.owner];
-    el.setAttribute('aria-label', cardText(c) + ' ของ ' + (own ? own.name : '') + ' ตอนนี้ ' + where);
+    el.setAttribute('aria-label', cardText(c) + ' ของ ' + (own ? own.name : '') + ' ตอนนี้ ' + where + (c.note ? ' · รายละเอียด: ' + c.note : ''));
     el.setAttribute('aria-pressed', selectedId === c.id ? 'true' : 'false');
   }
   function relabel() { document.querySelectorAll('.card[data-id]').forEach(label); }
@@ -1484,6 +1499,8 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     if (ab) { selectedId = null; refreshSel(); addBand(); return; }
     var ee = ev.target.closest && ev.target.closest('[data-edit]');
     if (ee) { selectedId = null; refreshSel(); startEdit(ee); return; }
+    var en = ev.target.closest && ev.target.closest('.card .ed');
+    if (en) { var hc = en.closest('.card'); if (hc) openNote(hc.dataset.id, hc); return; }
     var rm = ev.target.closest && ev.target.closest('.rm');
     if (rm) { var host = rm.closest('.card'); if (host) removeCard(host.dataset.id); return; }
     var add = ev.target.closest && ev.target.closest('.add');
@@ -1492,6 +1509,7 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     if (card) {
       selectedId = selectedId === card.dataset.id ? null : card.dataset.id;
       refreshSel();
+      if (card.classList.contains('has-note') && !HOVER) showTip(card);
       return;
     }
     if (!selectedId || readOnly) return;
@@ -1504,6 +1522,60 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
       } else { setStatus('ล็อกอยู่: การ์ดนี้ย้ายได้เฉพาะแถวของเจ้าของหรือคลังพัก', 'warn'); }
     }
   });
+
+  /* ---------- Card notes ---------- */
+  var HOVER = !!(window.matchMedia && window.matchMedia('(hover: hover)').matches);
+  function findCard(s, id) {
+    var hit = null;
+    function scan(l) { (l || []).forEach(function (c) { if (c.id === id) hit = c; }); }
+    Object.keys(s.cells).forEach(function (k) { scan(s.cells[k]); });
+    scan(s.parked);
+    Object.keys(s.dfar || {}).forEach(function (k) { scan(s.dfar[k]); });
+    return hit;
+  }
+  function openNote(id, el) {
+    if (readOnly) return;
+    var c = findCard(state, id); if (!c) return;
+    hideTip();
+    openEditor('รายละเอียด · ' + cardText(c), [{ label: 'พิมพ์รายละเอียด (ผู้ฝึกเห็นเมื่อชี้ที่การ์ด)', val: c.note || '', max: 300, area: true }], function (v) {
+      setNote(id, v[0]);
+    }, el, c.note ? function () { setNote(id, ''); } : null, 'ลบรายละเอียด');
+  }
+  function setNote(id, txt) {
+    var next = clone(state), c = findCard(next, id); if (!c) return;
+    txt = (txt || '').trim().slice(0, 300);
+    if (txt) c.note = txt; else delete c.note;
+    commit(next);
+  }
+  document.addEventListener('dblclick', function (ev) {
+    var card = ev.target.closest && ev.target.closest('.card[data-id]');
+    if (card && !readOnly && !ev.target.closest('.rm, .ed')) openNote(card.dataset.id, card);
+  });
+  var tip = null, tipFor = null, tipT = null;
+  function showTip(card) {
+    var c = CARDS[card.dataset.id]; if (!c || !c.note) return;
+    if (!tip) { tip = document.createElement('div'); tip.id = 'notetip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
+    tip.innerHTML = '<small></small><span></span>';
+    var own = PEOPLE_BY_ID[c.owner];
+    tip.querySelector('small').textContent = cardText(c) + (own ? ' · ' + own.name : '');
+    tip.querySelector('span').textContent = c.note;
+    tip.hidden = false; tipFor = card;
+    var r = card.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, vw = document.documentElement.clientWidth;
+    var x = Math.max(8, Math.min(vw - w - 8, r.left + r.width / 2 - w / 2)), below = r.top - h - 10 < 8;
+    tip.classList.toggle('below', below);
+    tip.style.left = x + 'px'; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + 'px';
+    tip.style.setProperty('--ax', Math.max(12, Math.min(w - 12, r.left + r.width / 2 - x)) + 'px');
+    clearTimeout(tipT); if (!HOVER) tipT = setTimeout(hideTip, 5000);
+  }
+  function hideTip() { if (tip) tip.hidden = true; tipFor = null; clearTimeout(tipT); }
+  document.addEventListener('mouseover', function (ev) {
+    if (!HOVER) return;
+    var card = ev.target.closest && ev.target.closest('.card.has-note');
+    if (card && card !== tipFor && !board.classList.contains('is-dragging')) showTip(card);
+    else if (!card && tipFor) hideTip();
+  });
+  window.addEventListener('scroll', function () { if (tipFor) hideTip(); }, true);
+  document.addEventListener('pointerdown', function (ev) { if (tipFor && !(ev.target.closest && ev.target.closest('.card.has-note'))) hideTip(); });
 
   document.addEventListener('keydown', function (ev) {
     if (!editorEl.hidden) { if (ev.key === 'Escape') closeEditor(); return; }
