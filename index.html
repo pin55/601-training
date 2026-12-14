@@ -575,14 +575,15 @@ button, .chk { font: inherit; }
 #grid_w .lab .pho { max-width: 100px; }
 @media (orientation: landscape) and (max-height: 520px) { .lab .pho, #grid_w .lab .pho { max-width: 60px; border-radius: 6px; } }
 /* fit: header + A/C + 4 people fill one screen (sizes set by fitRows) */
-.grid.fit .lab, .grid.fit .cellbox { height: var(--rowh); min-height: 0; overflow: hidden; }
+.grid.fit .lab, .grid.fit .cellbox { min-height: var(--rowh); }
+.grid.fit .lab > * { flex: none; }
+html:has(#board_d:not([hidden])) .vtabs, html:has(#board_w:not([hidden])) .vtabs { position: static; }
 .grid.fit .lab { padding-top: 4px; padding-bottom: 4px; }
-.grid.fit .cell { min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.grid.fit .cell { min-height: 0; }
 #grid_w.fit .lab .pho, #grid_d.fit .lab .pho { flex: none; width: auto; height: var(--phoh, 60px); max-width: 100%; object-fit: cover; }
 #grid_w.fit.nopho .lab .pho, #grid_d.fit.nopho .lab .pho { display: none; }
 .grid.fit.rowsm .cellbox { padding: 3px; gap: 2px; }
 .grid.fit.rowsm .add { height: 14px; font-size: 11px; }
-.grid.fit.rowsm .lab .lmv { margin-top: 1px; }
 .grid.fit .acl, .grid.fit .acc { height: var(--ach); min-height: 0; }
 .grid.fit.acsm .acl { padding-top: 2px; padding-bottom: 2px; }
 .grid.fit.acsm .acl span { font-size: 10px; margin: 1px 0; }
@@ -595,6 +596,7 @@ button, .chk { font: inherit; }
 .grid.fit.acsm .acc .pos i { height: 3px; }
 .grid.fit.acsm .acband { padding: 3px 10px; }
 .grid.fit.acsm .aclegend .f { display: none; }
+.grid.fit.acxs .acc input { font-size: 12px; } .grid.fit.acxs .acc .pos b { font-size: 11px; } .grid.fit.acxs .acc .pos i { display: none; }
 .grid.fit.rowsm .lab { padding-top: 2px; padding-bottom: 2px; }
 .grid.fit.rowsm .band span { padding-top: 2px; padding-bottom: 2px; }
 .grid.fit.rowsm .bmv button { padding: 1px 5px; }
@@ -608,6 +610,16 @@ button, .chk { font: inherit; }
 .grid.fit.rowtiny .cellbox { position: relative; padding: 2px; }
 .grid.fit.rowtiny .add { position: absolute; top: 1px; right: 1px; width: 15px; height: 15px; border-radius: 50%; font-size: 11px; z-index: 1; background: var(--surface); opacity: .8; }
 .grid.fit.rowtiny .cell { gap: 2px; }
+/* drag a name to reorder (mouse: drag; touch: press and hold, then move) */
+.grid .lab[data-person] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.grid .lab .pho { -webkit-user-drag: none; pointer-events: none; }
+body:not(.ro) .grid .lab[data-person], html.trainee .grid .lab[data-person] { cursor: grab; }
+html.lmdragging, html.lmdragging * { cursor: grabbing !important; }
+.grid .lab.pressing { transform: scale(.96); transition: transform .3s; }
+.grid .rowdrag { opacity: .35; }
+.lmghost { position: fixed; z-index: 90; pointer-events: none; display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--accent); box-shadow: 0 10px 28px rgba(0, 0, 0, .25); font-weight: 600; font-size: 13px; transform: translate(-50%, -50%) rotate(-1.5deg); }
+.lmghost img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; }
+.lmline { position: fixed; z-index: 89; height: 3px; border-radius: 3px; background: var(--accent); pointer-events: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
 /* one-line names */
 .grid .lab .nm, .grid .lab .ct { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; overflow-wrap: normal; }
 #grid_w .lab .nm, #grid_d .lab .nm { font-size: 12.5px; }
@@ -617,13 +629,7 @@ button, .chk { font: inherit; }
 .bmv button { border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 6px; font-size: 9px; line-height: 1; padding: 3px 7px; cursor: pointer; opacity: .6; }
 .bmv button:hover { opacity: 1; }
 .ro .band span.bmv { display: none; }
-.lmv { display: flex; gap: 4px; justify-content: center; margin-top: 3px; }
-.lmv button { border: 1px solid var(--line); background: var(--well); color: var(--ink-2); border-radius: 6px; font-size: 9px; line-height: 1; padding: 3px 7px; cursor: pointer; }
-.lmv button:hover { color: var(--ink); border-color: var(--ink-2); }
-body.ro-mode .lmv, .ro .lmv { display: none; }
-html.trainee body.ro .lmv { display: flex; }
 html.trainee body.ro .band span.bmv { display: inline-flex; }
-@media (orientation: landscape) and (max-height: 520px) { .lmv button { padding: 2px 4px; font-size: 7px; } }
 /* Phone and tablet */
 .tabs, .qbar { -webkit-overflow-scrolling: touch; }
 @media (max-width: 760px) {
@@ -710,7 +716,7 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     <span class="status" id="status" role="status" aria-live="polite"></span>
     <button class="btn" id="logout" type="button" hidden>ออกจากระบบ</button>
   </div>
-  <p class="hint" id="hint">คลิกที่ชื่อคน ชื่อแถบ หรือชื่อสัปดาห์ เพื่อแก้ไขข้อความได้เอง กดปุ่ม ตั้งวันที่ตาราง เพื่อเลื่อนวันที่ทั้งตาราง กดปุ่ม + ใต้แต่ละช่องเพื่อเพิ่มหรือลดเที่ยวบิน หรือชี้ที่การ์ดแล้วกดปุ่มลบ (บนจอสัมผัสให้แตะการ์ดก่อน) ลากการ์ดไปวางสัปดาห์หรือแถวอื่นได้ (บนจอสัมผัสให้แตะค้างเล็กน้อยก่อนลาก) หรือแตะการ์ดแล้วแตะช่องปลายทาง ใช้ลูกศรย้ายการ์ดที่โฟกัสอยู่ได้ ลากไปที่คลังด้านล่างเพื่อพักไว้ กดปุ่ม "+ เพิ่มคน" ที่แถบกลุ่มเพื่อเพิ่มรายชื่อ กด "+ เพิ่มแถบ" ด้านล่างรายชื่อเพื่อเพิ่มกลุ่มใหม่ (คลิกชื่อแถบเพื่อเปลี่ยนชื่อ หรือลบแถบที่ไม่มีคนอยู่) และกดที่ชื่อคนเพื่อแก้ไขหรือลบ ในหน้าวางแผน 2 สัปดาห์ กดที่หัววันเพื่อตั้งเป็นวันหยุดราชการ กด ✎ บนการ์ด (หรือดับเบิลคลิกการ์ด) เพื่อใส่รายละเอียด ผู้ฝึกจะเห็นเมื่อชี้ที่การ์ด</p>
+  <p class="hint" id="hint">คลิกที่ชื่อคน ชื่อแถบ หรือชื่อสัปดาห์ เพื่อแก้ไขข้อความได้เอง กดปุ่ม ตั้งวันที่ตาราง เพื่อเลื่อนวันที่ทั้งตาราง กดปุ่ม + ใต้แต่ละช่องเพื่อเพิ่มหรือลดเที่ยวบิน หรือชี้ที่การ์ดแล้วกดปุ่มลบ (บนจอสัมผัสให้แตะการ์ดก่อน) ลากการ์ดไปวางสัปดาห์หรือแถวอื่นได้ (บนจอสัมผัสให้แตะค้างเล็กน้อยก่อนลาก) หรือแตะการ์ดแล้วแตะช่องปลายทาง ใช้ลูกศรย้ายการ์ดที่โฟกัสอยู่ได้ ลากไปที่คลังด้านล่างเพื่อพักไว้ กดปุ่ม "+ เพิ่มคน" ที่แถบกลุ่มเพื่อเพิ่มรายชื่อ กด "+ เพิ่มแถบ" ด้านล่างรายชื่อเพื่อเพิ่มกลุ่มใหม่ (คลิกชื่อแถบเพื่อเปลี่ยนชื่อ หรือลบแถบที่ไม่มีคนอยู่) และกดที่ชื่อคนเพื่อแก้ไขหรือลบ ในหน้าวางแผน 2 สัปดาห์ กดที่หัววันเพื่อตั้งเป็นวันหยุดราชการ กด ✎ บนการ์ด (หรือดับเบิลคลิกการ์ด) เพื่อใส่รายละเอียด ผู้ฝึกจะเห็นเมื่อชี้ที่การ์ด ลากชื่อคน (มือถือ: กดค้างแล้วเลื่อน) เพื่อย้ายลำดับในแถบเดียวกัน</p>
 
   <div class="qbar" id="qbar" hidden></div>
   <div class="board view" id="board_w" hidden><div class="grid" id="grid_w" data-view="w"></div></div>
@@ -1249,8 +1255,8 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
       band.dataset.band = pri;
       grid.appendChild(band);
       PEOPLE.filter(function (p) { return bandIn(p, view) === pri; }).forEach(function (p) {
-        var lab = mk('div', 'lab', '<span class="nm"></span><span class="un"></span><span class="ct" data-ct="' + p.id + '"></span><span class="lmv"><button type="button" data-lmv="-1" data-p="' + p.id + '" title="เลื่อนขึ้น" aria-label="เลื่อนขึ้น">▲</button><button type="button" data-lmv="1" data-p="' + p.id + '" title="เลื่อนลง" aria-label="เลื่อนลง">▼</button></span>');
-        lab.dataset.edit = 'person'; lab.dataset.person = p.id; lab.tabIndex = 0; lab.setAttribute('role', 'button'); lab.title = 'คลิกเพื่อแก้ไขชื่อ';
+        var lab = mk('div', 'lab', '<span class="nm"></span><span class="un"></span><span class="ct" data-ct="' + p.id + '"></span>');
+        lab.dataset.edit = 'person'; lab.dataset.person = p.id; lab.tabIndex = 0; lab.setAttribute('role', 'button'); lab.title = 'คลิกเพื่อแก้ไขชื่อ · ลากหรือกดค้างแล้วเลื่อนเพื่อย้ายลำดับ';
         grid.appendChild(lab);
         cols.forEach(function (w) {
           var box = mk('div', 'cellbox');
@@ -1580,8 +1586,6 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
       }
       return;
     }
-    var lm = ev.target.closest && ev.target.closest('[data-lmv]');
-    if (lm) { if (!readOnly || TRAINEE) moveInTable(lm); return; }
     var pd = ev.target.closest && ev.target.closest('[data-photodel]');
     if (pd) { if (!readOnly) editMeta(function (mm) { if (mm.people[pd.dataset.photodel]) mm.people[pd.dataset.photodel].ph = ''; }); return; }
     var pf = ev.target.closest && ev.target.closest('[data-photo]');
@@ -2027,13 +2031,13 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     if (!labs.length) return;
     if (!grid.classList.contains('fit')) { grid.style.setProperty('--rowh', '100px'); grid.style.setProperty('--ach', '120px'); grid.classList.add('fit'); }
     var hasAc = !!grid.querySelector('.acc');
-    var r0 = parseFloat(grid.style.getPropertyValue('--rowh')) || 100, a0 = parseFloat(grid.style.getPropertyValue('--ach')) || 120;
     var k = Math.min(4, labs.length), last = labs[k - 1], cs = getComputedStyle(board);
     var used = last.getBoundingClientRect().bottom - board.getBoundingClientRect().top + parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth);
-    var fixed = used - k * r0 - (hasAc ? a0 : 0);
+    var rows = 0; for (var j = 0; j < k; j++) rows += labs[j].getBoundingClientRect().height;
+    var acEl = grid.querySelector('.acc'), fixed = used - rows - (acEl ? acEl.getBoundingClientRect().height : 0);
     var top = 0;
     document.querySelectorAll('.vtabs, .toprow').forEach(function (e) { var p = getComputedStyle(e).position; if (p === 'sticky' || p === 'fixed') top = Math.max(top, e.getBoundingClientRect().height); });
-    var avail = screenH() - top - 4, small = avail < 560;
+    var avail = screenH() - top - 4, small = avail < 560 || window.innerWidth <= 760;
     var room = avail - fixed, minAc = small ? 76 : 120, rowh, ach = 0;
     if (hasAc) { rowh = room / 5; ach = rowh; if (rowh < minAc) { ach = minAc; rowh = (room - minAc) / 4; } }
     else rowh = room / 4;
@@ -2041,20 +2045,28 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     if (hasAc) ach = Math.floor(Math.max(minAc, Math.min(240, ach)));
     /* photo gets whatever the name, numbers and arrows leave over */
     var lab = labs[0], ls = getComputedStyle(lab), txt = parseFloat(ls.paddingTop) + parseFloat(ls.paddingBottom), cnt = 0;
-    [].forEach.call(lab.children, function (c) { if (!c.classList.contains('pho') && c.getClientRects().length) { txt += c.getBoundingClientRect().height; cnt++; } });
+    [].forEach.call(lab.children, function (c) { if (!c.classList.contains('pho') && c.getClientRects().length && getComputedStyle(c).position !== 'absolute') { txt += c.getBoundingClientRect().height; cnt++; } });
     txt += cnt * (parseFloat(ls.rowGap) || 0) + 2;
-    var phoh = Math.min(96, Math.floor(rowh - txt));
+    /* computer and phone held upright: always name + photo; phone on its side: name only */
+    var wantPho = !(window.matchMedia && matchMedia('(orientation: landscape) and (max-height: 520px)').matches);
+    if (wantPho && grid.querySelector('.lab .pho') && rowh < txt + (small ? 44 : 56)) {
+      rowh = Math.ceil(txt + (small ? 44 : 56));
+      if (hasAc) ach = Math.max(small ? 72 : 96, Math.floor(room - 4 * rowh)); /* A/C gives up some height first */
+    }
+    var phoh = wantPho ? Math.min(96, Math.floor(rowh - txt)) : 0;
     grid.style.setProperty('--rowh', rowh + 'px');
     grid.style.setProperty('--ach', ach + 'px');
     grid.style.setProperty('--phoh', Math.max(0, phoh) + 'px');
-    grid.classList.toggle('nopho', phoh < 26);
-    grid.classList.toggle('rowsm', rowh < 64);
-    grid.classList.toggle('rowtiny', rowh < 46);
+    grid.classList.toggle('nopho', !wantPho);
+    grid.classList.toggle('rowsm', !wantPho && rowh < 64);
+    grid.classList.toggle('rowtiny', !wantPho && rowh < 46);
     grid.classList.toggle('acsm', hasAc && ach < 136);
+    grid.classList.toggle('acxs', hasAc && ach < 100);
   }
-  var fitTimer = null;
+  var fitTimer = null, fitSize = '';
   function refit() { clearTimeout(fitTimer); fitTimer = setTimeout(function () { fitRows(curView); }, 80); }
-  window.addEventListener('resize', refit);
+  /* the phone's address bar sliding away is a resize too: only refit when the screen itself changed */
+  window.addEventListener('resize', function () { var z = window.innerWidth + 'x' + Math.round(screenH()); if (z !== fitSize) { fitSize = z; refit(); } });
   window.addEventListener('orientationchange', refit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
   function setAc(iso, f, raw) {
@@ -2136,18 +2148,92 @@ html.trainee body.ro .band span.bmv { display: inline-flex; }
     commit(next);
     setStatus('ลบรายชื่อแล้ว กดย้อนกลับได้', 'warn');
   }
-  function moveInTable(btn) {
-    var pid = btn.dataset.p, dir = parseInt(btn.dataset.lmv, 10), grid = btn.closest('.grid'), lab = btn.closest('.lab');
-    if (!grid || !lab) return;
-    var band = bandIn(PEOPLE_BY_ID[pid], grid.dataset.view);
-    var ids = PEOPLE.filter(function (p) { return bandIn(p, grid.dataset.view) === band && !hiddenIn(p.id, grid.dataset.view); }).map(function (p) { return p.id; });
-    var i = ids.indexOf(pid), j = i + dir; if (i < 0 || j < 0 || j >= ids.length) return;
-    var other = ids[j];
+  /* ---------- Reorder people by dragging their name ---------- */
+  function canMovePeople() { return !readOnly || TRAINEE; }
+  function bandIds(grid, pid) {
+    var v = grid.dataset.view, band = bandIn(PEOPLE_BY_ID[pid], v);
+    return PEOPLE.filter(function (p) { return bandIn(p, v) === band && !hiddenIn(p.id, v); }).map(function (p) { return p.id; });
+  }
+  function reorderBand(ids, pid, to) {
+    var seq = ids.filter(function (x) { return x !== pid; }); seq.splice(to, 0, pid);
+    if (seq.join() === ids.join()) return;
     editMeta(function (mm) {
-      var o = mm.order, a = o.indexOf(pid), b = o.indexOf(other); if (a < 0 || b < 0) return;
-      o[a] = other; o[b] = pid;
+      var o = mm.order, slots = ids.map(function (x) { return o.indexOf(x); }).filter(function (x) { return x >= 0; }).sort(function (a, b) { return a - b; });
+      if (slots.length !== seq.length) return;
+      slots.forEach(function (at, n) { o[at] = seq[n]; });
     });
   }
+  var lmd = null, lmSkipClick = false;
+  function lmEnd(drop) {
+    var d = lmd; lmd = null; if (!d) return;
+    clearTimeout(d.timer); cancelAnimationFrame(d.raf);
+    d.lab.classList.remove('pressing');
+    if (d.ghost) d.ghost.remove(); if (d.line) d.line.remove();
+    d.rows.forEach(function (e) { e.classList.remove('rowdrag'); });
+    document.documentElement.classList.remove('lmdragging');
+    if (d.on) { lmSkipClick = true; setTimeout(function () { lmSkipClick = false; }, 0); if (drop && d.to != null) reorderBand(d.ids, d.pid, d.to); }
+  }
+  function lmStart(d) {
+    d.on = true; d.lab.classList.remove('pressing');
+    if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) { /* ignore */ }
+    d.rows = [d.lab].concat([].slice.call(d.grid.querySelectorAll('.cell[data-person="' + d.pid + '"]')).map(function (c) { return c.parentNode; }));
+    d.rows.forEach(function (e) { e.classList.add('rowdrag'); });
+    var g = mk('div', 'lmghost'), im = d.lab.querySelector('.pho');
+    if (im && im.getAttribute('src')) { var i2 = document.createElement('img'); i2.src = im.src; g.appendChild(i2); }
+    g.appendChild(document.createTextNode(PEOPLE_BY_ID[d.pid].name));
+    document.body.appendChild(g); d.ghost = g;
+    d.line = mk('div', 'lmline'); document.body.appendChild(d.line);
+    document.documentElement.classList.add('lmdragging');
+    lmMove(d.x, d.y);
+    (function loop() { /* scroll the page when the finger nears the top or bottom */
+      if (!lmd || !lmd.on) return;
+      var e = 70, dy = lmd.y < e ? -(e - lmd.y) / 4 : lmd.y > innerHeight - e ? (lmd.y - innerHeight + e) / 4 : 0;
+      if (dy) { window.scrollBy(0, dy); lmMove(lmd.x, lmd.y); }
+      lmd.raf = requestAnimationFrame(loop);
+    })();
+  }
+  function lmMove(x, y) {
+    var d = lmd; d.x = x; d.y = y; if (!d.on) return;
+    d.ghost.style.left = x + 'px'; d.ghost.style.top = y + 'px';
+    var labs = d.ids.map(function (id) { return d.grid.querySelector('.lab[data-person="' + id + '"]'); }).filter(Boolean);
+    var to = labs.length; labs.forEach(function (l, n) { if (to === labs.length) { var r = l.getBoundingClientRect(); if (y < r.top + r.height / 2) to = n; } });
+    var from = d.ids.indexOf(d.pid), gr = d.grid.getBoundingClientRect(), gap = parseFloat(getComputedStyle(d.grid).rowGap) || 0, ly;
+    ly = to < labs.length ? labs[to].getBoundingClientRect().top - gap / 2 : labs[labs.length - 1].getBoundingClientRect().bottom + gap / 2;
+    d.to = to > from ? to - 1 : to;
+    var same = d.to === from;
+    d.line.style.display = same ? 'none' : 'block';
+    d.line.style.left = Math.max(0, gr.left) + 'px'; d.line.style.width = Math.min(gr.width, innerWidth) + 'px'; d.line.style.top = (ly - 1.5) + 'px';
+  }
+  document.addEventListener('pointerdown', function (ev) {
+    if (lmd || ev.button > 0 || !canMovePeople()) return;
+    var lab = ev.target.closest && ev.target.closest('.grid .lab[data-person]'); if (!lab) return;
+    var grid = lab.closest('.grid'), pid = lab.dataset.person, ids = bandIds(grid, pid);
+    if (ids.length < 2) return;
+    lmd = { lab: lab, grid: grid, pid: pid, ids: ids, x: ev.clientX, y: ev.clientY, x0: ev.clientX, y0: ev.clientY, touch: ev.pointerType !== 'mouse', on: false, rows: [], id: ev.pointerId };
+    if (lmd.touch) { lab.classList.add('pressing'); lmd.timer = setTimeout(function () { if (lmd && !lmd.on) lmStart(lmd); }, 380); }
+  });
+  document.addEventListener('pointermove', function (ev) {
+    if (!lmd || ev.pointerId !== lmd.id) return;
+    var far = Math.abs(ev.clientX - lmd.x0) + Math.abs(ev.clientY - lmd.y0);
+    if (!lmd.on) {
+      if (lmd.touch) { if (far > 10) lmEnd(false); return; } /* moved before the hold: it is a scroll */
+      if (far < 6) return;
+      lmStart(lmd);
+    }
+    lmMove(ev.clientX, ev.clientY);
+  });
+  /* while a name is held, the finger moves the name instead of the page */
+  document.addEventListener('touchmove', function (ev) {
+    if (!lmd || !lmd.on) return;
+    ev.preventDefault();
+    var t = ev.touches[0]; if (t) lmMove(t.clientX, t.clientY);
+  }, { passive: false });
+  document.addEventListener('pointerup', function (ev) { if (lmd && ev.pointerId === lmd.id) lmEnd(true); });
+  document.addEventListener('pointercancel', function (ev) { if (lmd && ev.pointerId === lmd.id && !lmd.on) lmEnd(false); });
+  document.addEventListener('touchend', function () { if (lmd && lmd.on) lmEnd(true); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && lmd) lmEnd(false); });
+  document.addEventListener('contextmenu', function (ev) { if (lmd || (ev.target.closest && ev.target.closest('.grid .lab[data-person]') && canMovePeople())) ev.preventDefault(); });
+  document.addEventListener('click', function (ev) { if (lmSkipClick) { ev.stopPropagation(); ev.preventDefault(); } }, true);
   var photoInp = null;
   function loadImg(file, cb) {
     function viaImg() {
