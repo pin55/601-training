@@ -6,7 +6,7 @@
 <title>Timeline วางแผนการฝึก นบ.ฝูง.601</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#07090a">
-<script>try{var t=localStorage.getItem("theme601");if(t==="dark"||t==="light"||t==="cream")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme601");if(t==="dark"||t==="light"||t==="cream"||t==="blue")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -63,6 +63,18 @@
   --k-amber: #a65a00; --k-amberdim: #d8b97a; --k-green: #2f7d4a; --k-blue: #2f5aa8; --k-violet: #6a4cae; --k-red: #b83a2a; --k-redsoft: #9c2f20;
   --k-on: #fbf5e6; --k-hi: #2d2616; --k-panel: #fbf5e6; --k-well: #f1e7cd; --k-line: #dccfae; --k-line2: #e8dcc0; --k-line3: #cdbf9c;
   --k-mute: #8a7d63; --k-plan: #f6e6bd; --k-av: #e1ead2;
+}
+:root[data-theme="blue"] { color-scheme: light;
+  --bg: #dcebf9; --surface: #f4f9ff; --well: #e6f0fb; --ink: #12253d; --ink-2: #4d6584; --line: #bcd2ea; --scrim: rgba(18, 37, 61, .45);
+  --accent: #0b64b8; --accent-soft: #cfe4f8; --accent-ink: #07406f; --p2-soft: #dbe8f5; --p2-ink: #35567c;
+  --day-bg: #d4e6fa; --day-fg: #123a6b; --day-line: #a9c7ea;
+  --night-bg: #4a5f7e; --night-fg: #f4f9ff;
+  --check-bg: #d3efdc; --check-fg: #0b4a28; --check-line: #a6d9b8;
+  --fam-bg: #e6e2f7; --fam-fg: #3b2a73; --fam-line: #c9c1ea;
+  --shadow: 0 1px 2px rgba(18, 50, 90, .14), 0 4px 10px rgba(18, 50, 90, .08);
+  --k-amber: #0b64b8; --k-amberdim: #9cc2e8; --k-green: #1b8a50; --k-blue: #1f5fc0; --k-violet: #6b4fd6; --k-red: #c93030; --k-redsoft: #a82424;
+  --k-on: #f4f9ff; --k-hi: #12253d; --k-panel: #f4f9ff; --k-well: #e3eefa; --k-line: #bcd2ea; --k-line2: #cfe0f2; --k-line3: #a3bfdd;
+  --k-mute: #5f7897; --k-plan: #d9ebfb; --k-av: #dff1e8;
 }
 :root[data-theme="dark"] {
   --k-amber: #ffb000; --k-amberdim: #6b4f00; --k-green: #3ddc84; --k-blue: #8fb4ff; --k-violet: #b9a6ff; --k-red: #ff5d5d; --k-redsoft: #ff9a9a;
@@ -426,7 +438,7 @@ button, .chk { font: inherit; }
 
 .themes { display: inline-flex; gap: 6px; align-items: center; }
 .themes button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; }
-.themes button[data-t="dark"] { background: #07090a; } .themes button[data-t="light"] { background: #ffffff; } .themes button[data-t="cream"] { background: #efe6d0; }
+.themes button[data-t="dark"] { background: #07090a; } .themes button[data-t="light"] { background: #ffffff; } .themes button[data-t="cream"] { background: #efe6d0; } .themes button[data-t="blue"] { background: #9cc9f2; }
 .themes button[aria-pressed="true"] { border-color: var(--k-amber); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--k-amber); }
 .stclear { margin-left: auto; }
 .stmv { white-space: nowrap; } .stmv .stdel { color: var(--k-red); } .stmv .stdel.warn { background: var(--k-red); color: var(--k-on); } .stmv .sb { margin-right: 4px; } .stmv .sb:disabled { opacity: .3; cursor: default; }
@@ -564,7 +576,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
     <button type="button" role="tab" id="tab_w" data-view="w" aria-selected="false">วางแผนรายไตรมาส</button>
     <button type="button" role="tab" id="tab_d" data-view="d" aria-selected="false">วางแผนล่วงหน้า 2 สัปดาห์</button>
     <button type="button" role="tab" id="tab_o" data-view="o" aria-selected="false">คำสั่งการ</button>
-    <div class="themes" id="themes" role="group" aria-label="ธีมสี"><button type="button" data-t="dark" aria-label="ธีมดำ" title="ดำ"></button><button type="button" data-t="light" aria-label="ธีมขาว" title="ขาว"></button><button type="button" data-t="cream" aria-label="ธีมครีม" title="ครีม"></button></div>
+    <div class="themes" id="themes" role="group" aria-label="ธีมสี"><button type="button" data-t="dark" aria-label="ธีมดำ" title="ดำ"></button><button type="button" data-t="light" aria-label="ธีมขาว" title="ขาว"></button><button type="button" data-t="cream" aria-label="ธีมครีม" title="ครีม"></button><button type="button" data-t="blue" aria-label="ธีมฟ้า" title="ฟ้า"></button></div>
   </nav>
 
   <div class="bar">
@@ -2445,7 +2457,7 @@ body.ro-mode .lmv, .ro .lmv { display: none; }
 
 <script>
 (function () {
-  var COL = { dark: '#07090a', light: '#ffffff', cream: '#efe6d0' };
+  var COL = { dark: '#07090a', light: '#ffffff', cream: '#efe6d0', blue: '#dcebf9' };
   function set(t, save) {
     document.documentElement.setAttribute('data-theme', t);
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', COL[t]);
