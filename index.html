@@ -954,7 +954,10 @@ html, body { overflow-x: clip; }
   var CATALOG = [
     { key: 'kb',  name: 'ฝคบ.',   items: series('ฝค.', 7, { 6: 'LL/AD', 7: 'NITE' }).concat(checks('ฝค.'), FAMI) },
     { key: 'nb1', name: 'ฝนบ.1', items: series('ฝนบ.1-', 14, { 9: 'LNAV', 10: 'LNAV', 11: 'NITE', 13: 'LL/AD' }).concat(checks(''), FAMI) },
-    { key: 'ff',  name: 'ฝฟ.',   items: series('ฝฟ.', 10, { 8: 'LNAV', 9: 'LL/AD', 10: 'NITE' }).concat(checks('ฝฟ.'), FAMI) },
+    /* ฝฟ. comes in three tracks, each with the flights of its parent course */
+    { key: 'ffkb',  name: 'ฝฟ.(คบ.)',  items: series('ฝฟ.', 7, { 6: 'LL/AD', 7: 'NITE' }).concat(checks('ฝฟ.'), FAMI) },
+    { key: 'ffnb1', name: 'ฝฟ.(นบ.1)', items: series('ฝฟ.', 14, { 9: 'LNAV', 10: 'LNAV', 11: 'NITE', 13: 'LL/AD' }).concat(checks('ฝฟ.'), FAMI) },
+    { key: 'ff',    name: 'ฝฟ.(นบ.2)', items: series('ฝฟ.', 10, { 8: 'LNAV', 9: 'LL/AD', 10: 'NITE' }).concat(checks('ฝฟ.'), FAMI) },
     { key: 'ph',  name: 'ฝพ.',   items: series('ฝพ.', 10, { 8: 'LNAV', 9: 'LL/AD', 10: 'NITE' }).concat(checks('ฝพ.'), FAMI) },
     { key: 'pp',  name: 'ฝป.',   items: series('ฝป.', 14, {}).concat(checks('ฝป.'), FAMI) },
     { key: 'other', name: 'อื่นๆ', other: true, items: [] }
@@ -965,7 +968,7 @@ html, body { overflow-x: clip; }
   function guessSyl(u) {
     u = u || '';
     if (u.indexOf('ฝคบ') >= 0) return 'kb';
-    if (u.indexOf('ฝฟ') >= 0) return 'ff';
+    if (u.indexOf('ฝฟ') >= 0) return u.indexOf('คบ') >= 0 ? 'ffkb' : /นบ\.?\s*1/.test(u) ? 'ffnb1' : 'ff';
     if (u.indexOf('ฝพ') >= 0) return 'ph';
     if (u.indexOf('ฝป') >= 0) return 'pp';
     return 'nb1';
@@ -2190,7 +2193,7 @@ html, body { overflow-x: clip; }
     var hit = SYLS.filter(function (g) { return g.name.replace(/\s/g, '') === txt; })[0];
     return hit ? hit.key : guessSyl(unit);
   }
-  var SYL_HINT = 'หลักสูตร (ฝคบ. / ฝนบ.1 / ฝฟ. / ฝพ. / ฝป.)';
+  var SYL_HINT = 'หลักสูตร (ฝคบ. / ฝนบ.1 / ฝฟ.(คบ.) / ฝฟ.(นบ.1) / ฝฟ.(นบ.2) / ฝพ. / ฝป.)';
   function addPerson(pri, fromView) {
     if (readOnly || TRAINEE) return;
     if (PEOPLE.length >= MAX_PEOPLE) { setStatus('เพิ่มคนได้สูงสุด ' + MAX_PEOPLE + ' คน', 'warn'); return; }
