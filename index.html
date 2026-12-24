@@ -483,6 +483,7 @@ button, .chk { font: inherit; }
 
 /* Orders + status */
 .sttable td.stsyl { font-weight: 600; color: var(--k-amber); font-family: var(--font-code); }
+.sttable td.stsyl select { min-width: 8.5em; }
 .sttable td.own .stpucks { margin: 0; }
 .otool { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .otool .addp { padding: 7px 16px; font: inherit; font-size: 13px; font-weight: 600; color: var(--k-amber); background: transparent; border: 1px dashed var(--k-amberdim); border-radius: 999px; cursor: pointer; }
@@ -952,10 +953,10 @@ html, body { overflow-x: clip; }
   }
   var FAMI = [{ pre: '', code: 'FAM', tag: '', kind: 'fam' }];
   var CATALOG = [
-    { key: 'kb',  name: 'ฝคบ.',   items: series('ฝค.', 7, { 6: 'LL/AD', 7: 'NITE' }).concat(checks('ฝค.'), FAMI) },
-    { key: 'nb1', name: 'ฝนบ.1', items: series('ฝนบ.1-', 14, { 9: 'LNAV', 10: 'LNAV', 11: 'NITE', 13: 'LL/AD' }).concat(checks(''), FAMI) },
     /* ฝฟ. comes in three tracks, each with the flights of its parent course */
+    { key: 'kb',  name: 'ฝคบ.',   items: series('ฝค.', 7, { 6: 'LL/AD', 7: 'NITE' }).concat(checks('ฝค.'), FAMI) },
     { key: 'ffkb',  name: 'ฝฟ.(คบ.)',  items: series('ฝฟ.', 7, { 6: 'LL/AD', 7: 'NITE' }).concat(checks('ฝฟ.'), FAMI) },
+    { key: 'nb1', name: 'ฝนบ.1', items: series('ฝนบ.1-', 14, { 9: 'LNAV', 10: 'LNAV', 11: 'NITE', 13: 'LL/AD' }).concat(checks(''), FAMI) },
     { key: 'ffnb1', name: 'ฝฟ.(นบ.1)', items: series('ฝฟ.', 14, { 9: 'LNAV', 10: 'LNAV', 11: 'NITE', 13: 'LL/AD' }).concat(checks('ฝฟ.'), FAMI) },
     { key: 'ff',    name: 'ฝฟ.(นบ.2)', items: series('ฝฟ.', 10, { 8: 'LNAV', 9: 'LL/AD', 10: 'NITE' }).concat(checks('ฝฟ.'), FAMI) },
     { key: 'ph',  name: 'ฝพ.',   items: series('ฝพ.', 10, { 8: 'LNAV', 9: 'LL/AD', 10: 'NITE' }).concat(checks('ฝพ.'), FAMI) },
@@ -2597,7 +2598,7 @@ html, body { overflow-x: clip; }
     out.forEach(function (it) { it.hidden = hid.indexOf(dKey(it.code)) >= 0; it.name = lnm[dKey(it.code)] || ''; });
     return all ? out : out.filter(function (it) { return !it.hidden; });
   }
-  function shortCode(code) { var i = code.lastIndexOf('.'); return i >= 0 ? code.slice(i + 1) : code; }
+  function shortCode(code) { var i = Math.max(code.lastIndexOf('.'), code.lastIndexOf('-')); return i >= 0 ? code.slice(i + 1) : code; }
   function plannedKeys(pid) {
     var set = {};
     WEEKS.forEach(function (w) {
