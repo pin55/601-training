@@ -152,6 +152,29 @@ button, .chk { font: inherit; }
 .wk b { display: block; font-size: 14px; font-weight: 700; }
 .wk small { display: block; font-family: var(--font-code); font-size: 11.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .wk.now { background: var(--accent-soft); }
+/* master plan strip: squadron events above the weeks / days */
+.mpl { position: sticky; left: 0; z-index: 3; background: var(--surface); display: flex; align-items: flex-start; gap: 4px; padding: 2px 2px 0 4px; min-width: 0; }
+.mpl b { flex: 1; min-width: 0; font-size: 9px; line-height: 20px; letter-spacing: 0; color: var(--ink-2); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mpl .mpbt { display: flex; gap: 3px; flex: none; }
+.mpl button { font: inherit; font-size: 13px; font-weight: 700; line-height: 1; width: 22px; height: 20px; padding: 0; border-radius: 6px; border: 1px solid var(--line); background: var(--well); color: var(--ink); cursor: pointer; }
+.mpl button:hover { border-color: var(--ink-2); }
+.ro .mpl [data-mpadd] { display: none; }
+.mpw { grid-column: 2 / -1; position: relative; min-height: 9px; border-radius: 8px; background: var(--well); }
+.mpw .mpe { position: absolute; height: 18px; box-sizing: border-box; padding: 0 6px; border-radius: 4px; font-size: 11px; font-weight: 600; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; color: var(--c-fg); background: var(--c-bg); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18); cursor: pointer; }
+.ro .mpw .mpe { cursor: default; }
+.mpw .mpe:hover { filter: brightness(1.08); }
+.mpw .mpe:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mpw .mpe.cl { border-radius: 0 4px 4px 0; } .mpw .mpe.cr { border-radius: 4px 0 0 4px; } .mpw .mpe.cl.cr { border-radius: 0; }
+.mpw .mpnone { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 10px; font-size: 10.5px; line-height: 1; color: var(--ink-2); white-space: nowrap; overflow: hidden; }
+.mpw.mini .mpnone { font-size: 0; }
+.mpw.mini .mpe { height: 6px; padding: 0; font-size: 0; }
+.grid.fit.rowsm .mpl b, .grid.fit.rowtiny .mpl b { display: none; }
+@media (max-width: 760px), (max-height: 520px) { .mpl b { display: none; } .mpl { padding: 0; align-items: center; } .mpl .mpbt { margin-left: auto; } .mpl button { width: 20px; height: 17px; font-size: 11px; } .mpw.mini { min-height: 6px; } }
+#edFields .edchoice.mpcat { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+#edFields .edchoice.mpcat label { flex-direction: row; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 9px; }
+#edFields .edchoice.mpcat .sw { width: 16px; height: 16px; margin: 0; flex: none; border-radius: 4px; }
+#edFields .edchoice.mpcat b { font-size: 12px; }
+#edFields .edchoice.mpcat small { display: none; }
 /* holidays (2-week view) */
 #grid_d .wk { cursor: pointer; }
 #grid_d .wk.hol { background: color-mix(in srgb, var(--k-red) 12%, transparent); }
@@ -974,6 +997,44 @@ html, body { overflow-x: clip; }
     if (u.indexOf('ฝป') >= 0) return 'pp';
     return 'nb1';
   }
+  /* ---------- Master plan: squadron events drawn as bars over the weeks (admin edits, everyone sees) ---------- */
+  var MP_CAT = [
+    ['gfp', 'ยก.ทอ.(กฝผ.)', '#f5b800', '#111'], ['gyk', 'ยก.ทอ.(กยก.)', '#92d050', '#111'], ['gkf', 'ยก.ทอ.(กกฝ.)', '#f25ff0', '#111'],
+    ['ovs', 'ฝึกบินเดินทาง ตปท.', '#e5262b', '#fff'], ['eng', 'แผนเครื่องยนต์ 3.5', '#fff200', '#111'], ['sim', 'Simulator', '#12a34a', '#fff'],
+    ['fire', 'ฝึกควบคุมไฟป่า', '#c4580e', '#fff'], ['sbn', 'สบน.ทอ.', '#2f4f8f', '#fff'], ['kpo', 'คปอ.', '#22d3ee', '#111'],
+    ['hol', 'วันหยุด', '#bdbdbd', '#111'], ['idle', 'ว่างเปล่า', '#111111', '#fff']
+  ];
+  var MP_BY = {}; MP_CAT.forEach(function (c) { MP_BY[c[0]] = c; });
+  /* events read from the master plan sheet (V6, 5 ธ.ค. 69), shown until the plan is first edited */
+  var MP_SAMPLE = [
+    ['วันเด็ก ทอ.', '2027-01-06', '2027-01-08', 'gyk'],
+    ['สบน.ทอ.ตรวจเยี่ยม กกล.ทอ.ฉก.9', '2027-01-11', '2027-01-15', 'sbn'],
+    ['ฝึกควบคุมไฟป่า (Academic)', '2027-01-11', '2027-01-15', 'fire'],
+    ['ซ้อมงาน 90 ปี ทอ. (บน.1 บน.4)', '2027-01-11', '2027-01-15', 'gyk'],
+    ['ซ้อมงาน 90 ปี ทอ. (บน.6) / งาน 90 ปี ทอ.', '2027-01-19', '2027-01-26', 'gyk'],
+    ['VALIDATION ย.3.0 กับ บ.05 ตัวยาว', '2027-01-20', '2027-01-31', 'eng'],
+    ['ส่ง ย.ลำดับที่ 19-22 (ของ บ.05) ไป UPGRADE', '2027-02-01', '2027-02-16', 'eng'],
+    ['การฝึก ควบคุมไฟป่า (จริง)', '2027-02-01', '2027-02-05', 'fire'],
+    ['ฝึกบิน อินโดฯ 1', '2027-02-03', '2027-02-05', 'ovs'],
+    ['พิธีปิด', '2027-02-04', '2027-02-04', 'ovs'],
+    ['การฝึก ควบคุมไฟป่า (สำรอง)', '2027-02-15', '2027-02-19', 'fire'],
+    ['FMS1 (17 ก.พ. – 4 มี.ค.70)', '2027-02-17', '2027-03-04', 'ovs'],
+    ['SIM INITIAL 1', '2027-02-25', '2027-02-26', 'sim'],
+    ['SIM INITIAL 1 (รอคอนเฟิร์ม)', '2027-03-01', '2027-03-12', 'sim'],
+    ['SIM REF 1', '2027-03-01', '2027-03-08', 'sim'],
+    ['SIM REF 2', '2027-03-09', '2027-03-15', 'sim'],
+    ['การฝึก COBRA GOLD 27 ณ บน.๑, บน.๒, Chandy', '2027-03-01', '2027-03-12', 'gfp'],
+    ['ส่ง ย.ลำดับที่ 23-26 (บ.03 2 ย., บ.09 2 ย.) ไป UPGRADE', '2027-03-16', '2027-03-31', 'eng'],
+    ['การฝึก COPE TIGER 27 ณ บน.๑, บน.๔, Chandy', '2027-03-22', '2027-03-31', 'gfp']
+  ].map(function (x, i) { return { id: 'ms' + i, n: x[0], a: x[1], b: x[2], c: x[3] }; });
+  function normMp(src) {
+    return (Array.isArray(src) ? src : (src && typeof src === 'object' ? Object.keys(src).map(function (k) { return src[k]; }) : []))
+      .filter(function (e) { return e && typeof e.n === 'string' && parseIso(e.a) && parseIso(e.b); })
+      .slice(0, 300).map(function (e, i) {
+        var a = e.a, b = e.b; if (b < a) { var t = a; a = b; b = t; }
+        return { id: typeof e.id === 'string' && e.id ? e.id.slice(0, 40) : 'm' + i, n: e.n.slice(0, 80).trim() || 'งาน', a: a, b: b, c: MP_BY[e.c] ? e.c : 'gfp' };
+      });
+  }
   var STATUS_OPTS = [['none', 'ยังไม่ระบุ'], ['todo', 'ยังไม่เริ่ม'], ['doing', 'กำลังฝึก'], ['check', 'รอ CHECK'], ['pass', 'ผ่านแล้ว'], ['hold', 'พักการฝึก']];
   var STATUS_VALID = {}; STATUS_OPTS.forEach(function (o) { STATUS_VALID[o[0]] = 1; });
   var SWATCH = ['#d6336c', '#e8590c', '#f5b800', '#2f9e44', '#0ca678', '#1c7ed6', '#4c4fd6', '#8e4ec6', '#c92a2a', '#6b7280'];
@@ -1168,6 +1229,7 @@ html, body { overflow-x: clip; }
     });
     d.stOrder = (Array.isArray(m.stOrder) ? m.stOrder : []).filter(function (id, i, a) { return typeof id === 'string' && d.people[id] && a.indexOf(id) === i; });
     if (!d.stOrder.length) delete d.stOrder;
+    if (m.mpv) { var mpl = normMp(m.mp); d.mpv = 1; if (mpl.length) d.mp = mpl; }
     if (m.hol && typeof m.hol === 'object') {
       var hh = {}; Object.keys(m.hol).forEach(function (k) { if (parseIso(k) && typeof m.hol[k] === 'string') hh[k] = m.hol[k].slice(0, 30).trim() || 'วันหยุดราชการ'; });
       if (Object.keys(hh).length) d.hol = hh;
@@ -1322,6 +1384,8 @@ html, body { overflow-x: clip; }
     var grid = GRIDS[view], cols = VIEWCOLS[view];
     grid.style.setProperty('--n', cols.length);
     grid.appendChild(mk('div', 'corner', 'รายชื่อ'));
+    grid.appendChild(mk('div', 'mpl', '<b>MASTER PLAN</b><span class="mpbt"><button type="button" data-mpadd="1" title="เพิ่มงานใน Master Plan" aria-label="เพิ่มงานใน Master Plan">+</button><button type="button" data-mpmini="1" title="ย่อหรือขยายแถบ Master Plan">▾</button></span>'));
+    grid.appendChild(mk('div', 'mpw'));
     if (view === 'd') {
       grid.appendChild(mk('div', 'acband', '<span class="act"><i>✈</i>A/C STATUS</span><span class="aclegend"><span><b style="background:#16a34a"></b>&gt; 50%</span><span><b style="background:#eab308"></b>= 50%</span><span><b style="background:#dc2626"></b>&lt; 50%</span><span class="f">(Expect − Missions) ÷ Expect</span></span>'));
       grid.appendChild(mk('div', 'acl', '<span>Missions</span><span><small>FMC</small>Now</span><span><small>FMC</small>Expect</span><span>Possibility</span>'));
@@ -1371,7 +1435,7 @@ html, body { overflow-x: clip; }
   function renderHead(view) {
     var grid = GRIDS[view];
     grid.querySelectorAll('.month, .wk').forEach(function (e) { e.remove(); });
-    var anchor = grid.querySelector('.acband, .band'), months = [], cols = VIEWCOLS[view];
+    var anchor = grid.querySelector('.mpl, .acband, .band'), months = [], cols = VIEWCOLS[view];
     cols.forEach(function (w) {
       var last = months[months.length - 1];
       if (last && last.m === w.m) { last.span++; last.ns.push(w.key); } else months.push({ m: w.m, span: 1, ns: [w.key] });
@@ -1418,7 +1482,7 @@ html, body { overflow-x: clip; }
     COLS.forEach(function (w) { var x = m.cols[w.key]; w.t = x.t; });
     applyDates(m.start, m.dstart);
     renderQbar();
-    renderHead('w'); renderHead('d'); markHolidays(); renderAc();
+    renderHead('w'); renderHead('d'); markHolidays(); renderAc(); renderMp();
     document.querySelectorAll('.lab[data-person]').forEach(function (l) {
       var p = PEOPLE_BY_ID[l.dataset.person];
       l.querySelector('.nm').textContent = p.name; l.querySelector('.un').textContent = p.unit;
@@ -1482,7 +1546,7 @@ html, body { overflow-x: clip; }
     state.parked.forEach(function (card) { park.appendChild(cardEl(card)); });
     if (selectedId && !CARDS[selectedId]) selectedId = null;
     relabel(); refreshSel(); updateTotals(); updateUndo(); renderDash(); renderOrders();
-    fitRows(curView);
+    fitRows(curView); layoutMp(curView);
   }
 
   function hiddenIn(pid, view) {
@@ -1679,6 +1743,12 @@ html, body { overflow-x: clip; }
     if (pf) { if (!readOnly) pickPhoto(pf.dataset.photo); return; }
     var ap = ev.target.closest && ev.target.closest('[data-addp]');
     if (ap) { selectedId = null; refreshSel(); addPerson(parseInt(ap.dataset.addp, 10), ap.closest('.grid') ? ap.closest('.grid').dataset.view : null); return; }
+    var mpb = ev.target.closest && ev.target.closest('.mpe[data-mp], [data-mpadd], [data-mpmini]');
+    if (mpb) {
+      if (mpb.dataset.mpmini) { mpMini = !mpMini; localStorage.setItem('mp601mini', mpMini ? '1' : '0'); renderMp(); refit(); }
+      else openMp(mpb.dataset.mp || null, mpb);
+      return;
+    }
     var ab = ev.target.closest && ev.target.closest('[data-addband]');
     if (ab) { selectedId = null; refreshSel(); addBand(); return; }
     var ee = ev.target.closest && ev.target.closest('[data-edit]');
@@ -1766,6 +1836,8 @@ html, body { overflow-x: clip; }
     if (!$('#picker').hidden) { if (ev.key === 'Escape') closePicker(); return; }
     var eh = ev.target.closest && ev.target.closest('[data-edit]');
     if (eh && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); startEdit(eh); return; }
+    var me = ev.target.closest && ev.target.closest('.mpe[data-mp]');
+    if (me && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); openMp(me.dataset.mp, me); return; }
     var card = ev.target.closest && ev.target.closest('.card[data-id]');
     if (ev.key === 'Escape') { selectedId = null; refreshSel(); return; }
     if (!card || (ev.target.closest && ev.target.closest('.rm'))) return;
@@ -1906,11 +1978,12 @@ html, body { overflow-x: clip; }
     var box = $('#edFields'); box.innerHTML = '';
     fields.forEach(function (fd) {
       if (fd.choice) {
-        var g = mk('div', 'edrow edchoice'); g.setAttribute('role', 'radiogroup');
+        var g = mk('div', 'edrow edchoice' + (fd.cls ? ' ' + fd.cls : '')); g.setAttribute('role', 'radiogroup');
         fd.choice.forEach(function (o) {
           var lb = mk('label', 'c-' + o[0], '<input type="radio" name="edc"><i class="sw' + (o[0] === 'hol' ? ' hol' : '') + '"></i><b></b><small></small>');
           var r = lb.querySelector('input'); r.value = o[0]; r.checked = fd.val === o[0];
           lb.querySelector('b').textContent = o[1]; lb.querySelector('small').textContent = o[2];
+          if (o[3]) lb.querySelector('.sw').style.background = o[3];
           g.appendChild(lb);
         });
         g.addEventListener('change', function () { edShow(); });
@@ -2031,6 +2104,89 @@ html, body { overflow-x: clip; }
   /* ---------- Holidays (2-week view) ---------- */
   var TH_DAY = { 'จันทร์': 'วันจันทร์', 'อังคาร': 'วันอังคาร', 'พุธ': 'วันพุธ', 'พฤหัสบดี': 'วันพฤหัสบดี', 'ศุกร์': 'วันศุกร์' };
   var HOL_DEF = 'วันหยุดราชการ';
+  function mpList(m) { return m.mpv ? normMp(m.mp) : normMp(MP_SAMPLE); } /* sample until the plan is first edited */
+  var mpMini = localStorage.getItem('mp601mini') != null ? localStorage.getItem('mp601mini') === '1' : (window.innerWidth <= 760 || window.innerHeight <= 520); /* small screens start folded */
+  if (window.ResizeObserver) { var mpRo = new ResizeObserver(function () { layoutMp(curView); }); ['grid_w', 'grid_d'].forEach(function (g) { var el = document.getElementById(g); if (el) mpRo.observe(el); }); }
+  function mpCols(view) { /* each column: first day, number of working days it covers */
+    return VIEWCOLS[view].map(function (c) { return { key: c.key, s: new Date(c.s[0], c.s[1] - 1, c.s[2]), n: view === 'w' ? 5 : 1 }; });
+  }
+  function mpPos(cols, iso, end) { /* -> column index + fraction of its width, or null if outside */
+    var d = parseIso(iso), t = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(), day = 86400000;
+    for (var i = 0; i < cols.length; i++) {
+      var c = cols[i], a = c.s.getTime(), span = c.n === 5 ? 7 : 1;
+      var nextA = i + 1 < cols.length ? cols[i + 1].s.getTime() : a + (c.n === 5 ? 7 : 3) * day;
+      if (t < a) return end ? (i ? { i: i - 1, f: 1 } : null) : { i: i, f: 0 };
+      if (t < nextA) {
+        var k = Math.round((t - a) / day);
+        if (k >= c.n) return end ? { i: i, f: 1 } : (i + 1 < cols.length ? { i: i + 1, f: 0 } : null);
+        return { i: i, f: (k + (end ? 1 : 0)) / c.n };
+      }
+    }
+    return end ? { i: cols.length - 1, f: 1 } : null;
+  }
+  function renderMp() {
+    var list = mpList(state.meta).sort(function (x, y) { return x.a < y.a ? -1 : x.a > y.a ? 1 : x.b < y.b ? 1 : -1; });
+    ['w', 'd'].forEach(function (v) {
+      var grid = GRIDS[v], w = grid.querySelector('.mpw'); if (!w) return;
+      var cols = mpCols(v), lanes = [], items = [];
+      list.forEach(function (e) {
+        var s = mpPos(cols, e.a, false), f = mpPos(cols, e.b, true);
+        if (!s || !f || f.i < s.i || (f.i === s.i && f.f <= s.f)) return;
+        var x0 = s.i + s.f, x1 = f.i + f.f, ln = 0;
+        while (lanes[ln] != null && lanes[ln] > x0 + 1e-6) ln++;
+        lanes[ln] = x1;
+        items.push({ e: e, s: s, f: f, ln: ln, cl: e.a < isoOf(cols[0].s), cr: f.i === cols.length - 1 && f.f === 1 && e.b > isoOf(addDays(cols[cols.length - 1].s, cols[cols.length - 1].n - 1)) });
+      });
+      w.innerHTML = ''; w.classList.toggle('mini', mpMini);
+      var lh = mpMini ? 8 : 21;
+      w.style.height = (items.length ? lanes.length * lh + (mpMini ? 3 : 5) : (mpMini ? 6 : 20)) + 'px';
+      if (!items.length) { var no = mk('div', 'mpnone'); no.textContent = readOnly ? 'ไม่มีงานในช่วงนี้' : 'ยังไม่มีงานในช่วงนี้ · กด + เพื่อเพิ่ม'; w.appendChild(no); }
+      items.forEach(function (it) {
+        var c = MP_BY[it.e.c], b = mk('div', 'mpe' + (it.cl ? ' cl' : '') + (it.cr ? ' cr' : ''));
+        b.textContent = it.e.n; b.dataset.mp = it.e.id; b._mp = it;
+        b.style.setProperty('--c-bg', c[2]); b.style.setProperty('--c-fg', c[3]);
+        b.style.top = ((mpMini ? 2 : 3) + it.ln * lh) + 'px';
+        b.title = it.e.n + ' · ' + fmtD(it.e.a) + (it.e.b !== it.e.a ? ' – ' + fmtD(it.e.b) : '') + ' · ' + c[1];
+        b.setAttribute('aria-label', b.title);
+        if (!readOnly) { b.tabIndex = 0; b.setAttribute('role', 'button'); }
+        w.appendChild(b);
+      });
+      layoutMp(v);
+      grid.querySelectorAll('[data-mpmini]').forEach(function (t) { t.textContent = mpMini ? '▸' : '▾'; t.setAttribute('aria-expanded', mpMini ? 'false' : 'true'); t.setAttribute('aria-label', mpMini ? 'ขยายแถบ Master Plan' : 'ย่อแถบ Master Plan'); });
+    });
+  }
+  function layoutMp(v) { /* place bars against the real header cells, so gaps and widths always match */
+    var grid = GRIDS[v], w = grid && grid.querySelector('.mpw'); if (!w || !w.offsetParent) return;
+    var hs = VIEWCOLS[v].map(function (c) { return grid.querySelector('.wk[data-week="' + c.key + '"]'); });
+    if (hs.some(function (h) { return !h; })) return;
+    var o = w.getBoundingClientRect().left;
+    w.querySelectorAll('.mpe').forEach(function (b) {
+      var it = b._mp, ha = hs[it.s.i].getBoundingClientRect(), hb = hs[it.f.i].getBoundingClientRect();
+      var x0 = ha.left - o + it.s.f * ha.width, x1 = hb.left - o + it.f.f * hb.width;
+      b.style.left = (x0 + 1) + 'px'; b.style.width = Math.max(6, x1 - x0 - 2) + 'px';
+    });
+  }
+  function openMp(id, el) {
+    if (readOnly) return;
+    var list = mpList(state.meta), e = list.filter(function (x) { return x.id === id; })[0];
+    var c0 = VIEWCOLS[curView === 'd' ? 'd' : 'w'][0], first = isoOf(new Date(c0.s[0], c0.s[1] - 1, c0.s[2]));
+    var cur = e || { n: '', a: first, b: first, c: 'gfp' };
+    openEditor(e ? 'แก้ไขงานใน Master Plan' : 'เพิ่มงานใน Master Plan', [
+      { label: 'ชื่องาน เช่น FMS1, SIM REF 1', val: cur.n, max: 80 },
+      { label: 'วันเริ่ม (วว/ดด/ปปปป เช่น ' + toBE(first).replace(/\d{4}$/, function (y) { return +y + 543; }) + ')', val: toBEth(cur.a), max: 10 },
+      { label: 'วันสิ้นสุด', val: toBEth(cur.b), max: 10 },
+      { choice: MP_CAT.map(function (c) { return [c[0], c[1], '', c[2]]; }), val: cur.c, cls: 'mpcat' }
+    ], function (v) {
+      var a = fromDMY(v[1]), b = fromDMY(v[2]) || a;
+      if (!v[0] || !a) { setStatus('ใส่ชื่องานและวันเริ่มให้ถูกต้อง (วว/ดด/ปปปป)', 'warn'); return; }
+      editMeta(function (mm) {
+        var l = mpList(mm), x = { id: e ? e.id : newId(), n: v[0], a: a < b ? a : b, b: a < b ? b : a, c: v[3] || 'gfp' };
+        if (e) l = l.map(function (y) { return y.id === e.id ? x : y; }); else l.push(x);
+        mm.mp = l; mm.mpv = 1;
+      });
+    }, el, e ? function () { editMeta(function (mm) { mm.mp = mpList(mm).filter(function (y) { return y.id !== e.id; }); mm.mpv = 1; if (!mm.mp.length) delete mm.mp; }); } : null, 'ลบงานนี้');
+  }
+  function toBEth(iso) { var d = parseIso(iso); return d ? p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + (d.getFullYear() + 543) : ''; }
   function colIso(c) { return isoOf(new Date(c.s[0], c.s[1] - 1, c.s[2])); }
   function holOfKey(key) { var c = COL_BY_KEY[key]; return c && c.view === 'd' ? ((state.meta.hol || {})[colIso(c)]) : undefined; }
   function openDay(key, el) {
@@ -2125,7 +2281,8 @@ html, body { overflow-x: clip; }
     var top = 0;
     document.querySelectorAll('.vtabs, .toprow').forEach(function (e) { var p = getComputedStyle(e).position; if (p === 'sticky' || p === 'fixed') top = Math.max(top, e.getBoundingClientRect().height); });
     var avail = screenH() - top - 4, small = avail < 560 || window.innerWidth <= 760;
-    var room = avail - fixed, minAc = small ? 76 : 120, rowh, ach = 0;
+    var mpOn = !!grid.querySelector('.mpw'), minPho = small ? (mpOn ? 33 : 40) : 56; /* the master plan strip takes a little from the photos */
+    var room = avail - fixed, minAc = small ? (mpOn ? 68 : 76) : 120, rowh, ach = 0;
     if (hasAc) { rowh = room / 5; ach = rowh; if (rowh < minAc) { ach = minAc; rowh = (room - minAc) / 4; } }
     else rowh = room / 4;
     rowh = Math.floor(Math.max(small ? 30 : 56, Math.min(240, rowh)));
@@ -2140,8 +2297,8 @@ html, body { overflow-x: clip; }
     });
     /* computer and phone held upright: always name + photo; phone on its side: name only */
     var wantPho = !(window.matchMedia && matchMedia('(orientation: landscape) and (max-height: 520px)').matches);
-    if (wantPho && grid.querySelector('.lab .pho') && rowh < txt + (small ? 40 : 56)) {
-      rowh = Math.ceil(txt + (small ? 40 : 56));
+    if (wantPho && grid.querySelector('.lab .pho') && rowh < txt + minPho) {
+      rowh = Math.ceil(txt + minPho);
       if (hasAc) ach = Math.max(small ? 72 : 96, Math.floor(room - 4 * rowh)); /* A/C gives up some height first */
     }
     var phoh = wantPho ? Math.min(130, Math.floor(rowh - txt)) : 0;
@@ -2164,7 +2321,7 @@ html, body { overflow-x: clip; }
     });
   }
   var fitTimer = null, fitSize = '';
-  function refit() { clearTimeout(fitTimer); fitTimer = setTimeout(function () { fitRows(curView); }, 80); }
+  function refit() { clearTimeout(fitTimer); fitTimer = setTimeout(function () { fitRows(curView); layoutMp(curView); }, 80); }
   /* the phone's address bar sliding away is a resize too: only refit when the screen itself changed */
   window.addEventListener('resize', function () { var z = window.innerWidth + 'x' + Math.round(screenH()); if (z !== fitSize) { fitSize = z; refit(); } });
   window.addEventListener('orientationchange', refit);
@@ -2808,7 +2965,7 @@ html, body { overflow-x: clip; }
     $('#qbar').hidden = v !== 'w'; $('.bar').classList.toggle('slim', v === 's' || v === 'o'); $('.head').hidden = v === 's' || v === 'o';
     closePeople(); $('#pickPpl').hidden = v !== 'w' && v !== 'd'; pickLabel();
     selectedId = null; refreshSel(); updateTotals();
-    fitRows(v);
+    fitRows(v); layoutMp(v);
     try { localStorage.setItem('flight-timeline-view', v); } catch (e) { /* storage unavailable */ }
   }
   document.querySelectorAll('.vtabs button[data-view]').forEach(function (b) {
