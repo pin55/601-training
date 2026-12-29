@@ -184,7 +184,7 @@ button, .chk { font: inherit; }
 .ro .tlw:hover { background: var(--well); }
 .tlw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tlw .tln { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--k-red); opacity: .7; pointer-events: none; }
-.tlw .tlb { position: absolute; top: 50%; height: 24px; margin-top: -26px; box-sizing: border-box; border-radius: 9px; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); overflow: hidden; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: var(--ink); white-space: nowrap; pointer-events: none; }
+.tlw .tlb { position: absolute; top: 50%; height: 24px; margin-top: -26px; box-sizing: border-box; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); background: color-mix(in srgb, var(--ink) 12%, var(--surface)); overflow: hidden; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: var(--ink); white-space: nowrap; pointer-events: none; }
 .tlw .tlb i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p, 0%); background: color-mix(in srgb, var(--accent) 38%, transparent); }
 .tlw .tlb b, .tlw .tlb span { position: relative; }
 .tlw .tlb b { font-size: 12.5px; font-weight: 700; }
@@ -198,13 +198,16 @@ button, .chk { font: inherit; }
 .tlw .tle { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 14px; font-size: 12px; color: var(--ink-2); pointer-events: none; }
 .grid.fit.rowsm .tlw .tlb, .grid.fit.rowtiny .tlw .tlb { height: 20px; margin-top: -21px; }
 .grid.fit.rowsm .tlw .tlp, .grid.fit.rowtiny .tlw .tlp { height: 12px; }
-.tlw .tlp { position: absolute; top: 50%; margin-top: 3px; height: 14px; box-sizing: border-box; border-radius: 4px; background: var(--tlc); }
-.tlw .tlg { position: absolute; top: 50%; margin-top: 3px; height: 14px; box-sizing: border-box; border-radius: 0 4px 4px 0; border: 1.5px dashed var(--tlc); border-left: 0; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--tlc) 35%, transparent) 0 4px, transparent 4px 8px); }
-.tlw .tlp.cl { border-top-left-radius: 0; border-bottom-left-radius: 0; }
-.tlw :is(.tlp, .tlg, .tls).ok { --tlc: #22c55e; } .tlw :is(.tlp, .tlg, .tls).wn { --tlc: #eab308; } .tlw :is(.tlp, .tlg, .tls).bd { --tlc: #ef4444; } .tlw .tls.nb { --tlc: var(--well); }
-.tlw .tlb .tls { position: relative; margin-left: auto; flex: none; font-style: normal; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: var(--tlc); color: #fff; white-space: nowrap; }
-.tlw .tlb .tls.wn { color: #111; } .tlw .tlb .tls.nb { color: var(--ink-2); font-weight: 600; }
-.lab .ct.lag { font-weight: 800; } .lab .ct.lag.bd { color: #ef4444; } .lab .ct.lag.wn { color: #ca8a04; }
+.tlw .tlp { position: absolute; top: 50%; margin-top: 4px; height: 16px; min-width: 6px; box-sizing: border-box; border-radius: 0 5px 5px 0; background: var(--tlc); pointer-events: none; }
+.tlw .tlp:not(.cl) { border-radius: 5px; }
+.tlw .tlq { position: absolute; top: 50%; margin-top: 2px; height: 20px; display: flex; align-items: center; gap: 6px; white-space: nowrap; pointer-events: none; font-size: 11px; }
+.tlw .tlq b { font-weight: 800; color: var(--ink); } .tlw .tlq span { font-weight: 700; padding: 1px 7px; border-radius: 6px; background: var(--tlc); color: #fff; }
+.tlw .tlq.wn span { color: #111; } .tlw .tlq.nb span { color: var(--ink-2); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
+.tlw :is(.tlp, .tlq).ok { --tlc: #16a34a; } .tlw :is(.tlp, .tlq).wn { --tlc: #eab308; } .tlw :is(.tlp, .tlq).bd { --tlc: #dc2626; } .tlw :is(.tlp, .tlq).nb { --tlc: color-mix(in srgb, var(--ink) 30%, transparent); }
+.lab .ct.lag { font-weight: 800; } .lab .ct.lag.bd { color: #dc2626; }
+.corner .tlsort { margin-top: 6px; font: inherit; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.corner .tlsort.on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+#grid_w .corner { flex-direction: column; align-items: flex-start; justify-content: flex-end; }
 .grid.fit.rowtiny .tlw .tlf small { display: none; }
 /* instructors (คบ.) availability, one month ahead */
 .inav { display: flex; gap: 6px; align-items: center; }
@@ -1562,10 +1565,11 @@ html, body { overflow-x: clip; }
     Object.keys(m.place || {}).forEach(function (k) { Object.keys(m.place[k]).forEach(function (p) { if (m.place[k][p] === id && m.people[p]) used = true; }); });
     return used;
   }
+  var tlSort = false; try { tlSort = localStorage.getItem('tl601sort') === '1'; } catch (e) {}
   function buildGrid(view) {
     var grid = GRIDS[view], cols = VIEWCOLS[view];
     grid.style.setProperty('--n', cols.length);
-    grid.appendChild(mk('div', 'corner', 'รายชื่อ'));
+    grid.appendChild(mk('div', 'corner', view === 'w' ? '<span>รายชื่อ</span><button type="button" class="tlsort' + (tlSort ? ' on' : '') + '" data-tlsort="1" aria-pressed="' + tlSort + '" title="เรียงคนในแต่ละแถบตาม Lead / Lag">' + (tlSort ? 'เรียง: ช้าสุดก่อน ✕' : 'เรียงตาม Lead / Lag') + '</button>' : 'รายชื่อ'));
     if (view === 'd') {
       grid.appendChild(mk('div', 'acband', '<span class="act"><i>✈</i>A/C STATUS</span><span class="aclegend"><span><b style="background:#16a34a"></b>&gt; 50%</span><span><b style="background:#eab308"></b>= 50%</span><span><b style="background:#dc2626"></b>&lt; 50%</span><span class="f">(Expect − Missions) ÷ Expect</span></span>'));
       grid.appendChild(mk('div', 'acl', '<span>Missions</span><span><small>FMC</small>Now</span><span><small>FMC</small>Expect</span><span>Possibility</span>'));
@@ -1587,7 +1591,9 @@ html, body { overflow-x: clip; }
       var band = mk('div', 'band p' + (bi % 2 + 1), '<span data-edit="band" data-pri="' + pri + '" tabindex="0" role="button" title="คลิกเพื่อแก้ไขชื่อ"></span><span class="bmv"><button type="button" data-bmv="-1" data-b="' + pri + '" title="เลื่อนแถบขึ้น" aria-label="เลื่อนแถบขึ้น">▲</button><button type="button" data-bmv="1" data-b="' + pri + '" title="เลื่อนแถบลง" aria-label="เลื่อนแถบลง">▼</button></span>');
       band.dataset.band = pri;
       grid.appendChild(band);
-      PEOPLE.filter(function (p) { return bandIn(p, view) === pri; }).forEach(function (p) {
+      var inBand = PEOPLE.filter(function (p) { return bandIn(p, view) === pri; });
+      if (view === 'w' && tlSort) { var tdy = isoOf(new Date()); inBand = inBand.map(function (p, i) { var t = tlStat(p, tdy); return { p: p, k: t.k, d: t.d, i: i }; }).sort(function (x, y) { return x.k - y.k || x.d - y.d || x.i - y.i; }).map(function (x) { return x.p; }); }
+      inBand.forEach(function (p) {
         var lab = mk('div', 'lab', '<span class="nm"></span><span class="un"></span><span class="ct" data-ct="' + p.id + '"></span>');
         lab.dataset.edit = 'person'; lab.dataset.person = p.id; lab.tabIndex = 0; lab.setAttribute('role', 'button'); lab.title = 'คลิกเพื่อแก้ไขชื่อ · ลากหรือกดค้างแล้วเลื่อนเพื่อย้ายลำดับ';
         grid.appendChild(lab);
@@ -1842,7 +1848,7 @@ html, body { overflow-x: clip; }
     $('#sD').textContent = sd; $('#sN').textContent = sn; $('#sR').textContent = sr;
     document.querySelectorAll('[data-ct]').forEach(function (el) {
       var gv = el.closest('.grid').dataset.view, x = t.P[gv][el.dataset.ct];
-      if (gv === 'w') { var pp = PEOPLE_BY_ID[el.dataset.ct], tb = pp && pp.tl && pp.tl.b, ss = pp && tlStat(pp, isoOf(new Date())); el.className = 'ct' + (ss && ss.behind > 0 ? ' lag ' + ss.st : ''); el.textContent = ss && ss.behind > 0 ? 'ต้องเร่ง · ขาด ' + ss.behind + ' เที่ยว' : tb ? 'จบ ' + fmtD(tb) : 'ยังไม่ระบุวันจบ'; return; }
+      if (gv === 'w') { var pp = PEOPLE_BY_ID[el.dataset.ct], tb = pp && pp.tl && pp.tl.b, ss = pp && tlStat(pp, isoOf(new Date())); el.className = 'ct' + (ss && ss.st === 'bd' ? ' lag bd' : ''); el.textContent = ss && ss.st === 'bd' ? 'ต้องเร่ง · ช้า ' + Math.round(-ss.d) + ' เที่ยว' : tb ? 'จบ ' + fmtD(tb) : 'ยังไม่ระบุวันจบ'; return; }
       el.textContent = x.f + ' เที่ยว' + (x.r ? ' · สำรอง ' + x.r : '');
     });
   }
@@ -2320,17 +2326,18 @@ html, body { overflow-x: clip; }
     lessonsOf(p).forEach(function (it) { t++; if (d[dKey(it.code)]) n++; });
     return { n: n, t: t, pass: !!d.PASS };
   }
-  function tlStat(p, todayIso) { /* where a trainee stands against their own start->finish plan */
-    var tl = p.tl || {}, pr = tlProgress(p), day = 86400000;
-    if (pr.pass) return { st: 'ok', txt: 'ผ่านแล้ว', behind: 0 };
-    if (!tl.a || !tl.b || tl.b <= tl.a || !pr.t) return { st: 'nb', txt: 'ใส่วันจบเพื่อเทียบกับแผน', behind: 0 };
-    var da = parseIso(tl.a).getTime(), db = parseIso(tl.b).getTime(), dt = parseIso(todayIso).getTime(), span = db - da;
-    var frac = Math.max(0, Math.min(1, (dt - da) / span)), should = Math.round(frac * pr.t), behind = should - pr.n;
-    var act = isoOf(new Date(da + pr.n / pr.t * span)), days = Math.round((Math.min(dt, db) - (da + pr.n / pr.t * span)) / day);
-    var o = { act: act, behind: behind, should: should, days: days };
-    if (dt < da) { o.st = 'nb'; o.txt = 'ยังไม่ถึงวันเริ่ม'; o.behind = 0; }
-    else if (behind <= 0) { o.st = 'ok'; o.txt = days < -2 ? 'เร็วกว่าแผน ' + (-days) + ' วัน' : 'ตามแผน'; }
-    else { o.st = behind >= 3 ? 'bd' : 'wn'; o.txt = 'ขาด ' + behind + ' เที่ยว · ช้า ' + Math.max(1, days) + ' วัน'; }
+  function tlStat(p, todayIso) { /* flights flown against the plan's pace: all flights spread evenly over the weeks from start to finish */
+    var tl = p.tl || {}, pr = tlProgress(p), wk = 7 * 86400000;
+    if (pr.pass) return { st: 'ok', txt: 'ผ่านแล้ว', d: 99, k: 2 };
+    if (!tl.a || !tl.b || tl.b <= tl.a || !pr.t) return { st: 'nb', txt: 'ใส่วันจบเพื่อเทียบกับแผน', d: 0, k: 1 };
+    var da = parseIso(tl.a).getTime(), db = parseIso(tl.b).getTime(), dt = parseIso(todayIso).getTime();
+    var weeks = Math.max(1, (db - da) / wk), rate = pr.t / weeks, el = Math.max(0, Math.min(weeks, (dt - da) / wk));
+    var should = Math.min(pr.t, rate * el), d = Math.round((pr.n - should) * 10) / 10, sh = Math.round(should);
+    var o = { act: isoOf(new Date(da + pr.n / pr.t * (db - da))), d: d, should: sh, rate: rate, k: 0 };
+    if (dt < da) { o.st = 'nb'; o.txt = 'ยังไม่ถึงวันเริ่ม'; o.k = 1; return o; }
+    var dr = Math.round(d);
+    o.st = d < -2 ? 'bd' : d > 2 ? 'ok' : 'wn';
+    o.txt = (dr > 0 ? 'เร็ว ' + dr + ' เที่ยว' : dr < 0 ? 'ช้า ' + (-dr) + ' เที่ยว' : 'ตามแผน') + ' · ควรได้ ' + sh;
     return o;
   }
   function renderTl() {
@@ -2353,21 +2360,16 @@ html, body { overflow-x: clip; }
       if (s && f && (f.i > s.i || f.f > s.f) && tl.a) {
         var edge = (a < isoOf(cols[0].s) ? ' cl' : '') + (b > lastIso || open ? ' cr' : '');
         var ts = tlStat(p, todayIso), firstIso = isoOf(cols[0].s);
-        var bar = mk('div', 'tlb' + edge + (pr.pass ? ' pass' : ''), '<b></b><span></span><em class="tls ' + ts.st + '"></em>');
+        var bar = mk('div', 'tlb' + edge, '<b></b><span></span>');
         bar.querySelector('b').textContent = g ? g.name : '';
-        bar.querySelector('span').textContent = fmtD(tl.a) + (tl.b ? ' – ' + fmtD(tl.b) : ' · ยังไม่ระบุวันจบ') + (tl.n ? ' · ' + tl.n : '');
-        bar.querySelector('em').textContent = pct + '% (' + pr.n + '/' + pr.t + ') · ' + ts.txt;
+        bar.querySelector('span').textContent = 'แผน ' + fmtD(tl.a) + (tl.b ? ' – ' + fmtD(tl.b) : ' · ยังไม่ระบุวันจบ') + (ts.rate ? ' · ' + (Math.round(ts.rate * 10) / 10) + ' เที่ยว/สัปดาห์' : '') + (tl.n ? ' · ' + tl.n : '');
         bar._s = s; bar._f = f; w.appendChild(bar);
-        /* second row, same date axis: how far along the plan the flights flown really put them; the gap to today is what is missing */
-        if (ts.act) {
-          var clampIso = function (x) { return x < firstIso ? firstIso : x > lastIso ? lastIso : x; };
-          var pe = ts.act > a ? mpPos(cols, clampIso(ts.act), true) : null;
-          if (pe && ts.act >= firstIso) { var pb = mk('div', 'tlp ' + ts.st + edge.replace(' cr', '')); pb._s = s; pb._f = pe; pb.title = 'บินไปแล้ว ' + pr.n + '/' + pr.t + ' เที่ยว เท่ากับแผนถึงวันที่ ' + fmtD(ts.act); w.appendChild(pb); }
-          if (ts.behind > 0 && tp) {
-            var gs = mpPos(cols, clampIso(ts.act > firstIso ? ts.act : firstIso), ts.act > firstIso);
-            if (gs) { var gp = mk('div', 'tlg ' + ts.st); gp._s = gs; gp._f = tp; gp.title = 'ส่วนที่ขาด: ' + ts.behind + ' เที่ยว (' + ts.days + ' วัน)'; w.appendChild(gp); }
-          }
-        }
+        /* flown bar: starts where the plan starts and grows left to right with the share of flights flown */
+        var actIso = pr.pass ? b : ts.act || a, endIso = actIso < firstIso ? firstIso : actIso > lastIso ? lastIso : actIso;
+        var pe = actIso > a && actIso >= firstIso ? mpPos(cols, endIso, true) : null;
+        var pb = mk('div', 'tlp ' + ts.st + (a < firstIso ? ' cl' : '')); pb._s = s; pb._f = pe || s; w.appendChild(pb);
+        var q = mk('div', 'tlq ' + ts.st, '<b></b><span></span>'); q.querySelector('b').textContent = pr.n + '/' + pr.t + ' เที่ยว · ' + pct + '%'; q.querySelector('span').textContent = ts.txt;
+        q._x = pe || s; w.appendChild(q);
       }
       if (tl.b && b >= isoOf(cols[0].s) && b <= lastIso) {
         var fl = mk('div', 'tlf', '<em>' + (pr.pass ? 'ผ่าน' : 'จบ') + '</em><small></small>'); fl.querySelector('small').textContent = fmtD(tl.b);
@@ -2378,6 +2380,11 @@ html, body { overflow-x: clip; }
     });
     layoutMp('w');
   }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-tlsort]'); if (!b) return;
+    ev.stopPropagation(); tlSort = !tlSort; try { localStorage.setItem('tl601sort', tlSort ? '1' : '0'); } catch (e) {}
+    peopleSig = null; render(); setStatus(tlSort ? 'เรียงคนตาม Lead / Lag แล้ว (ช้าสุดอยู่บน)' : 'กลับไปเรียงตามลำดับเดิม');
+  }, true);
   function openTl(pid, el) {
     if (readOnly) return;
     var p = PEOPLE_BY_ID[pid]; if (!p) return;
@@ -2460,8 +2467,9 @@ html, body { overflow-x: clip; }
       b.style.left = (x0 + 1) + 'px'; b.style.width = Math.max(6, x1 - x0 - 2) + 'px';
     });
     function xAt(pos) { var r = hs[pos.i].getBoundingClientRect(); return r.left - o + pos.f * r.width; }
-    grid.querySelectorAll('.tlb, .tlp, .tlg').forEach(function (b) { var x0 = xAt(b._s), x1 = xAt(b._f); b.style.left = (x0 + 2) + 'px'; b.style.width = Math.max(10, x1 - x0 - 4) + 'px'; });
+    grid.querySelectorAll('.tlb, .tlp').forEach(function (b) { var x0 = xAt(b._s), x1 = xAt(b._f); b.style.left = (x0 + 2) + 'px'; b.style.width = Math.max(10, x1 - x0 - 4) + 'px'; });
     grid.querySelectorAll('.tlf, .tln').forEach(function (e) { if (e._x) e.style.left = Math.min(w.clientWidth - 2, Math.max(2, xAt(e._x))) + 'px'; });
+    grid.querySelectorAll('.tlq').forEach(function (e) { if (e._x) e.style.left = Math.min(w.clientWidth - e.offsetWidth - 4, Math.max(2, xAt(e._x) + 6)) + 'px'; });
   }
   function openMp(id, el) {
     if (readOnly) return;
