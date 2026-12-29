@@ -175,6 +175,29 @@ button, .chk { font: inherit; }
 #edFields .edchoice.mpcat .sw { width: 16px; height: 16px; margin: 0; flex: none; border-radius: 4px; }
 #edFields .edchoice.mpcat b { font-size: 12px; }
 #edFields .edchoice.mpcat small { display: none; }
+/* quarterly timeline: one bar per person, from start of training to finish (flight cards stay in the 2-week plan) */
+#grid_w .cellbox, #grid_w .tlab, #grid_w .tot { display: none; }
+.tlw { grid-column: 2 / -1; position: relative; border-radius: 10px; background: var(--well); min-height: 56px; cursor: pointer; }
+.grid.fit .tlw { min-height: var(--rowh); }
+.ro .tlw { cursor: default; }
+.tlw:hover { background: color-mix(in srgb, var(--accent) 5%, var(--well)); }
+.ro .tlw:hover { background: var(--well); }
+.tlw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tlw .tln { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--k-red); opacity: .7; pointer-events: none; }
+.tlw .tlb { position: absolute; top: 50%; height: 34px; margin-top: -17px; box-sizing: border-box; border-radius: 9px; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); overflow: hidden; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: var(--ink); white-space: nowrap; pointer-events: none; }
+.tlw .tlb i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p, 0%); background: color-mix(in srgb, var(--accent) 38%, transparent); }
+.tlw .tlb b, .tlw .tlb span { position: relative; }
+.tlw .tlb b { font-size: 12.5px; font-weight: 700; }
+.tlw .tlb span { font-size: 11.5px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
+.tlw .tlb.cl { border-left-style: dashed; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.tlw .tlb.cr { border-right-style: dashed; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.tlw .tlb.pass { border-color: var(--k-green, #2f9e44); background: color-mix(in srgb, #2f9e44 18%, var(--surface)); }
+.tlw .tlf { position: absolute; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 1px; pointer-events: none; }
+.tlw .tlf em { font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .04em; padding: 2px 6px; border-radius: 6px; background: var(--accent); color: var(--accent-ink, #111); }
+.tlw .tlf small { font-size: 10.5px; font-weight: 700; color: var(--ink); background: var(--surface); padding: 0 4px; border-radius: 4px; }
+.tlw .tle { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 14px; font-size: 12px; color: var(--ink-2); pointer-events: none; }
+.grid.fit.rowsm .tlw .tlb, .grid.fit.rowtiny .tlw .tlb { height: 24px; margin-top: -12px; }
+.grid.fit.rowtiny .tlw .tlf small { display: none; }
 /* holidays (2-week view) */
 #grid_d .wk { cursor: pointer; }
 #grid_d .wk.hol { background: color-mix(in srgb, var(--k-red) 12%, transparent); }
@@ -1211,6 +1234,12 @@ html, body { overflow-x: clip; }
           ph: (typeof x.ph === 'string' && x.ph.length <= 40000 && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x.ph)) ? x.ph : '',
           h: (Array.isArray(x.h) ? x.h : []).filter(function (k, i, a) { return typeof k === 'string' && k.length <= 40 && a.indexOf(k) === i; }).slice(0, 80)
         };
+        var tl = x.tl && typeof x.tl === 'object' ? x.tl : null; /* quarterly timeline: start (a), finish (b), note (n) */
+        if (tl && (parseIso(tl.a) || parseIso(tl.b))) {
+          ppl[id].tl = {}; if (parseIso(tl.a)) ppl[id].tl.a = tl.a; if (parseIso(tl.b)) ppl[id].tl.b = tl.b;
+          if (ppl[id].tl.a && ppl[id].tl.b && ppl[id].tl.b < ppl[id].tl.a) { var sw = ppl[id].tl.a; ppl[id].tl.a = ppl[id].tl.b; ppl[id].tl.b = sw; }
+          if (typeof tl.n === 'string' && tl.n.trim()) ppl[id].tl.n = tl.n.slice(0, 40).trim();
+        }
         order.push(id);
       });
       d.people = ppl;
@@ -1409,6 +1438,10 @@ html, body { overflow-x: clip; }
         var lab = mk('div', 'lab', '<span class="nm"></span><span class="un"></span><span class="ct" data-ct="' + p.id + '"></span>');
         lab.dataset.edit = 'person'; lab.dataset.person = p.id; lab.tabIndex = 0; lab.setAttribute('role', 'button'); lab.title = 'คลิกเพื่อแก้ไขชื่อ · ลากหรือกดค้างแล้วเลื่อนเพื่อย้ายลำดับ';
         grid.appendChild(lab);
+        if (view === 'w') {
+          var tw = mk('div', 'tlw'); tw.dataset.tl = p.id; tw.tabIndex = 0; tw.setAttribute('role', 'button');
+          grid.appendChild(tw);
+        }
         cols.forEach(function (w) {
           var box = mk('div', 'cellbox');
           var c = mk('div', 'cell');
@@ -1464,7 +1497,7 @@ html, body { overflow-x: clip; }
     m.bands.forEach(function (b) { BANDS.push({ id: b.id, name: b.name }); });
     Object.keys(PEOPLE_BY_ID).forEach(function (k) { delete PEOPLE_BY_ID[k]; });
     m.order.forEach(function (id) {
-      var x = m.people[id], q = { id: id, name: x.name, unit: x.unit, pri: x.pri, syl: x.syl, x: x.x || 0, h: x.h || [], ln: x.ln || {}, ph: x.ph || '' };
+      var x = m.people[id], q = { id: id, name: x.name, unit: x.unit, pri: x.pri, syl: x.syl, x: x.x || 0, h: x.h || [], ln: x.ln || {}, ph: x.ph || '', tl: x.tl || null };
       PEOPLE.push(q); PEOPLE_BY_ID[id] = q;
     });
   }
@@ -1482,7 +1515,7 @@ html, body { overflow-x: clip; }
     COLS.forEach(function (w) { var x = m.cols[w.key]; w.t = x.t; });
     applyDates(m.start, m.dstart);
     renderQbar();
-    renderHead('w'); renderHead('d'); markHolidays(); renderAc(); renderMp();
+    renderHead('w'); renderHead('d'); markHolidays(); renderAc(); renderMp(); renderTl();
     document.querySelectorAll('.lab[data-person]').forEach(function (l) {
       var p = PEOPLE_BY_ID[l.dataset.person];
       l.querySelector('.nm').textContent = p.name; l.querySelector('.un').textContent = p.unit;
@@ -1654,7 +1687,8 @@ html, body { overflow-x: clip; }
     });
     $('#sD').textContent = sd; $('#sN').textContent = sn; $('#sR').textContent = sr;
     document.querySelectorAll('[data-ct]').forEach(function (el) {
-      var x = t.P[el.closest('.grid').dataset.view][el.dataset.ct];
+      var gv = el.closest('.grid').dataset.view, x = t.P[gv][el.dataset.ct];
+      if (gv === 'w') { var pp = PEOPLE_BY_ID[el.dataset.ct], tb = pp && pp.tl && pp.tl.b; el.textContent = tb ? 'จบ ' + fmtD(tb) : 'ยังไม่ระบุวันจบ'; return; }
       el.textContent = x.f + ' เที่ยว' + (x.r ? ' · สำรอง ' + x.r : '');
     });
   }
@@ -1743,6 +1777,8 @@ html, body { overflow-x: clip; }
     if (pf) { if (!readOnly) pickPhoto(pf.dataset.photo); return; }
     var ap = ev.target.closest && ev.target.closest('[data-addp]');
     if (ap) { selectedId = null; refreshSel(); addPerson(parseInt(ap.dataset.addp, 10), ap.closest('.grid') ? ap.closest('.grid').dataset.view : null); return; }
+    var tlr = ev.target.closest && ev.target.closest('.tlw[data-tl]');
+    if (tlr) { openTl(tlr.dataset.tl, tlr); return; }
     var mpb = ev.target.closest && ev.target.closest('.mpe[data-mp], [data-mpadd], [data-mpmini]');
     if (mpb) {
       if (mpb.dataset.mpmini) { mpMini = !mpMini; localStorage.setItem('mp601mini', mpMini ? '1' : '0'); renderMp(); refit(); }
@@ -1836,6 +1872,8 @@ html, body { overflow-x: clip; }
     if (!$('#picker').hidden) { if (ev.key === 'Escape') closePicker(); return; }
     var eh = ev.target.closest && ev.target.closest('[data-edit]');
     if (eh && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); startEdit(eh); return; }
+    var te = ev.target.closest && ev.target.closest('.tlw[data-tl]');
+    if (te && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); openTl(te.dataset.tl, te); return; }
     var me = ev.target.closest && ev.target.closest('.mpe[data-mp]');
     if (me && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); openMp(me.dataset.mp, me); return; }
     var card = ev.target.closest && ev.target.closest('.card[data-id]');
@@ -2104,6 +2142,64 @@ html, body { overflow-x: clip; }
   /* ---------- Holidays (2-week view) ---------- */
   var TH_DAY = { 'จันทร์': 'วันจันทร์', 'อังคาร': 'วันอังคาร', 'พุธ': 'วันพุธ', 'พฤหัสบดี': 'วันพฤหัสบดี', 'ศุกร์': 'วันศุกร์' };
   var HOL_DEF = 'วันหยุดราชการ';
+  function tlProgress(p) { /* share of the course done, from the progress board */
+    var d = (state.done || {})[p.id] || {}, n = 0, t = 0;
+    lessonsOf(p).forEach(function (it) { t++; if (d[dKey(it.code)]) n++; });
+    return { n: n, t: t, pass: !!d.PASS };
+  }
+  function renderTl() {
+    var grid = GRIDS.w; if (!grid.querySelector('.tlw')) return;
+    var cols = mpCols('w'), todayIso = isoOf(new Date()), tp = mpPos(cols, todayIso, false);
+    grid.querySelectorAll('.tlw').forEach(function (w) {
+      var p = PEOPLE_BY_ID[w.dataset.tl]; if (!p) return;
+      var tl = p.tl || {}, g = SYLS.filter(function (x) { return x.key === p.syl; })[0], pr = tlProgress(p);
+      w.innerHTML = ''; w._tl = null;
+      if (tp) { var ln = mk('i', 'tln'); ln._x = tp; w.appendChild(ln); }
+      var who = p.name + (g ? ' · ' + g.name : '');
+      if (!tl.a && !tl.b) {
+        var e = mk('div', 'tle'); e.textContent = readOnly ? 'ยังไม่ได้วางแผน' : 'ยังไม่ได้วางแผน · คลิกเพื่อใส่วันเริ่มฝึกและวันจบ'; w.appendChild(e);
+        w.setAttribute('aria-label', who + ' ยังไม่ได้วางแผน'); return;
+      }
+      var lastIso = isoOf(addDays(cols[cols.length - 1].s, 4)), open = tl.a && !tl.b;
+      var a = tl.a || tl.b, b = tl.b || (lastIso > tl.a ? lastIso : tl.a); /* no finish yet: run to the end of the quarter */
+      var s = mpPos(cols, a, false), f = mpPos(cols, b, true);
+      var pct = pr.t ? Math.round(pr.n / pr.t * 100) : 0;
+      if (s && f && (f.i > s.i || f.f > s.f) && tl.a) {
+        var bar = mk('div', 'tlb' + (a < isoOf(cols[0].s) ? ' cl' : '') + (b > lastIso || open ? ' cr' : '') + (pr.pass ? ' pass' : ''), '<i></i><b></b><span></span>');
+        bar.querySelector('i').style.setProperty('--p', pct + '%');
+        bar.querySelector('b').textContent = (g ? g.name : '') + ' ' + pct + '%';
+        bar.querySelector('span').textContent = 'เริ่ม ' + fmtD(tl.a) + (tl.b ? ' – ' + fmtD(tl.b) : ' · ยังไม่ระบุวันจบ') + (tl.n ? ' · ' + tl.n : '');
+        bar._s = s; bar._f = f; w.appendChild(bar);
+      }
+      if (tl.b && b >= isoOf(cols[0].s) && b <= lastIso) {
+        var fl = mk('div', 'tlf', '<em>' + (pr.pass ? 'ผ่าน' : 'จบ') + '</em><small></small>'); fl.querySelector('small').textContent = fmtD(tl.b);
+        fl._x = mpPos(cols, tl.b, true); w.appendChild(fl);
+      }
+      w.setAttribute('aria-label', who + ' เริ่ม ' + (tl.a ? fmtD(tl.a) : '–') + ' จบ ' + (tl.b ? fmtD(tl.b) : '–') + ' · ทำไปแล้ว ' + pct + '%');
+      w.title = readOnly ? '' : 'คลิกเพื่อแก้วันเริ่มฝึกและวันจบ';
+    });
+    layoutMp('w');
+  }
+  function openTl(pid, el) {
+    if (readOnly) return;
+    var p = PEOPLE_BY_ID[pid]; if (!p) return;
+    var tl = p.tl || {};
+    openEditor('แผนการฝึก · ' + p.name, [
+      { label: 'วันเริ่มฝึก (วว/ดด/ปปปป เช่น 04/01/2570)', val: tl.a ? toBEth(tl.a) : '', max: 10 },
+      { label: 'วันจบ / CHECK (วว/ดด/ปปปป)', val: tl.b ? toBEth(tl.b) : '', max: 10 },
+      { label: 'หมายเหตุ (เว้นว่างได้) เช่น รอ CHECK, เลื่อนเพราะ FMS1', val: tl.n || '', max: 40 }
+    ], function (v) {
+      var a = v[0] ? fromDMY(v[0]) : null, b = v[1] ? fromDMY(v[1]) : null;
+      if ((v[0] && !a) || (v[1] && !b)) { setStatus('วันที่ไม่ถูกต้อง ใช้รูปแบบ วว/ดด/ปปปป', 'warn'); return; }
+      editMeta(function (mm) {
+        var x = mm.people[pid]; if (!x) return;
+        if (!a && !b) { delete x.tl; return; }
+        x.tl = {}; if (a) x.tl.a = a; if (b) x.tl.b = b;
+        if (a && b && b < a) { x.tl.a = b; x.tl.b = a; }
+        if (v[2]) x.tl.n = v[2];
+      });
+    }, el, tl.a || tl.b ? function () { editMeta(function (mm) { if (mm.people[pid]) delete mm.people[pid].tl; }); } : null, 'ล้างแผนของคนนี้');
+  }
   function mpList(m) { return m.mpv ? normMp(m.mp) : normMp(MP_SAMPLE); } /* sample until the plan is first edited */
   var mpMini = localStorage.getItem('mp601mini') != null ? localStorage.getItem('mp601mini') === '1' : (window.innerWidth <= 760 || window.innerHeight <= 520); /* small screens start folded */
   if (window.ResizeObserver) { var mpRo = new ResizeObserver(function () { layoutMp(curView); }); ['grid_w', 'grid_d'].forEach(function (g) { var el = document.getElementById(g); if (el) mpRo.observe(el); }); }
@@ -2165,6 +2261,9 @@ html, body { overflow-x: clip; }
       var x0 = ha.left - o + it.s.f * ha.width, x1 = hb.left - o + it.f.f * hb.width;
       b.style.left = (x0 + 1) + 'px'; b.style.width = Math.max(6, x1 - x0 - 2) + 'px';
     });
+    function xAt(pos) { var r = hs[pos.i].getBoundingClientRect(); return r.left - o + pos.f * r.width; }
+    grid.querySelectorAll('.tlb').forEach(function (b) { var x0 = xAt(b._s), x1 = xAt(b._f); b.style.left = (x0 + 2) + 'px'; b.style.width = Math.max(10, x1 - x0 - 4) + 'px'; });
+    grid.querySelectorAll('.tlf, .tln').forEach(function (e) { if (e._x) e.style.left = Math.min(w.clientWidth - 2, Math.max(2, xAt(e._x))) + 'px'; });
   }
   function openMp(id, el) {
     if (readOnly) return;
@@ -2802,7 +2901,7 @@ html, body { overflow-x: clip; }
     $('#dKpi').innerHTML = kp('k-all', fin, 'เที่ยวที่เสร็จแล้ว') + kp('k-day', cnt.day, 'กลางวัน') + kp('k-night', cnt.night, 'กลางคืน') +
       kp('k-chk', cnt.check, 'CHECK') + kp('k-plan', planned, 'วางแผนไว้ในตาราง') + kp('k-pass', passN + '/' + PEOPLE.length, 'ผ่านหลักสูตรแล้ว (คน)') + kp('k-pct', pct + '%', 'ความก้าวหน้ารวมทั้งฝูง');
   }
-  function refreshAll() { renderDash(); renderStatus(); }
+  function refreshAll() { renderDash(); renderStatus(); if (state && state.meta) renderTl(); }
   document.addEventListener('click', function (ev) {
     var t = ev.target.closest ? ev.target.closest('#view_s .puck, #view_s [data-xadd], #view_s [data-xsub], #view_s [data-xedit]') : null; if (!t) return;
     if (readOnly && !t.dataset.xedit) return;
