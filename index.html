@@ -210,11 +210,13 @@ button, .chk { font: inherit; }
 .intable thead .dh { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 0 6px; border-radius: 10px; }
 .intable thead .dh small { font-size: 10.5px; letter-spacing: .02em; }
 .intable thead .dh b { font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
-.intable thead th.today .dh { background: var(--accent); } .intable thead th.today .dh b, .intable thead th.today .dh small { color: var(--accent-ink, #111); }
+.intable thead th.today .dh { background: var(--accent); } .intable thead th.today .dh b, .intable thead th.today .dh small { color: var(--k-on); }
+.intable thead .wk th.dwk span { border-bottom-color: var(--accent); }
+.intable thead .wk th em { font-style: normal; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--accent); color: var(--k-on); margin-right: 6px; }
 .intable thead th.hol .dh small, .intable thead th.hol .dh b { color: var(--k-red); }
 .intable thead .wk th { text-align: left; font-size: 11.5px; font-weight: 700; color: var(--ink); padding: 0 4px 4px; }
 .intable thead .wk th span { display: block; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
-.intable th.inm { position: sticky; left: 0; z-index: 2; background: var(--surface); text-align: left; min-width: 200px; max-width: 250px; padding: 0 12px 0 0; }
+.intable th.inm { position: sticky; left: 0; z-index: 2; background: var(--surface); text-align: left; width: 260px; min-width: 236px; max-width: 270px; padding: 0 12px 0 0; }
 .icard { display: flex; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; border-radius: 12px; background: var(--well); min-height: 52px; }
 .iav { position: relative; flex: none; width: 44px; height: 44px; }
 .iav > button { all: unset; box-sizing: border-box; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 800; font-size: 17px; color: #fff; background: var(--ic, #6b7280); }
@@ -225,11 +227,17 @@ button, .chk { font: inherit; }
 .iav .avx { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: 0; background: rgba(0,0,0,.7); color: #fff; font-size: 10px; padding: 0; cursor: pointer; opacity: 0; }
 .iav:hover .avx, .iav:focus-within .avx { opacity: 1; } @media (hover: none) { .iav .avx { opacity: 1; } }
 .icard .itx { min-width: 0; flex: 1; }
-.icard .itx button { all: unset; cursor: pointer; display: block; max-width: 100%; }
-.icard .itx button:hover b { text-decoration: underline dotted; text-underline-offset: 3px; }
+.icard .itx > button { all: unset; cursor: pointer; display: block; max-width: 100%; }
+.icard .itx > button:hover b { text-decoration: underline dotted; text-underline-offset: 3px; }
 .icard .itx b { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .icard .itx small { display: block; font-size: 11px; color: var(--ink-2); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .icard .ipill { font-weight: 700; color: #16a34a; }
+.icard select.ig { margin-top: 4px; font: inherit; font-size: 11.5px; font-weight: 700; padding: 2px 6px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); max-width: 100%; }
+.icard select.ig[data-g="601"] { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+.icard select.ig[data-g="w6"] { background: color-mix(in srgb, #2563eb 20%, var(--surface)); }
+.icard select.ig[data-g="s"] { background: color-mix(in srgb, #7c3aed 20%, var(--surface)); }
+.icard select.ig:disabled { opacity: 1; appearance: none; border-color: transparent; }
+.icard .imv { flex: none; display: flex; flex-direction: column; gap: 4px; } .icard .imv .sb { width: 26px; height: 22px; font-size: 11px; }
 .intable td.dc button { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; min-width: 36px; height: 52px; border-radius: 10px; border: 1.5px dashed var(--line); color: var(--ink-2); font-size: 16px; font-weight: 800; cursor: pointer; transition: transform var(--dur-micro, .12s), background var(--dur-micro, .12s); }
 .intable td.dc button:hover { border-color: var(--ink-2); }
 .intable td.dc button:active { transform: scale(.94); }
@@ -253,11 +261,31 @@ button, .chk { font: inherit; }
 .intable .iempty { text-align: left; padding: 22px 12px; color: var(--ink-2); font-size: 13px; background: var(--well); border-radius: 12px; }
 .ro .ins #iNew { display: none; }
 @media (max-width: 760px) {
-  .intable th.inm { min-width: 128px; max-width: 140px; padding-right: 6px; }
+  .intable th.inm { min-width: 176px; max-width: 186px; padding-right: 6px; } .icard .imv .sb { width: 24px; height: 20px; }
   .icard { gap: 7px; padding: 5px; }
   .iav, .iav > button { width: 36px; height: 36px; } .iav > button { border-radius: 10px; font-size: 14px; }
   .intable td.dc button, .imt { min-width: 34px; height: 46px; }
   .inav { margin-top: 8px; flex-wrap: wrap; }
+}
+/* instructor cards: large photo like the progress board */
+.intable th.inm { width: 200px; min-width: 190px; max-width: 210px; }
+.intable tbody th.inm, .intable tbody td.dc { height: 1px; }
+.intable tbody .icard { flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 10px 8px 8px; height: 100%; box-sizing: border-box; }
+.intable tbody .iav, .intable tbody .iav > button { width: 120px; height: 120px; }
+.intable tbody .iav > button { border-radius: 16px; font-size: 44px; box-shadow: 0 1px 3px rgb(0 0 0 / .2); }
+.intable tbody .iav > button.noph::after { width: 26px; height: 26px; font-size: 18px; line-height: 25px; right: -6px; bottom: -6px; }
+.intable tbody .iav .avx { width: 24px; height: 24px; font-size: 12px; }
+.intable tbody .icard .itx { flex: none; width: 100%; }
+.intable tbody .icard .itx > button { margin: 0 auto; }
+.intable tbody .icard .itx b { font-size: 15px; }
+.intable tbody .icard .igrow { display: flex; gap: 6px; align-items: center; justify-content: center; margin-top: 2px; }
+.intable tbody .icard select.ig { margin: 0; }
+.intable tbody .icard .imv { flex-direction: row; gap: 4px; } .intable tbody .icard .imv .sb { width: 26px; height: 24px; }
+.intable tbody td.dc button { height: 100%; min-height: 52px; font-size: 26px; }
+@media (max-width: 760px) {
+  .intable th.inm { width: 120px; min-width: 112px; max-width: 124px; }
+  .intable tbody .iav, .intable tbody .iav > button { width: 76px; height: 76px; } .intable tbody .iav > button { font-size: 28px; border-radius: 12px; }
+  .intable tbody .icard .igrow { flex-wrap: wrap; }
 }
 /* 2-week plan: instructors free each day */
 #notetip.facetip { max-width: 300px; }
@@ -963,11 +991,8 @@ html, body { overflow-x: clip; }
         <div><small>601 SQN · C-130</small>
         <h2>INSTRUCTORS · ตารางว่างของ คบ.</h2></div>
       </div>
-      <div class="inav" role="group" aria-label="เลื่อนช่วงวันที่">
-        <span class="irng" id="iRng"></span>
-        <button type="button" class="btn" data-inav="-7" aria-label="ย้อน 1 สัปดาห์">‹</button>
-        <button type="button" class="btn" data-inav="0">วันนี้</button>
-        <button type="button" class="btn" data-inav="7" aria-label="ถัดไป 1 สัปดาห์">›</button>
+      <div class="inav" aria-label="ช่วงเดียวกับแผน 2 สัปดาห์">
+        <span class="irng">แผน 2 สัปดาห์ · <span id="iRng"></span></span>
       </div>
     </div>
     <div class="dkpi" id="iKpi"></div>
@@ -1478,6 +1503,7 @@ html, body { overflow-x: clip; }
     register(out);
     return out;
   }
+  var INS_G = [['601', 'ฝูง.601'], ['w6', 'รรก.บน.6'], ['s', 'รรก.']];
   function normIns(src) { /* { list: [{id, n, u}], av: { id: { iso: 'y' | 'n' } } } */
     if (!src || typeof src !== 'object') return null;
     var raw = Array.isArray(src.list) ? src.list : (src.list && typeof src.list === 'object' ? Object.keys(src.list).map(function (k) { return src.list[k]; }) : []);
@@ -1486,6 +1512,7 @@ html, body { overflow-x: clip; }
       if (!x || typeof x.id !== 'string' || !x.id || seen[x.id] || typeof x.n !== 'string' || !x.n.trim() || list.length >= 60) return;
       seen[x.id] = 1;
       var o = { id: x.id.slice(0, 40), n: x.n.slice(0, 40).trim(), u: typeof x.u === 'string' ? x.u.slice(0, 40).trim() : '' };
+      if (INS_G.some(function (g) { return g[0] === x.g; })) o.g = x.g;
       if (typeof x.ph === 'string' && x.ph.length <= 40000 && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x.ph)) o.ph = x.ph;
       list.push(o);
     });
@@ -3078,11 +3105,11 @@ html, body { overflow-x: clip; }
   var openLog = {};
   function ordSt(id) { return (ORD_ST.filter(function (o) { return o[0] === id; })[0] || [0, ''])[1]; }
   /* ---------- Instructors (คบ.): who is free on which day, one month ahead ---------- */
-  var insOff = 0; /* days the window is moved from this week */
-  function insDays() { /* Mon-Fri, five weeks from this week's Monday */
-    var t = new Date(); t = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  var insOff = 0; /* days the window is moved from the 2-week plan's first Monday */
+  function insDays() { /* the same ten days as the 2-week plan */
+    var t = parseIso(state.meta.dstart) || new Date(); t = new Date(t.getFullYear(), t.getMonth(), t.getDate());
     var mon = addDays(t, -((t.getDay() + 6) % 7) + insOff), out = [];
-    for (var w = 0; w < 5; w++) for (var d = 0; d < 5; d++) out.push(addDays(mon, w * 7 + d));
+    for (var w = 0; w < 2; w++) for (var d = 0; d < 5; d++) out.push(addDays(mon, w * 7 + d));
     return out;
   }
   function plannedByDay() { /* iso -> [{p, code}] from the 2-week plan (cells in view + kept days outside it) */
@@ -3110,11 +3137,13 @@ html, body { overflow-x: clip; }
     H.push('</tr></thead><tbody>');
     var free = days.map(function () { return []; });
     if (!ins.list.length) H.push('<tr><td class="iempty" colspan="' + (days.length + 6) + '">ยังไม่มีรายชื่อ คบ. · กด "เพิ่ม คบ." ด้านล่างเพื่อเริ่ม</td></tr>');
-    ins.list.forEach(function (x) {
+    ins.list.forEach(function (x, ri) {
       var a = av[x.id] || {}, cnt = 0, work = 0;
       days.forEach(function (d) { var iso = isoOf(d); if (hol[iso] == null) { work++; if (a[iso] === 'y') cnt++; } });
       H.push('<tr><th class="inm"><div class="icard"><span class="iav" style="--ic:' + insCol(x.id) + '"><button type="button" data-iph="' + esc(x.id) + '" class="' + (x.ph ? '' : 'noph') + '" title="' + (x.ph ? 'เปลี่ยนรูป' : 'ใส่รูป') + '" aria-label="' + (x.ph ? 'เปลี่ยนรูป ' : 'ใส่รูป ') + esc(x.n) + '"' + (can ? '' : ' disabled') + '>' + insFace(x) + '</button>' + (x.ph && can ? '<button type="button" class="avx" data-iphx="' + esc(x.id) + '" aria-label="ลบรูป ' + esc(x.n) + '" title="ลบรูป">✕</button>' : '') + '</span>');
-      H.push('<span class="itx"><button type="button" data-iedit="' + esc(x.id) + '" title="แก้ไขหรือลบ"><b>' + esc(x.n) + '</b><small>' + esc(x.u || 'คบ.') + ' · <span class="ipill" title="วันที่ว่างในช่วงนี้">ว่าง ' + cnt + '/' + work + ' วัน</span></small></button></span></div></th>');
+      H.push('<span class="itx"><button type="button" data-iedit="' + esc(x.id) + '" title="แก้ไขหรือลบ"><b>' + esc(x.n) + '</b><small>' + (x.u ? esc(x.u) + ' · ' : '') + '<span class="ipill" title="วันที่ว่างในช่วงนี้">ว่าง ' + cnt + '/' + work + ' วัน</span></small></button>' +
+        '<span class="igrow"><select class="ig" data-ig="' + esc(x.id) + '" data-g="' + (x.g || '601') + '" aria-label="สถานะ ' + esc(x.n) + '"' + (can ? '' : ' disabled') + '>' + INS_G.map(function (g) { return '<option value="' + g[0] + '"' + ((x.g || '601') === g[0] ? ' selected' : '') + '>' + g[1] + '</option>'; }).join('') + '</select>' +
+        (can ? '<span class="imv"><button type="button" class="sb" data-imv="-1" data-iid="' + esc(x.id) + '" aria-label="เลื่อนขึ้น ' + esc(x.n) + '" title="เลื่อนขึ้น"' + (ri ? '' : ' disabled') + '>▲</button><button type="button" class="sb" data-imv="1" data-iid="' + esc(x.id) + '" aria-label="เลื่อนลง ' + esc(x.n) + '" title="เลื่อนลง"' + (ri < ins.list.length - 1 ? '' : ' disabled') + '>▼</button></span>' : '') + '</span></span></div></th>');
       days.forEach(function (d, i) {
         var iso = isoOf(d), hh = hol[iso] != null, st = hh ? '' : (a[iso] || ''), lab = st === 'y' ? '✓' : st === 'n' ? '✕' : '';
         if (st === 'y') free[i].push(x);
@@ -3156,6 +3185,10 @@ html, body { overflow-x: clip; }
   }
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function editIns(fn) { var next = clone(state); next.ins = next.ins || { list: [] }; next.ins.list = next.ins.list || []; next.ins.av = next.ins.av || {}; fn(next.ins); if (!next.ins.list.length) delete next.ins; commit(next); }
+  document.addEventListener('change', function (ev) {
+    var g = ev.target.closest && ev.target.closest('#view_i select[data-ig]'); if (!g) return;
+    var gid = g.dataset.ig, gv = g.value; editIns(function (ins) { ins.list.forEach(function (y) { if (y.id === gid) y.g = gv; }); });
+  });
   function openIns(id, el) {
     var can = !readOnly || TRAINEE; if (!can) return;
     var x = id && (state.ins ? state.ins.list : []).filter(function (y) { return y.id === id; })[0];
@@ -3175,8 +3208,14 @@ html, body { overflow-x: clip; }
   document.addEventListener('click', function (ev) {
     var fc = ev.target.closest && ev.target.closest('.ifc[data-week]');
     if (fc) { if (!HOVER && tipFor !== fc) { showFaceTip(fc); return; } hideTip(); showView('i'); return; }
-    var t = ev.target.closest && ev.target.closest('#view_i [data-iav], #view_i [data-iedit], #view_i [data-inav], #view_i [data-iph], #view_i [data-iphx], #iNew');
+    var t = ev.target.closest && ev.target.closest('#view_i [data-iav], #view_i [data-iedit], #view_i [data-inav], #view_i [data-iph], #view_i [data-iphx], #view_i [data-imv], #iNew');
     if (!t) return;
+    if (t.dataset.imv) {
+      var mid = t.dataset.iid, dir = +t.dataset.imv;
+      editIns(function (ins) { var i = ins.list.map(function (y) { return y.id; }).indexOf(mid), j = i + dir; if (i < 0 || j < 0 || j >= ins.list.length) return; var tmp = ins.list[i]; ins.list[i] = ins.list[j]; ins.list[j] = tmp; });
+      var back = document.querySelector('#iTable [data-imv="' + dir + '"][data-iid="' + mid + '"]'); if (back && !back.disabled) back.focus(); else { back = document.querySelector('#iTable [data-iid="' + mid + '"]:not(:disabled)'); if (back) back.focus(); }
+      return;
+    }
     if (t.dataset.iphx) { var hx = t.dataset.iphx; editIns(function (ins) { ins.list.forEach(function (y) { if (y.id === hx) delete y.ph; }); }); return; }
     if (t.dataset.iph) { if (readOnly && !TRAINEE) return; var hp = t.dataset.iph; pickPhoto(hp, function (data) { editIns(function (ins) { ins.list.forEach(function (y) { if (y.id === hp) y.ph = data; }); }); }); return; }
     if (t.dataset.inav != null) { var n = parseInt(t.dataset.inav, 10); insOff = n ? insOff + n : 0; renderIns(); return; }
