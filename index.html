@@ -227,8 +227,8 @@ button, .chk { font: inherit; }
 .iav .avx { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: 0; background: rgba(0,0,0,.7); color: #fff; font-size: 10px; padding: 0; cursor: pointer; opacity: 0; }
 .iav:hover .avx, .iav:focus-within .avx { opacity: 1; } @media (hover: none) { .iav .avx { opacity: 1; } }
 .icard .itx { min-width: 0; flex: 1; }
-.icard .itx button { all: unset; cursor: pointer; display: block; max-width: 100%; }
-.icard .itx button:hover b { text-decoration: underline dotted; text-underline-offset: 3px; }
+.icard .itx > button { all: unset; cursor: pointer; display: block; max-width: 100%; }
+.icard .itx > button:hover b { text-decoration: underline dotted; text-underline-offset: 3px; }
 .icard .itx b { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .icard .itx small { display: block; font-size: 11px; color: var(--ink-2); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .icard .ipill { font-weight: 700; color: #16a34a; }
@@ -266,6 +266,26 @@ button, .chk { font: inherit; }
   .iav, .iav > button { width: 36px; height: 36px; } .iav > button { border-radius: 10px; font-size: 14px; }
   .intable td.dc button, .imt { min-width: 34px; height: 46px; }
   .inav { margin-top: 8px; flex-wrap: wrap; }
+}
+/* instructor cards: large photo like the progress board */
+.intable th.inm { width: 200px; min-width: 190px; max-width: 210px; }
+.intable tbody th.inm, .intable tbody td.dc { height: 1px; }
+.intable tbody .icard { flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 10px 8px 8px; height: 100%; box-sizing: border-box; }
+.intable tbody .iav, .intable tbody .iav > button { width: 120px; height: 120px; }
+.intable tbody .iav > button { border-radius: 16px; font-size: 44px; box-shadow: 0 1px 3px rgb(0 0 0 / .2); }
+.intable tbody .iav > button.noph::after { width: 26px; height: 26px; font-size: 18px; line-height: 25px; right: -6px; bottom: -6px; }
+.intable tbody .iav .avx { width: 24px; height: 24px; font-size: 12px; }
+.intable tbody .icard .itx { flex: none; width: 100%; }
+.intable tbody .icard .itx > button { margin: 0 auto; }
+.intable tbody .icard .itx b { font-size: 15px; }
+.intable tbody .icard .igrow { display: flex; gap: 6px; align-items: center; justify-content: center; margin-top: 2px; }
+.intable tbody .icard select.ig { margin: 0; }
+.intable tbody .icard .imv { flex-direction: row; gap: 4px; } .intable tbody .icard .imv .sb { width: 26px; height: 24px; }
+.intable tbody td.dc button { height: 100%; min-height: 52px; font-size: 26px; }
+@media (max-width: 760px) {
+  .intable th.inm { width: 120px; min-width: 112px; max-width: 124px; }
+  .intable tbody .iav, .intable tbody .iav > button { width: 76px; height: 76px; } .intable tbody .iav > button { font-size: 28px; border-radius: 12px; }
+  .intable tbody .icard .igrow { flex-wrap: wrap; }
 }
 /* 2-week plan: instructors free each day */
 #notetip.facetip { max-width: 300px; }
@@ -3122,8 +3142,8 @@ html, body { overflow-x: clip; }
       days.forEach(function (d) { var iso = isoOf(d); if (hol[iso] == null) { work++; if (a[iso] === 'y') cnt++; } });
       H.push('<tr><th class="inm"><div class="icard"><span class="iav" style="--ic:' + insCol(x.id) + '"><button type="button" data-iph="' + esc(x.id) + '" class="' + (x.ph ? '' : 'noph') + '" title="' + (x.ph ? 'เปลี่ยนรูป' : 'ใส่รูป') + '" aria-label="' + (x.ph ? 'เปลี่ยนรูป ' : 'ใส่รูป ') + esc(x.n) + '"' + (can ? '' : ' disabled') + '>' + insFace(x) + '</button>' + (x.ph && can ? '<button type="button" class="avx" data-iphx="' + esc(x.id) + '" aria-label="ลบรูป ' + esc(x.n) + '" title="ลบรูป">✕</button>' : '') + '</span>');
       H.push('<span class="itx"><button type="button" data-iedit="' + esc(x.id) + '" title="แก้ไขหรือลบ"><b>' + esc(x.n) + '</b><small>' + (x.u ? esc(x.u) + ' · ' : '') + '<span class="ipill" title="วันที่ว่างในช่วงนี้">ว่าง ' + cnt + '/' + work + ' วัน</span></small></button>' +
-        '<select class="ig" data-ig="' + esc(x.id) + '" data-g="' + (x.g || '601') + '" aria-label="สถานะ ' + esc(x.n) + '"' + (can ? '' : ' disabled') + '>' + INS_G.map(function (g) { return '<option value="' + g[0] + '"' + ((x.g || '601') === g[0] ? ' selected' : '') + '>' + g[1] + '</option>'; }).join('') + '</select></span>' +
-        (can ? '<span class="imv"><button type="button" class="sb" data-imv="-1" data-iid="' + esc(x.id) + '" aria-label="เลื่อนขึ้น ' + esc(x.n) + '" title="เลื่อนขึ้น"' + (ri ? '' : ' disabled') + '>▲</button><button type="button" class="sb" data-imv="1" data-iid="' + esc(x.id) + '" aria-label="เลื่อนลง ' + esc(x.n) + '" title="เลื่อนลง"' + (ri < ins.list.length - 1 ? '' : ' disabled') + '>▼</button></span>' : '') + '</div></th>');
+        '<span class="igrow"><select class="ig" data-ig="' + esc(x.id) + '" data-g="' + (x.g || '601') + '" aria-label="สถานะ ' + esc(x.n) + '"' + (can ? '' : ' disabled') + '>' + INS_G.map(function (g) { return '<option value="' + g[0] + '"' + ((x.g || '601') === g[0] ? ' selected' : '') + '>' + g[1] + '</option>'; }).join('') + '</select>' +
+        (can ? '<span class="imv"><button type="button" class="sb" data-imv="-1" data-iid="' + esc(x.id) + '" aria-label="เลื่อนขึ้น ' + esc(x.n) + '" title="เลื่อนขึ้น"' + (ri ? '' : ' disabled') + '>▲</button><button type="button" class="sb" data-imv="1" data-iid="' + esc(x.id) + '" aria-label="เลื่อนลง ' + esc(x.n) + '" title="เลื่อนลง"' + (ri < ins.list.length - 1 ? '' : ' disabled') + '>▼</button></span>' : '') + '</span></span></div></th>');
       days.forEach(function (d, i) {
         var iso = isoOf(d), hh = hol[iso] != null, st = hh ? '' : (a[iso] || ''), lab = st === 'y' ? '✓' : st === 'n' ? '✕' : '';
         if (st === 'y') free[i].push(x);
