@@ -260,6 +260,13 @@ button, .chk { font: inherit; }
   .inav { margin-top: 8px; flex-wrap: wrap; }
 }
 /* 2-week plan: instructors free each day */
+#notetip.facetip { max-width: 300px; }
+#notetip .ftl { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+#notetip .ftl li { display: flex; align-items: center; gap: 9px; }
+#notetip .ftl .ff { flex: none; width: 40px; height: 40px; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #fff; background: var(--ic, #6b7280); }
+#notetip .ftl .ff img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+#notetip .ftl b { display: block; font-size: 13px; }
+#notetip .ftl em { display: block; font-style: normal; font-size: 11px; opacity: .75; }
 .ifl { position: sticky; left: 0; z-index: 3; background: var(--surface); display: flex; align-items: center; gap: 6px; padding: 0 6px 0 4px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); min-width: 0; }
 .ifl b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ifc { display: flex; align-items: center; gap: 4px; padding: 3px 4px; border-radius: 9px; background: var(--well); min-height: 32px; min-width: 0; overflow: hidden; cursor: pointer; }
@@ -1958,9 +1965,27 @@ html, body { overflow-x: clip; }
     tip.style.setProperty('--ax', Math.max(12, Math.min(w - 12, r.left + r.width / 2 - x)) + 'px');
     clearTimeout(tipT); if (!HOVER) tipT = setTimeout(hideTip, 5000);
   }
-  function hideTip() { if (tip) tip.hidden = true; tipFor = null; clearTimeout(tipT); }
+  function hideTip() { if (tip) tip.hidden = true; tipFor = null; clearTimeout(tipT); if (tip) tip.classList.remove('facetip'); }
+  function showFaceTip(el) { /* faces of the instructors free on a day of the 2-week plan */
+    var c = COL_BY_KEY[el.dataset.week]; if (!c || !state.ins) return;
+    var iso = colIso(c), fr = freeOn(iso), n = (plannedByDay()[iso] || []).length;
+    if ((state.meta.hol || {})[iso] != null) return;
+    if (!tip) { tip = document.createElement('div'); tip.id = 'notetip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
+    var d = parseIso(iso);
+    tip.innerHTML = '<small>' + esc((TH_DAY[c.t] || c.t) + ' ' + d.getDate() + ' ' + TH_MON[d.getMonth()] + ' · คบ. ว่าง ' + fr.length + ' คน' + (n ? ' · เที่ยวที่วางไว้ ' + n : '')) + '</small>' +
+      (fr.length ? '<ul class="ftl">' + fr.map(function (x) { return '<li><span class="ff" style="--ic:' + insCol(x.id) + '">' + insFace(x) + '</span><span><b>' + esc(x.n) + '</b>' + (x.u ? '<em>' + esc(x.u) + '</em>' : '') + '</span></li>'; }).join('') + '</ul>' : '<span>ไม่มี คบ. ว่างวันนี้</span>');
+    tip.classList.add('facetip'); tip.hidden = false; tipFor = el;
+    var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, vw = document.documentElement.clientWidth;
+    var x = Math.max(8, Math.min(vw - w - 8, r.left + r.width / 2 - w / 2)), below = r.top - h - 10 < 8;
+    tip.classList.toggle('below', below);
+    tip.style.left = x + 'px'; tip.style.top = (below ? r.bottom + 10 : r.top - h - 10) + 'px';
+    tip.style.setProperty('--ax', Math.max(12, Math.min(w - 12, r.left + r.width / 2 - x)) + 'px');
+    clearTimeout(tipT); if (!HOVER) tipT = setTimeout(hideTip, 6000);
+  }
   document.addEventListener('mouseover', function (ev) {
     if (!HOVER) return;
+    var fcell = ev.target.closest && ev.target.closest('.ifc[data-week]');
+    if (fcell) { if (fcell !== tipFor) showFaceTip(fcell); return; }
     var card = ev.target.closest && ev.target.closest('.card.has-note');
     if (card && card !== tipFor && !board.classList.contains('is-dragging')) showTip(card);
     else if (!card && tipFor) hideTip();
@@ -3125,8 +3150,8 @@ html, body { overflow-x: clip; }
         if (fr.length > max) faces += '<span class="more">+' + (fr.length - max + 1) + '</span>';
         el.innerHTML = '<span class="ifs">' + faces + '</span><em class="' + matchCls(fr.length, n) + '">' + fr.length + (n ? '/' + n : '') + '</em>';
       }
-      el.title = 'คบ. ว่าง ' + fr.length + ' คน' + (fr.length ? ': ' + fr.map(function (x) { return x.n; }).join(', ') : '') + (n ? '\nเที่ยวที่วางไว้ ' + n + ' เที่ยว' : '');
-      el.setAttribute('aria-label', el.title.replace('\n', ' · '));
+      el.title = '';
+      el.setAttribute('aria-label', 'คบ. ว่าง ' + fr.length + ' คน' + (fr.length ? ': ' + fr.map(function (x) { return x.n; }).join(', ') : '') + (n ? ' · เที่ยวที่วางไว้ ' + n + ' เที่ยว' : ''));
     });
   }
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -3149,7 +3174,7 @@ html, body { overflow-x: clip; }
   }
   document.addEventListener('click', function (ev) {
     var fc = ev.target.closest && ev.target.closest('.ifc[data-week]');
-    if (fc) { showView('i'); return; }
+    if (fc) { if (!HOVER && tipFor !== fc) { showFaceTip(fc); return; } hideTip(); showView('i'); return; }
     var t = ev.target.closest && ev.target.closest('#view_i [data-iav], #view_i [data-iedit], #view_i [data-inav], #view_i [data-iph], #view_i [data-iphx], #iNew');
     if (!t) return;
     if (t.dataset.iphx) { var hx = t.dataset.iphx; editIns(function (ins) { ins.list.forEach(function (y) { if (y.id === hx) delete y.ph; }); }); return; }
