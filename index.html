@@ -197,14 +197,14 @@ button, .chk { font: inherit; }
 .tlw .tlf small { font-size: 10.5px; font-weight: 700; color: var(--ink); background: var(--surface); padding: 0 4px; border-radius: 4px; }
 .tlw .tle { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 14px; font-size: 12px; color: var(--ink-2); pointer-events: none; }
 .grid.fit.rowsm .tlw .tlb, .grid.fit.rowtiny .tlw .tlb { height: 20px; margin-top: -21px; }
-.grid.fit.rowsm .tlw .tlp, .grid.fit.rowtiny .tlw .tlp { height: 16px; }
-.tlw .tlp { position: absolute; top: 50%; margin-top: 3px; height: 20px; box-sizing: border-box; border-radius: 7px; overflow: hidden; display: flex; align-items: center; gap: 6px; padding: 0 8px; background: color-mix(in srgb, var(--ink) 8%, var(--surface)); border: 1px solid var(--line); white-space: nowrap; }
-.tlw .tlp { background: var(--tlc, color-mix(in srgb, var(--ink) 8%, var(--surface))); }
-.tlw .tlp b, .tlw .tlp span { position: relative; font-size: 11px; }
-.tlw .tlp b { font-weight: 800; color: var(--ink); } .tlw .tlp:is(.ok,.wn,.bd) b, .tlw .tlp:is(.ok,.bd) span { color: #fff; } .tlw .tlp.wn b, .tlw .tlp.wn span { color: #111; } .tlw .tlp span { color: var(--ink); font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
-.tlw .tlp.ok { --tlc: #22c55e; } .tlw .tlp.wn { --tlc: #eab308; } .tlw .tlp.bd { --tlc: #ef4444; }
-.tlw .tlp.ok { border-color: #16a34a; } .tlw .tlp.wn { border-color: #ca8a04; } .tlw .tlp.bd { border-color: #dc2626; }
-.tlw .tlp.cl { border-top-left-radius: 0; border-bottom-left-radius: 0; } .tlw .tlp.cr { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.grid.fit.rowsm .tlw .tlp, .grid.fit.rowtiny .tlw .tlp { height: 12px; }
+.tlw .tlp { position: absolute; top: 50%; margin-top: 3px; height: 14px; box-sizing: border-box; border-radius: 4px; background: var(--tlc); }
+.tlw .tlg { position: absolute; top: 50%; margin-top: 3px; height: 14px; box-sizing: border-box; border-radius: 0 4px 4px 0; border: 1.5px dashed var(--tlc); border-left: 0; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--tlc) 35%, transparent) 0 4px, transparent 4px 8px); }
+.tlw .tlp.cl { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.tlw :is(.tlp, .tlg, .tls).ok { --tlc: #22c55e; } .tlw :is(.tlp, .tlg, .tls).wn { --tlc: #eab308; } .tlw :is(.tlp, .tlg, .tls).bd { --tlc: #ef4444; } .tlw .tls.nb { --tlc: var(--well); }
+.tlw .tlb .tls { position: relative; margin-left: auto; flex: none; font-style: normal; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: var(--tlc); color: #fff; white-space: nowrap; }
+.tlw .tlb .tls.wn { color: #111; } .tlw .tlb .tls.nb { color: var(--ink-2); font-weight: 600; }
+.lab .ct.lag { font-weight: 800; } .lab .ct.lag.bd { color: #ef4444; } .lab .ct.lag.wn { color: #ca8a04; }
 .grid.fit.rowtiny .tlw .tlf small { display: none; }
 /* instructors (คบ.) availability, one month ahead */
 .inav { display: flex; gap: 6px; align-items: center; }
@@ -1842,7 +1842,7 @@ html, body { overflow-x: clip; }
     $('#sD').textContent = sd; $('#sN').textContent = sn; $('#sR').textContent = sr;
     document.querySelectorAll('[data-ct]').forEach(function (el) {
       var gv = el.closest('.grid').dataset.view, x = t.P[gv][el.dataset.ct];
-      if (gv === 'w') { var pp = PEOPLE_BY_ID[el.dataset.ct], tb = pp && pp.tl && pp.tl.b; el.textContent = tb ? 'จบ ' + fmtD(tb) : 'ยังไม่ระบุวันจบ'; return; }
+      if (gv === 'w') { var pp = PEOPLE_BY_ID[el.dataset.ct], tb = pp && pp.tl && pp.tl.b, ss = pp && tlStat(pp, isoOf(new Date())); el.className = 'ct' + (ss && ss.behind > 0 ? ' lag ' + ss.st : ''); el.textContent = ss && ss.behind > 0 ? 'ต้องเร่ง · ขาด ' + ss.behind + ' เที่ยว' : tb ? 'จบ ' + fmtD(tb) : 'ยังไม่ระบุวันจบ'; return; }
       el.textContent = x.f + ' เที่ยว' + (x.r ? ' · สำรอง ' + x.r : '');
     });
   }
@@ -2320,6 +2320,19 @@ html, body { overflow-x: clip; }
     lessonsOf(p).forEach(function (it) { t++; if (d[dKey(it.code)]) n++; });
     return { n: n, t: t, pass: !!d.PASS };
   }
+  function tlStat(p, todayIso) { /* where a trainee stands against their own start->finish plan */
+    var tl = p.tl || {}, pr = tlProgress(p), day = 86400000;
+    if (pr.pass) return { st: 'ok', txt: 'ผ่านแล้ว', behind: 0 };
+    if (!tl.a || !tl.b || tl.b <= tl.a || !pr.t) return { st: 'nb', txt: 'ใส่วันจบเพื่อเทียบกับแผน', behind: 0 };
+    var da = parseIso(tl.a).getTime(), db = parseIso(tl.b).getTime(), dt = parseIso(todayIso).getTime(), span = db - da;
+    var frac = Math.max(0, Math.min(1, (dt - da) / span)), should = Math.round(frac * pr.t), behind = should - pr.n;
+    var act = isoOf(new Date(da + pr.n / pr.t * span)), days = Math.round((Math.min(dt, db) - (da + pr.n / pr.t * span)) / day);
+    var o = { act: act, behind: behind, should: should, days: days };
+    if (dt < da) { o.st = 'nb'; o.txt = 'ยังไม่ถึงวันเริ่ม'; o.behind = 0; }
+    else if (behind <= 0) { o.st = 'ok'; o.txt = days < -2 ? 'เร็วกว่าแผน ' + (-days) + ' วัน' : 'ตามแผน'; }
+    else { o.st = behind >= 3 ? 'bd' : 'wn'; o.txt = 'ขาด ' + behind + ' เที่ยว · ช้า ' + Math.max(1, days) + ' วัน'; }
+    return o;
+  }
   function renderTl() {
     var grid = GRIDS.w; if (!grid.querySelector('.tlw')) return;
     var cols = mpCols('w'), todayIso = isoOf(new Date()), tp = mpPos(cols, todayIso, false);
@@ -2339,24 +2352,22 @@ html, body { overflow-x: clip; }
       var pct = pr.t ? Math.round(pr.n / pr.t * 100) : 0;
       if (s && f && (f.i > s.i || f.f > s.f) && tl.a) {
         var edge = (a < isoOf(cols[0].s) ? ' cl' : '') + (b > lastIso || open ? ' cr' : '');
-        var bar = mk('div', 'tlb' + edge + (pr.pass ? ' pass' : ''), '<b></b><span></span>');
+        var ts = tlStat(p, todayIso), firstIso = isoOf(cols[0].s);
+        var bar = mk('div', 'tlb' + edge + (pr.pass ? ' pass' : ''), '<b></b><span></span><em class="tls ' + ts.st + '"></em>');
         bar.querySelector('b').textContent = g ? g.name : '';
-        bar.querySelector('span').textContent = 'เริ่ม ' + fmtD(tl.a) + (tl.b ? ' – ' + fmtD(tl.b) : ' · ยังไม่ระบุวันจบ') + (tl.n ? ' · ' + tl.n : '');
+        bar.querySelector('span').textContent = fmtD(tl.a) + (tl.b ? ' – ' + fmtD(tl.b) : ' · ยังไม่ระบุวันจบ') + (tl.n ? ' · ' + tl.n : '');
+        bar.querySelector('em').textContent = pct + '% (' + pr.n + '/' + pr.t + ') · ' + ts.txt;
         bar._s = s; bar._f = f; w.appendChild(bar);
-        /* second row: progress against where the plan says they should be today */
-        var exp = null, st = 'nb', lab;
-        if (tl.b && tl.b > tl.a) { var da = parseIso(tl.a), db = parseIso(tl.b), dt = parseIso(todayIso); exp = Math.max(0, Math.min(100, Math.round((dt - da) / (db - da) * 100))); }
-        var diff = exp == null ? 0 : pct - exp;
-        if (pr.pass) { st = 'ok'; lab = 'ผ่านแล้ว'; }
-        else if (exp == null) lab = 'ยังไม่ระบุวันจบ';
-        else if (diff >= 0) { st = 'ok'; lab = diff ? 'เร็วกว่าแผน ' + diff + '%' : 'ตามแผน'; }
-        else if (diff >= -10) { st = 'wn'; lab = 'ช้ากว่าแผน ' + (-diff) + '%'; }
-        else { st = 'bd'; lab = 'ช้ากว่าแผน ' + (-diff) + '%'; }
-        var pb = mk('div', 'tlp ' + st + edge, '<b></b><span></span>');
-        pb.querySelector('b').textContent = pct + '%';
-        pb.querySelector('span').textContent = lab + (exp != null && !pr.pass ? ' · ควรได้ ' + exp + '%' : '');
-        pb.title = 'ทำไปแล้ว ' + pct + '%' + (exp != null ? ' · ตามแผนควรได้ ' + exp + '% วันนี้' : '');
-        pb._s = s; pb._f = f; w.appendChild(pb);
+        /* second row, same date axis: how far along the plan the flights flown really put them; the gap to today is what is missing */
+        if (ts.act) {
+          var clampIso = function (x) { return x < firstIso ? firstIso : x > lastIso ? lastIso : x; };
+          var pe = ts.act > a ? mpPos(cols, clampIso(ts.act), true) : null;
+          if (pe && ts.act >= firstIso) { var pb = mk('div', 'tlp ' + ts.st + edge.replace(' cr', '')); pb._s = s; pb._f = pe; pb.title = 'บินไปแล้ว ' + pr.n + '/' + pr.t + ' เที่ยว เท่ากับแผนถึงวันที่ ' + fmtD(ts.act); w.appendChild(pb); }
+          if (ts.behind > 0 && tp) {
+            var gs = mpPos(cols, clampIso(ts.act > firstIso ? ts.act : firstIso), ts.act > firstIso);
+            if (gs) { var gp = mk('div', 'tlg ' + ts.st); gp._s = gs; gp._f = tp; gp.title = 'ส่วนที่ขาด: ' + ts.behind + ' เที่ยว (' + ts.days + ' วัน)'; w.appendChild(gp); }
+          }
+        }
       }
       if (tl.b && b >= isoOf(cols[0].s) && b <= lastIso) {
         var fl = mk('div', 'tlf', '<em>' + (pr.pass ? 'ผ่าน' : 'จบ') + '</em><small></small>'); fl.querySelector('small').textContent = fmtD(tl.b);
@@ -2449,7 +2460,7 @@ html, body { overflow-x: clip; }
       b.style.left = (x0 + 1) + 'px'; b.style.width = Math.max(6, x1 - x0 - 2) + 'px';
     });
     function xAt(pos) { var r = hs[pos.i].getBoundingClientRect(); return r.left - o + pos.f * r.width; }
-    grid.querySelectorAll('.tlb, .tlp').forEach(function (b) { var x0 = xAt(b._s), x1 = xAt(b._f); b.style.left = (x0 + 2) + 'px'; b.style.width = Math.max(10, x1 - x0 - 4) + 'px'; });
+    grid.querySelectorAll('.tlb, .tlp, .tlg').forEach(function (b) { var x0 = xAt(b._s), x1 = xAt(b._f); b.style.left = (x0 + 2) + 'px'; b.style.width = Math.max(10, x1 - x0 - 4) + 'px'; });
     grid.querySelectorAll('.tlf, .tln').forEach(function (e) { if (e._x) e.style.left = Math.min(w.clientWidth - 2, Math.max(2, xAt(e._x))) + 'px'; });
   }
   function openMp(id, el) {
