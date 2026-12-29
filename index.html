@@ -294,6 +294,9 @@ button, .chk { font: inherit; }
 #iTable thead .wk.hol { background: color-mix(in srgb, var(--k-red) 12%, transparent); } #iTable thead .wk.hol b, #iTable thead .wk.hol small { color: var(--k-red); }
 #iTable .icol { text-align: center; font-weight: 700; font-size: 14px; padding: 4px 0 6px; border-bottom: 2px solid var(--ink); }
 #iTable thead th.inm { vertical-align: bottom; }
+#iTable { table-layout: fixed; min-width: 700px; } /* equal day columns, like the 2-week plan */
+#iTable th.gap, #iTable td.gap { width: 10px; }
+@media (max-width: 760px) { #iTable { min-width: 560px; } }
 /* 2-week plan: instructors free each day */
 #notetip.facetip { max-width: 300px; }
 #notetip .ftl { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
