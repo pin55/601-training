@@ -965,9 +965,9 @@ html, body { overflow-x: clip; }
     </div>
     <div class="dkpi" id="iKpi"></div>
     <div class="stwrap"><table class="intable" id="iTable"></table></div>
-    <div class="ilegend"><span><i class="ly"></i>ว่างบิน</span><span><i class="ln"></i>ไม่ว่าง</span><span><i class="lu"></i>ยังไม่ระบุ</span><span>แถวล่าง: คบ. ว่าง / เที่ยวที่วางไว้ในแผน 2 สัปดาห์ · แดง = คบ. ไม่พอ</span></div>
+    <div class="ilegend"><span><i class="ly"></i>ว่างบิน</span><span><i class="ln"></i>ไม่ว่าง</span><span><i class="lu"></i>ยังไม่ระบุ</span></div>
     <div class="stadd"><button type="button" class="addp" data-ic="plus" id="iNew">เพิ่ม คบ.</button></div>
-    <p class="note">กดที่ช่องวันเพื่อเปลี่ยน ว่าง → ไม่ว่าง → ไม่ระบุ · กดที่รูปเพื่อใส่รูป · กดชื่อเพื่อแก้หรือลบ · ชี้ที่ช่องแถวล่างเพื่อดูรายชื่อ · ในหน้าวางแผน 2 สัปดาห์มีแถว "คบ. ว่าง" ให้ดูประกอบ</p>
+    <p class="note">กดที่ช่องวันเพื่อเปลี่ยน ว่าง → ไม่ว่าง → ไม่ระบุ · กดที่รูปเพื่อใส่รูป · กดชื่อเพื่อแก้หรือลบ · ในหน้าวางแผน 2 สัปดาห์มีแถว "คบ. ว่าง" ให้ดูประกอบ</p>
   </section>
 
   <section class="view orders" id="view_o" hidden aria-label="คำสั่งการ">
@@ -3097,15 +3097,9 @@ html, body { overflow-x: clip; }
       });
       H.push('</tr>');
     });
-    H.push('</tbody><tfoot><tr><th class="inm"><div class="icard">คบ. ว่าง / เที่ยวบิน</div></th>');
+    H.push('</tbody>');
     var short = 0;
-    days.forEach(function (d, i) {
-      var iso = isoOf(d), l = pl[iso] || [], f = free[i].length, n = l.length, hh = hol[iso] != null, cls = hh ? 'hol' : matchCls(f, n);
-      if (!hh && n > f) short++;
-      var tip = hh ? hol[iso] : 'คบ. ว่าง: ' + (free[i].map(function (x) { return x.n; }).join(', ') || 'ไม่มี') + '\nเที่ยวบิน: ' + (l.map(function (y) { return (PEOPLE_BY_ID[y.p] ? PEOPLE_BY_ID[y.p].name : '') + ' ' + y.c; }).join(', ') || 'ไม่มี');
-      H.push(gap(i, 'td') + '<td><div class="imt ' + cls + '" title="' + esc(tip) + '">' + (hh ? '' : '<b>' + f + '</b><small>' + (n ? (n > f ? 'ขาด ' + (n - f) : n + ' เที่ยว') : '–') + '</small>') + '</div></td>');
-    });
-    H.push('</tr></tfoot>');
+    days.forEach(function (d, i) { var iso = isoOf(d); if (hol[iso] == null && (pl[iso] || []).length > free[i].length) short++; });
     tb.innerHTML = H.join('');
     var tot = 0; free.forEach(function (f) { tot += f.length; });
     var ti = days.map(isoOf).indexOf(today), fn = ti >= 0 ? free[ti].length : '–';
