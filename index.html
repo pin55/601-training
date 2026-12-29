@@ -192,15 +192,19 @@ button, .chk { font: inherit; }
 .tlw .tlb.cl { border-left-style: dashed; border-top-left-radius: 0; border-bottom-left-radius: 0; }
 .tlw .tlb.cr { border-right-style: dashed; border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .tlw .tlb.pass { border-color: var(--k-green, #2f9e44); background: color-mix(in srgb, #2f9e44 18%, var(--surface)); }
-.tlw .tlf { position: absolute; top: calc(50% + 14px); transform: translate(-100%, 0); align-items: flex-end !important; flex-direction: row !important; gap: 4px !important; display: flex; flex-direction: column; align-items: center; gap: 1px; pointer-events: none; }
-.tlw .tlf em { font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .04em; padding: 2px 6px; border-radius: 6px; background: var(--accent); color: var(--accent-ink, #111); }
-.tlw .tlf small { font-size: 10.5px; font-weight: 700; color: var(--ink); background: var(--surface); padding: 0 4px; border-radius: 4px; }
+.tlw .tlf { position: absolute; top: calc(50% + 12px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0; pointer-events: none; }
+.tlw .tlf::before { content: ''; width: 0; height: 0; border: 5px solid transparent; border-bottom: 6px solid var(--ink); border-top: 0; }
+.tlw .tlf em { display: none; }
+.tlw .tlf small { font-size: 10.5px; font-weight: 800; color: var(--surface); background: var(--ink); padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
 .tlw .tle { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 14px; font-size: 12px; color: var(--ink-2); pointer-events: none; }
 .grid.fit.rowsm .tlw .tlb, .grid.fit.rowtiny .tlw .tlb, .grid.fit.rowsm .tlw .tlt, .grid.fit.rowtiny .tlw .tlt { height: 20px; margin-top: -10px; }
 .tlw .tlt { position: absolute; top: 50%; height: 24px; margin-top: -12px; box-sizing: border-box; border-radius: 9px 0 0 9px; background: color-mix(in srgb, var(--ink) 30%, var(--surface)); pointer-events: none; }
 .tlw .tlt.cl { border-radius: 0; } .tlw .tlt.full { border-radius: 9px; } .tlw .tlt.cl.full { border-radius: 0 9px 9px 0; }
 .tlw .tlb em { margin-left: auto; flex: none; font-style: normal; font-size: 12px; font-weight: 800; color: var(--ink); }
 .stlag { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.stlag .tlset { margin-left: auto; font: inherit; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 8px; border: 1px dashed var(--line); background: transparent; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.stlag .tlset:hover { border-style: solid; background: var(--well); }
+.stlag { flex-wrap: wrap; }
 .stlag .lgbar { position: relative; flex: 1; max-width: 520px; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 12%, var(--surface)); }
 .stlag .lgbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--stc); }
 .stlag .lgbar u { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); }
@@ -2372,7 +2376,7 @@ html, body { overflow-x: clip; }
         w.appendChild(bar);
       }
       if (tl.b && b >= isoOf(cols[0].s) && b <= lastIso) {
-        var fl = mk('div', 'tlf', '<em>' + (pr.pass ? 'ผ่าน' : 'จบ') + '</em><small></small>'); fl.querySelector('small').textContent = fmtD(tl.b);
+        var fl = mk('div', 'tlf', '<em>' + (pr.pass ? 'ผ่าน' : 'จบ') + '</em><small></small>'); fl.querySelector('small').textContent = (pr.pass ? 'ผ่าน ' : 'จบ ') + fmtD(tl.b);
         fl._x = mpPos(cols, tl.b, true); w.appendChild(fl);
       }
       w.setAttribute('aria-label', who + ' เริ่ม ' + (tl.a ? fmtD(tl.a) : '–') + ' จบ ' + (tl.b ? fmtD(tl.b) : '–') + ' · ทำไปแล้ว ' + pct + '%');
@@ -2385,6 +2389,9 @@ html, body { overflow-x: clip; }
     ev.stopPropagation(); tlSort = !tlSort; try { localStorage.setItem('tl601sort', tlSort ? '1' : '0'); } catch (e) {}
     render(); setStatus(tlSort ? 'เรียงคนตาม Lead / Lag แล้ว (ช้าสุดอยู่บน)' : 'กลับไปเรียงตามลำดับเดิม');
   }, true);
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-tledit]'); if (b && !b.disabled) openTl(b.dataset.tledit, b);
+  });
   function openTl(pid, el) {
     if (readOnly) return;
     var p = PEOPLE_BY_ID[pid]; if (!p) return;
@@ -2985,11 +2992,14 @@ html, body { overflow-x: clip; }
       var cap = mk('small', 'stcap'); cap.textContent = rr.n + '/' + rr.tot + ' เที่ยว · ' + (dd.PASS ? 100 : (rr.tot ? Math.round(rr.n * 100 / rr.tot) : 0)) + '%' + (dd.PASS ? ' · ผ่านแล้ว' : '');
       tp.appendChild(sp); tp.appendChild(cap);
       var ls = tlStat(p, tdy), lg = mk('div', 'stlag ' + ls.st);
-      if (ls.st === 'nb') lg.innerHTML = '<span class="lgchip">' + esc(ls.txt === 'ใส่วันจบเพื่อเทียบกับแผน' ? 'ใส่วันเริ่ม–จบในหน้ารายไตรมาสเพื่อเทียบกับแผน' : ls.txt) + '</span>';
+      if (ls.st === 'nb') lg.innerHTML = '<span class="lgchip">' + esc(ls.txt === 'ใส่วันจบเพื่อเทียบกับแผน' ? 'กำหนดวันเริ่ม–จบเพื่อเทียบกับแผน' : ls.txt) + '</span>';
       else {
         var lpct = dd.PASS ? 100 : (rr.tot ? Math.round(rr.n * 100 / rr.tot) : 0), lsh = ls.should != null && rr.tot ? Math.min(100, Math.round(ls.should * 100 / rr.tot)) : null;
         lg.innerHTML = '<div class="lgbar" title="บินแล้ว ' + lpct + '%' + (lsh != null ? ' · ตามแผนควรได้ ' + lsh + '% วันนี้' : '') + '"><i style="width:' + lpct + '%"></i>' + (lsh != null && !dd.PASS ? '<u style="left:' + lsh + '%"></u>' : '') + '</div><span class="lgchip">' + esc(ls.txt) + '</span>';
       }
+      if (!TRAINEE) { var ptl = p.tl || {}, pbt = mk('button', 'tlset'); pbt.type = 'button'; pbt.dataset.tledit = p.id;
+        pbt.textContent = ptl.a || ptl.b ? 'แผน ' + (ptl.a ? fmtD(ptl.a) : 'ยังไม่ระบุวันเริ่ม') + ' – ' + (ptl.b ? fmtD(ptl.b) : 'ยังไม่ระบุวันจบ') + ' ✎' : '+ กำหนดวันเริ่ม–จบ';
+        pbt.title = 'กำหนดวันเริ่มฝึกและวันจบของ ' + p.name; pbt.disabled = readOnly; lg.appendChild(pbt); }
       tp.appendChild(lg); tr.appendChild(tp);
       if (ls.st !== 'nb') th.classList.add('st-' + ls.st);
       var tm = document.createElement('td'); tm.className = 'stmv'; tm.dataset.l = 'ลำดับ';
