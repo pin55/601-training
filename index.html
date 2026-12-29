@@ -475,6 +475,13 @@ button, .chk { font: inherit; }
 .acl, .acc { display: grid; grid-template-rows: 1fr 1fr 1fr 1.25fr; min-height: 140px; }
 .acl { position: sticky; left: 0; z-index: 3; background: var(--surface); padding: 6px 10px 6px 4px; }
 .acl span { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; text-align: right; margin: 2px 0; padding: 0 8px; border-radius: 8px; background: var(--accent-soft); font-size: 12px; font-weight: 700; color: var(--accent-ink); line-height: 1.1; }
+.acmin { margin-left: 10px; font: inherit; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 7px; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+.acmin:hover { background: var(--surface); }
+.grid.acmin .acl, .grid.acmin .acc { display: none !important; }
+#notetip .tipib { display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 6px 0 4px; }
+#notetip .tipib .ff { width: 120px; height: 120px; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 44px; font-weight: 800; color: #fff; }
+#notetip .tipib .ff img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+#notetip .tipib b { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
 .acl span small { font-size: 9.5px; font-weight: 600; color: var(--accent-ink); opacity: .7; }
 .acc { position: relative; background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface)); border: 1px solid var(--accent-soft); border-radius: 12px; padding: 4px 6px 6px; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
 .acc.now { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
@@ -1586,14 +1593,20 @@ html, body { overflow-x: clip; }
     Object.keys(m.place || {}).forEach(function (k) { Object.keys(m.place[k]).forEach(function (p) { if (m.place[k][p] === id && m.people[p]) used = true; }); });
     return used;
   }
+  var acMin = false; try { acMin = localStorage.getItem('ac601min') === '1'; } catch (e) {}
+  function applyAcMin() { var g = GRIDS.d; if (!g) return; g.classList.toggle('acmin', acMin); g.querySelectorAll('[data-acmin]').forEach(function (b) { b.textContent = acMin ? 'แสดง ▼' : 'ย่อ ▲'; b.setAttribute('aria-expanded', String(!acMin)); }); }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-acmin]'); if (!b) return;
+    ev.stopPropagation(); acMin = !acMin; try { localStorage.setItem('ac601min', acMin ? '1' : '0'); } catch (e) {} applyAcMin();
+  }, true);
   var tlSort = false; try { tlSort = localStorage.getItem('tl601sort') === '1'; } catch (e) {}
   function buildGrid(view) {
     var grid = GRIDS[view], cols = VIEWCOLS[view];
     grid.style.setProperty('--n', cols.length);
     grid.appendChild(mk('div', 'corner', 'รายชื่อ'));
     if (view === 'd') {
-      grid.appendChild(mk('div', 'acband', '<span class="act"><i>✈</i>A/C STATUS</span><span class="aclegend"><span><b style="background:#16a34a"></b>&gt; 50%</span><span><b style="background:#eab308"></b>= 50%</span><span><b style="background:#dc2626"></b>&lt; 50%</span><span class="f">(Expect − Missions) ÷ Expect</span></span>'));
-      grid.appendChild(mk('div', 'acl', '<span>Missions</span><span><small>FMC</small>Now</span><span><small>FMC</small>Expect</span><span>Possibility</span>'));
+      grid.appendChild(mk('div', 'acband', '<span class="act"><i>✈</i>A/C STATUS<button type="button" class="acmin" data-acmin="1" aria-expanded="' + !acMin + '">' + (acMin ? 'แสดง ▼' : 'ย่อ ▲') + '</button></span><span class="aclegend"><span><b style="background:#16a34a"></b>&gt; 50%</span><span><b style="background:#eab308"></b>= 50%</span><span><b style="background:#dc2626"></b>&lt; 50%</span><span class="f">(Expect − Missions) ÷ Expect</span></span>'));
+      grid.appendChild(mk('div', 'acl', '<span>Missions</span><span>Now FMC</span><span>Expect FMC</span><span>Possibility</span>'));
       cols.forEach(function (w) {
         var a = mk('div', 'acc'); a.dataset.week = w.key;
         [['m', 'Missions'], ['n', 'Now FMC'], ['e', 'Expect FMC']].forEach(function (f) {
@@ -1604,6 +1617,7 @@ html, body { overflow-x: clip; }
         a.appendChild(mk('div', 'pos', '<b></b><i></i>'));
         grid.appendChild(a);
       });
+      grid.classList.toggle('acmin', acMin);
       grid.appendChild(mk('div', 'ifl', '<b>คบ. ว่าง</b>'));
       cols.forEach(function (w) { var f = mk('div', 'ifc'); f.dataset.week = w.key; grid.appendChild(f); });
     }
@@ -2037,10 +2051,11 @@ html, body { overflow-x: clip; }
   function showTip(card) {
     var c = CARDS[card.dataset.id], ix = c && insOf(c.ib); if (!c || (!c.note && !ix)) return;
     if (!tip) { tip = document.createElement('div'); tip.id = 'notetip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
-    tip.innerHTML = '<small></small><span></span>';
+    tip.innerHTML = '<small></small>' + (ix ? '<div class="tipib"><i class="ff"></i><b></b></div>' : '') + (c.note ? '<span></span>' : '');
+    if (ix) { var tf = tip.querySelector('.tipib .ff'); tf.innerHTML = insFace(ix); tf.style.background = insCol(ix.id); tip.querySelector('.tipib b').textContent = 'คบ. ' + ix.n; }
     var own = PEOPLE_BY_ID[c.owner];
-    tip.querySelector('small').textContent = cardText(c) + (own ? ' · ' + own.name : '') + (ix ? ' · คบ. ' + ix.n : '');
-    tip.querySelector('span').textContent = c.note || '';
+    tip.querySelector('small').textContent = cardText(c) + (own ? ' · ' + own.name : '');
+    if (c.note) tip.querySelector('span').textContent = c.note;
     tip.hidden = false; tipFor = card;
     var r = card.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, vw = document.documentElement.clientWidth;
     var x = Math.max(8, Math.min(vw - w - 8, r.left + r.width / 2 - w / 2)), below = r.top - h - 10 < 8;
