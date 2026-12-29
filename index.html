@@ -287,6 +287,13 @@ button, .chk { font: inherit; }
   .intable tbody .iav, .intable tbody .iav > button { width: 76px; height: 76px; } .intable tbody .iav > button { font-size: 28px; border-radius: 12px; }
   .intable tbody .icard .igrow { flex-wrap: wrap; }
 }
+#iTable thead th { padding: 0 3px 4px; vertical-align: bottom; }
+#iTable thead .month { margin: 0 2px; }
+#iTable thead .wk { min-width: 0; }
+#iTable thead .wk.now b::after { content: none; }
+#iTable thead .wk.hol { background: color-mix(in srgb, var(--k-red) 12%, transparent); } #iTable thead .wk.hol b, #iTable thead .wk.hol small { color: var(--k-red); }
+#iTable .icol { text-align: center; font-weight: 700; font-size: 14px; padding: 4px 0 6px; border-bottom: 2px solid var(--ink); }
+#iTable thead th.inm { vertical-align: bottom; }
 /* 2-week plan: instructors free each day */
 #notetip.facetip { max-width: 300px; }
 #notetip .ftl { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
@@ -925,6 +932,9 @@ html, body { overflow-x: clip; }
   #grid_w .card:not(.sel) .rm, #grid_d .card:not(.sel) .rm { opacity: 0; pointer-events: none; }
 }
 @media (hover: none) { .card .rm { opacity: 1; pointer-events: auto; } }
+/* progress board: every flown flight blue, CHECK bright green */
+#view_s .puck.on, #view_s .puck.on.pk-day, #view_s .puck.on.pk-night, #view_s .puck.on.pk-fam { background: #2563eb; color: #fff; }
+#view_s .puck.on.pk-check { background: #22c55e; color: #fff; }
 </style>
 </head>
 <body>
@@ -1545,8 +1555,6 @@ html, body { overflow-x: clip; }
     var grid = GRIDS[view], cols = VIEWCOLS[view];
     grid.style.setProperty('--n', cols.length);
     grid.appendChild(mk('div', 'corner', 'รายชื่อ'));
-    grid.appendChild(mk('div', 'mpl', '<b>MASTER PLAN</b><span class="mpbt"><button type="button" data-mpadd="1" title="เพิ่มงานใน Master Plan" aria-label="เพิ่มงานใน Master Plan">+</button><button type="button" data-mpmini="1" title="ย่อหรือขยายแถบ Master Plan">▾</button></span>'));
-    grid.appendChild(mk('div', 'mpw'));
     if (view === 'd') {
       grid.appendChild(mk('div', 'acband', '<span class="act"><i>✈</i>A/C STATUS</span><span class="aclegend"><span><b style="background:#16a34a"></b>&gt; 50%</span><span><b style="background:#eab308"></b>= 50%</span><span><b style="background:#dc2626"></b>&lt; 50%</span><span class="f">(Expect − Missions) ÷ Expect</span></span>'));
       grid.appendChild(mk('div', 'acl', '<span>Missions</span><span><small>FMC</small>Now</span><span><small>FMC</small>Expect</span><span>Possibility</span>'));
@@ -2405,7 +2413,7 @@ html, body { overflow-x: clip; }
     });
   }
   function layoutMp(v) { /* place bars against the real header cells, so gaps and widths always match */
-    var grid = GRIDS[v], w = grid && grid.querySelector('.mpw'); if (!w || !w.offsetParent) return;
+    var grid = GRIDS[v], w = grid && (grid.querySelector('.mpw') || grid.querySelector('.tlw')); if (!w || !w.offsetParent) return;
     var hs = VIEWCOLS[v].map(function (c) { return grid.querySelector('.wk[data-week="' + c.key + '"]'); });
     if (hs.some(function (h) { return !h; })) return;
     var o = w.getBoundingClientRect().left;
@@ -3053,8 +3061,7 @@ html, body { overflow-x: clip; }
     });
     var pct = all ? Math.round(fin * 100 / all) : 0;
     function kp(cls, n, lab) { return '<div class="kp ' + cls + '"><b>' + n + '</b><span>' + lab + '</span></div>'; }
-    $('#dKpi').innerHTML = kp('k-all', fin, 'เที่ยวที่เสร็จแล้ว') + kp('k-day', cnt.day, 'กลางวัน') + kp('k-night', cnt.night, 'กลางคืน') +
-      kp('k-chk', cnt.check, 'CHECK') + kp('k-plan', planned, 'วางแผนไว้ในตาราง') + kp('k-pass', passN + '/' + PEOPLE.length, 'ผ่านหลักสูตรแล้ว (คน)') + kp('k-pct', pct + '%', 'ความก้าวหน้ารวมทั้งฝูง');
+    $('#dKpi').innerHTML = kp('k-pct', pct + '%', 'ความก้าวหน้ารวม') + kp('k-pass', passN + '/' + PEOPLE.length, 'ผ่านหลักสูตรแล้ว (คน)') + kp('k-all', fin + '/' + all, 'เที่ยวที่บินแล้ว / ทั้งหมด');
   }
   function refreshAll() { renderDash(); renderStatus(); if (state && state.meta) { renderTl(); renderIns(); } }
   document.addEventListener('click', function (ev) {
@@ -3107,11 +3114,9 @@ html, body { overflow-x: clip; }
   /* ---------- Instructors (คบ.): who is free on which day, one month ahead ---------- */
   var insOff = 0; /* days the window is moved from the 2-week plan's first Monday */
   function insDays() { /* the same ten days as the 2-week plan */
-    var t = parseIso(state.meta.dstart) || new Date(); t = new Date(t.getFullYear(), t.getMonth(), t.getDate());
-    var mon = addDays(t, -((t.getDay() + 6) % 7) + insOff), out = [];
-    for (var w = 0; w < 2; w++) for (var d = 0; d < 5; d++) out.push(addDays(mon, w * 7 + d));
-    return out;
+    return DAYS.map(function (c) { return parseIso(colIso(c)); });
   }
+
   function plannedByDay() { /* iso -> [{p, code}] from the 2-week plan (cells in view + kept days outside it) */
     var by = {};
     function put(iso, pid, list) { (list || []).forEach(function (c) { if (c.kind === 'reserve' || c.kind === 'other') return; (by[iso] = by[iso] || []).push({ p: pid, c: cardText(c) }); }); }
@@ -3130,10 +3135,11 @@ html, body { overflow-x: clip; }
     var ins = state.ins || { list: [] }, av = ins.av || {}, days = insDays(), hol = state.meta.hol || {}, today = isoOf(new Date()), pl = plannedByDay();
     var can = !readOnly || TRAINEE, DN = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
     function gap(i, tag) { return i % 5 === 0 && i ? '<' + tag + ' class="gap"></' + tag + '>' : ''; }
-    var H = ['<thead><tr class="wk"><th class="inm"></th>'];
-    for (var w = 0; w < days.length / 5; w++) { var a0 = days[w * 5], a4 = days[w * 5 + 4]; H.push((w ? '<th class="gap"></th>' : '') + '<th colspan="5"><span>' + a0.getDate() + ' ' + (a0.getMonth() !== a4.getMonth() ? TH_MON[a0.getMonth()] + ' ' : '') + '– ' + a4.getDate() + ' ' + TH_MON[a4.getMonth()] + ' ' + String((a4.getFullYear() + 543) % 100) + '</span></th>'); }
-    H.push('</tr><tr><th class="inm"></th>');
-    days.forEach(function (d, i) { var iso = isoOf(d), hh = hol[iso] != null; H.push(gap(i, 'th') + '<th class="' + (iso === today ? 'today ' : '') + (hh ? 'hol' : '') + '"' + (hh ? ' title="' + esc(hol[iso]) + '"' : '') + '><span class="dh"><small>' + (hh ? 'หยุด' : DN[d.getDay()]) + '</small><b>' + d.getDate() + '</b></span></th>'); });
+    var H = ['<thead><tr class="imo"><th class="inm"></th>'], grp = [];
+    DAYS.forEach(function (c) { var l = grp[grp.length - 1]; if (l && l.m === c.m) l.n++; else grp.push({ m: c.m, n: 1 }); });
+    grp.forEach(function (g, gi) { H.push((gi ? '<th class="gap"></th>' : '') + '<th colspan="' + g.n + '"><div class="month">' + esc(g.m || '\u00a0') + '</div></th>'); });
+    H.push('</tr><tr class="idy"><th class="inm"><div class="icol">ชื่อ</div></th>');
+    DAYS.forEach(function (c, i) { var iso = colIso(c), hh = hol[iso] != null; H.push(gap(i, 'th') + '<th><div class="wk' + (iso === today ? ' now' : '') + (hh ? ' hol' : '') + '"' + (hh ? ' title="' + esc(hol[iso]) + '"' : '') + '><b>' + esc(c.t) + '</b><small>' + esc(c.r) + '</small>' + (hh ? '<span class="holtag">' + esc(hol[iso]) + '</span>' : '') + '</div></th>'); });
     H.push('</tr></thead><tbody>');
     var free = days.map(function () { return []; });
     if (!ins.list.length) H.push('<tr><td class="iempty" colspan="' + (days.length + 6) + '">ยังไม่มีรายชื่อ คบ. · กด "เพิ่ม คบ." ด้านล่างเพื่อเริ่ม</td></tr>');
