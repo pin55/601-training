@@ -210,7 +210,9 @@ button, .chk { font: inherit; }
 .intable thead .dh { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 0 6px; border-radius: 10px; }
 .intable thead .dh small { font-size: 10.5px; letter-spacing: .02em; }
 .intable thead .dh b { font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
-.intable thead th.today .dh { background: var(--accent); } .intable thead th.today .dh b, .intable thead th.today .dh small { color: var(--accent-ink, #111); }
+.intable thead th.today .dh { background: var(--accent); } .intable thead th.today .dh b, .intable thead th.today .dh small { color: var(--k-on); }
+.intable thead .wk th.dwk span { border-bottom-color: var(--accent); }
+.intable thead .wk th em { font-style: normal; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--accent); color: var(--k-on); margin-right: 6px; }
 .intable thead th.hol .dh small, .intable thead th.hol .dh b { color: var(--k-red); }
 .intable thead .wk th { text-align: left; font-size: 11.5px; font-weight: 700; color: var(--ink); padding: 0 4px 4px; }
 .intable thead .wk th span { display: block; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
@@ -966,7 +968,7 @@ html, body { overflow-x: clip; }
       <div class="inav" role="group" aria-label="เลื่อนช่วงวันที่">
         <span class="irng" id="iRng"></span>
         <button type="button" class="btn" data-inav="-7" aria-label="ย้อน 1 สัปดาห์">‹</button>
-        <button type="button" class="btn" data-inav="0">วันนี้</button>
+        <button type="button" class="btn" data-inav="0" title="กลับไปช่วงของแผน 2 สัปดาห์">แผน 2 สัปดาห์</button>
         <button type="button" class="btn" data-inav="7" aria-label="ถัดไป 1 สัปดาห์">›</button>
       </div>
     </div>
@@ -3078,9 +3080,9 @@ html, body { overflow-x: clip; }
   var openLog = {};
   function ordSt(id) { return (ORD_ST.filter(function (o) { return o[0] === id; })[0] || [0, ''])[1]; }
   /* ---------- Instructors (คบ.): who is free on which day, one month ahead ---------- */
-  var insOff = 0; /* days the window is moved from this week */
-  function insDays() { /* Mon-Fri, five weeks from this week's Monday */
-    var t = new Date(); t = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  var insOff = 0; /* days the window is moved from the 2-week plan's first Monday */
+  function insDays() { /* Mon-Fri, five weeks from the first Monday of the 2-week plan */
+    var t = parseIso(state.meta.dstart) || new Date(); t = new Date(t.getFullYear(), t.getMonth(), t.getDate());
     var mon = addDays(t, -((t.getDay() + 6) % 7) + insOff), out = [];
     for (var w = 0; w < 5; w++) for (var d = 0; d < 5; d++) out.push(addDays(mon, w * 7 + d));
     return out;
@@ -3104,7 +3106,8 @@ html, body { overflow-x: clip; }
     var can = !readOnly || TRAINEE, DN = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
     function gap(i, tag) { return i % 5 === 0 && i ? '<' + tag + ' class="gap"></' + tag + '>' : ''; }
     var H = ['<thead><tr class="wk"><th class="inm"></th>'];
-    for (var w = 0; w < days.length / 5; w++) { var a0 = days[w * 5], a4 = days[w * 5 + 4]; H.push((w ? '<th class="gap"></th>' : '') + '<th colspan="5"><span>' + a0.getDate() + ' ' + (a0.getMonth() !== a4.getMonth() ? TH_MON[a0.getMonth()] + ' ' : '') + '– ' + a4.getDate() + ' ' + TH_MON[a4.getMonth()] + ' ' + String((a4.getFullYear() + 543) % 100) + '</span></th>'); }
+    var inD = {}; DAYS.forEach(function (c) { inD[colIso(c)] = 1; });
+    for (var w = 0; w < days.length / 5; w++) { var a0 = days[w * 5], a4 = days[w * 5 + 4], dw = inD[isoOf(a0)]; H.push((w ? '<th class="gap"></th>' : '') + '<th colspan="5"' + (dw ? ' class="dwk"' : '') + '><span>' + (dw ? '<em>แผน 2 สัปดาห์</em>' : '') + a0.getDate() + ' ' + (a0.getMonth() !== a4.getMonth() ? TH_MON[a0.getMonth()] + ' ' : '') + '– ' + a4.getDate() + ' ' + TH_MON[a4.getMonth()] + ' ' + String((a4.getFullYear() + 543) % 100) + '</span></th>'); }
     H.push('</tr><tr><th class="inm"></th>');
     days.forEach(function (d, i) { var iso = isoOf(d), hh = hol[iso] != null; H.push(gap(i, 'th') + '<th class="' + (iso === today ? 'today ' : '') + (hh ? 'hol' : '') + '"' + (hh ? ' title="' + esc(hol[iso]) + '"' : '') + '><span class="dh"><small>' + (hh ? 'หยุด' : DN[d.getDay()]) + '</small><b>' + d.getDate() + '</b></span></th>'); });
     H.push('</tr></thead><tbody>');
