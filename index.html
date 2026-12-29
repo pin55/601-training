@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#050505">
 <script>window.TRAINEE601=/^\/601(\/|$)/.test(location.pathname)||/^\?601(&|$)/.test(location.search);if(window.TRAINEE601)document.documentElement.classList.add("trainee");</script>
-<script>try{var t=localStorage.getItem("theme601");if(t==="dark"||t==="light"||t==="blue"||t==="red"||t==="gold")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme601");t=t==="red"?"dark":(t==="blue"||t==="gold")?"light":t;if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -205,14 +205,21 @@ button, .chk { font: inherit; }
 .stlag .tlset { margin-left: auto; font: inherit; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 8px; border: 1px dashed var(--line); background: transparent; color: var(--ink); cursor: pointer; white-space: nowrap; }
 .stlag .tlset:hover { border-style: solid; background: var(--well); }
 .stlag { flex-wrap: wrap; }
-.stlag .lgbar { position: relative; flex: 1; max-width: 520px; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 12%, var(--surface)); }
-.stlag .lgbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--stc); }
+.stlag .lgbar { position: relative; flex: 1; max-width: 520px; height: 20px; border-radius: 7px; background: color-mix(in srgb, var(--ink) 12%, var(--surface)); }
+.stlag .lgbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--stc); }
+.stlag .lgbar > b { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; font-size: 11.5px; font-weight: 800; white-space: nowrap; pointer-events: none; }
+.stlag .lgbar > b.in { left: 8px; color: #fff; } .stlag.wn .lgbar > b.in { color: #111; }
+.stlag .lgbar > b.out { margin-left: 7px; color: var(--ink); }
+.stlag .lgbar.hasu { margin-bottom: 18px; }
+.stlag .lgbar u em { position: absolute; top: calc(100% + 2px); left: 50%; transform: translateX(-50%); font-style: normal; font-size: 11px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.stlag .lgbar u em.r { left: auto; right: 0; transform: none; } .stlag .lgbar u em.l { left: 0; transform: none; }
 .stlag .lgbar u { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); }
 .stlag .lgchip { font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 6px; background: var(--stc); color: #fff; white-space: nowrap; }
 .stlag.wn .lgchip { color: #111; } .stlag.nb .lgchip { background: transparent; color: var(--ink-2); font-weight: 500; padding: 0; font-size: 11px; }
 .stlag.ok, #stBody th.st-ok { --stc: #16a34a; } .stlag.wn, #stBody th.st-wn { --stc: #eab308; } .stlag.bd, #stBody th.st-bd { --stc: #dc2626; }
 #stBody th.st-ok, #stBody th.st-wn, #stBody th.st-bd { box-shadow: inset 0 0 0 3px var(--stc); border-radius: 12px; background: color-mix(in srgb, var(--stc) 10%, var(--surface)); }
-#stHead .tlsort { display: block; margin: 4px auto 0; font: inherit; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; }
+#stHead .tlsorts { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 4px; }
+#stHead .tlsort { display: block; margin: 0; font: inherit; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; }
 #stHead .tlsort.on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .grid.fit.rowtiny .tlw .tlf small { display: none; }
 /* instructors (คบ.) availability, one month ahead */
@@ -976,6 +983,39 @@ html, body { overflow-x: clip; }
 /* progress board: every flown flight blue, CHECK bright green */
 #view_s .puck.on, #view_s .puck.on.pk-day, #view_s .puck.on.pk-night, #view_s .puck.on.pk-fam { background: #2563eb; color: #fff; }
 #view_s .puck.on.pk-check { background: #22c55e; color: #fff; }
+
+/* Light / Dark in the Claude app style: warm neutrals, one clay accent */
+:root[data-theme="light"], :root:not([data-theme]) { color-scheme: light;
+  --bg: #faf9f5; --surface: #ffffff; --well: #f5f4ee; --ink: #1f1e1d; --ink-2: #6b6a65; --line: #e6e4dc; --scrim: rgba(20, 20, 19, .4);
+  --accent: #c96442; --accent-soft: #f6e9e2; --accent-ink: #9c4a2f; --p2-soft: #f3f1ea; --p2-ink: #57554f;
+  --day-bg: #e8eefa; --day-fg: #1f3a72; --day-line: #c9d6f0;
+  --night-bg: #4a4945; --night-fg: #faf9f5;
+  --check-bg: #e1f1e6; --check-fg: #1b5232; --check-line: #b6dcc3;
+  --res-fg: #1b6a3c; --res-line: #7fc39a;
+  --fam-bg: #eee9f8; --fam-fg: #43347a; --fam-line: #d6cdef;
+  --shadow: 0 1px 2px rgba(20, 20, 19, .06), 0 4px 14px rgba(20, 20, 19, .05);
+  --k-amber: #c96442; --k-amberdim: #e3b5a3; --k-green: #2f8a57; --k-blue: #3466c2; --k-violet: #6d55c9; --k-red: #c93b3b; --k-redsoft: #a83030;
+  --k-on: #ffffff; --k-hi: #1f1e1d; --k-panel: #ffffff; --k-well: #f5f4ee; --k-line: #e6e4dc; --k-line2: #efede6; --k-line3: #d5d2c7;
+  --k-mute: #807e77; --k-plan: #f3efe6; --k-av: #e5f2e9;
+}
+:root[data-theme="dark"] { color-scheme: dark;
+  --bg: #262624; --surface: #30302e; --well: #2a2a28; --ink: #f5f4ee; --ink-2: #b4b2a8; --line: #42413c; --scrim: rgba(0, 0, 0, .55);
+  --accent: #d97757; --accent-soft: #46322a; --accent-ink: #f0a98d; --p2-soft: #2d2d2b; --p2-ink: #d0cec5;
+  --day-bg: #2a3550; --day-fg: #d2defa; --day-line: #3c4b70;
+  --night-bg: #4b4a46; --night-fg: #f5f4ee;
+  --check-bg: #24402f; --check-fg: #bfe8cd; --check-line: #36603f;
+  --res-fg: #8fd6a9; --res-line: #47855d;
+  --fam-bg: #383054; --fam-fg: #ddd4fb; --fam-line: #50467a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 16px rgba(0, 0, 0, .22);
+  --k-amber: #d97757; --k-amberdim: #6e4434; --k-green: #5fcf8e; --k-blue: #93b3f5; --k-violet: #b7a8f5; --k-red: #f07070; --k-redsoft: #f2a0a0;
+  --k-on: #ffffff; --k-hi: #f5f4ee; --k-panel: #30302e; --k-well: #2a2a28; --k-line: #42413c; --k-line2: #393936; --k-line3: #5a5852;
+  --k-mute: #a19f96; --k-plan: #3a3331; --k-av: #283a2f;
+}
+.themes { gap: 2px; padding: 3px; border-radius: 12px; background: var(--well); border: 1px solid var(--line); }
+.themes button, .vtabs .themes button { width: 34px; height: 30px; border-radius: 9px; border: 0; background: transparent !important; color: var(--ink-2); display: grid; place-items: center; box-shadow: none; }
+.themes button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.themes button[aria-pressed="true"] { background: var(--surface) !important; color: var(--ink); border: 0; box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(0, 0, 0, .12); }
+.themes button:hover { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -999,7 +1039,7 @@ html, body { overflow-x: clip; }
     <button type="button" role="tab" id="tab_d" data-view="d" data-ic="two" aria-selected="false">วางแผนล่วงหน้า 2 สัปดาห์</button>
     <button type="button" role="tab" id="tab_i" data-view="i" data-ic="ins" aria-selected="false">คบ.</button>
     <button type="button" role="tab" id="tab_o" data-view="o" data-ic="orders" aria-selected="false">คำสั่งการ</button>
-    <div class="themes" id="themes" role="group" aria-label="ธีมสี"><button type="button" data-t="light" aria-label="ธีมขาว" title="ขาว"></button><button type="button" data-t="blue" aria-label="ธีมฟ้า" title="ฟ้า"></button><button type="button" data-t="dark" aria-label="ธีมดำ" title="ดำ"></button><button type="button" data-t="red" aria-label="ธีมแดง" title="แดง"></button><button type="button" data-t="gold" aria-label="ธีมทอง" title="ทอง"></button></div>
+    <div class="themes" id="themes" role="group" aria-label="ธีม"><button type="button" data-t="light" aria-label="ธีมสว่าง" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-t="dark" aria-label="ธีมมืด" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
   </nav>
 
   <div class="bar">
@@ -1599,7 +1639,7 @@ html, body { overflow-x: clip; }
     var b = ev.target.closest && ev.target.closest('[data-acmin]'); if (!b) return;
     ev.stopPropagation(); acMin = !acMin; try { localStorage.setItem('ac601min', acMin ? '1' : '0'); } catch (e) {} applyAcMin();
   }, true);
-  var tlSort = false; try { tlSort = localStorage.getItem('tl601sort') === '1'; } catch (e) {}
+  var tlSort = ''; try { tlSort = localStorage.getItem('tl601sort') || ''; if (tlSort === '1') tlSort = 'lag'; if (tlSort !== 'lead' && tlSort !== 'lag') tlSort = ''; } catch (e) {}
   function buildGrid(view) {
     var grid = GRIDS[view], cols = VIEWCOLS[view];
     grid.style.setProperty('--n', cols.length);
@@ -1884,7 +1924,7 @@ html, body { overflow-x: clip; }
     $('#sD').textContent = sd; $('#sN').textContent = sn; $('#sR').textContent = sr;
     document.querySelectorAll('[data-ct]').forEach(function (el) {
       var gv = el.closest('.grid').dataset.view, x = t.P[gv][el.dataset.ct];
-      if (gv === 'w') { var pp = PEOPLE_BY_ID[el.dataset.ct], tb = pp && pp.tl && pp.tl.b; el.textContent = tb ? 'จบ ' + fmtD(tb) : 'ยังไม่ระบุวันจบ'; return; }
+      if (gv === 'w') { var pp = PEOPLE_BY_ID[el.dataset.ct], tb = pp && pp.tl && pp.tl.b; el.textContent = tb ? 'กำหนดจบ ' + fmtD(tb) : 'ยังไม่กำหนดวันจบ'; return; }
       el.textContent = x.f + ' เที่ยว' + (x.r ? ' · สำรอง ' + x.r : '');
     });
   }
@@ -2422,7 +2462,7 @@ html, body { overflow-x: clip; }
         var firstIso = isoOf(cols[0].s);
         var bar = mk('div', 'tlb' + edge, '<b></b><span></span><em></em>');
         bar.querySelector('b').textContent = g ? g.name : '';
-        bar.querySelector('span').textContent = fmtD(tl.a) + (tl.b ? ' – ' + fmtD(tl.b) : ' · ยังไม่ระบุวันจบ') + (tl.n ? ' · ' + tl.n : '');
+        bar.querySelector('span').textContent = fmtD(tl.a) + (tl.b ? ' – ' + fmtD(tl.b) : ' · ยังไม่กำหนดวันจบ') + (tl.n ? ' · ' + tl.n : '');
         bar.querySelector('em').textContent = pr.pass ? 'ผ่านแล้ว' : pct + '%';
         bar._s = s; bar._f = f;
         /* the darker part of the bar is the time already gone, up to today */
@@ -2431,7 +2471,7 @@ html, body { overflow-x: clip; }
         w.appendChild(bar);
       }
       if (tl.b && b >= isoOf(cols[0].s) && b <= lastIso) {
-        var fl = mk('div', 'tlf', '<em>' + (pr.pass ? 'ผ่าน' : 'จบ') + '</em><small></small>'); fl.querySelector('small').textContent = (pr.pass ? 'ผ่าน ' : 'จบ ') + fmtD(tl.b);
+        var fl = mk('div', 'tlf', '<em>' + (pr.pass ? 'ผ่าน' : 'จบ') + '</em><small></small>'); fl.querySelector('small').textContent = (pr.pass ? 'ผ่าน ' : 'กำหนดจบ ') + fmtD(tl.b);
         fl._x = mpPos(cols, tl.b, true); w.appendChild(fl);
       }
       w.setAttribute('aria-label', who + ' เริ่ม ' + (tl.a ? fmtD(tl.a) : '–') + ' จบ ' + (tl.b ? fmtD(tl.b) : '–') + ' · ทำไปแล้ว ' + pct + '%');
@@ -2441,8 +2481,8 @@ html, body { overflow-x: clip; }
   }
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-tlsort]'); if (!b) return;
-    ev.stopPropagation(); tlSort = !tlSort; try { localStorage.setItem('tl601sort', tlSort ? '1' : '0'); } catch (e) {}
-    render(); setStatus(tlSort ? 'เรียงคนตาม Lead / Lag แล้ว (ช้าสุดอยู่บน)' : 'กลับไปเรียงตามลำดับเดิม');
+    ev.stopPropagation(); var w = b.dataset.tlsort; tlSort = tlSort === w ? '' : w; try { localStorage.setItem('tl601sort', tlSort); } catch (e) {}
+    render(); setStatus(tlSort === 'lead' ? 'เรียงตาม Lead แล้ว (เร็วสุดอยู่บน)' : tlSort === 'lag' ? 'เรียงตาม Lag แล้ว (ช้าสุดอยู่บน)' : 'กลับไปเรียงตามลำดับเดิม');
   }, true);
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-tledit]'); if (b && !b.disabled) openTl(b.dataset.tledit, b);
@@ -3005,10 +3045,10 @@ html, body { overflow-x: clip; }
   });
   function renderStatus() {
     var head = $('#stHead'), body = $('#stBody'), foot = $('#stFoot');
-    head.innerHTML = '<tr><th>ชื่อ<button type="button" class="tlsort' + (tlSort ? ' on' : '') + '" data-tlsort="1" aria-pressed="' + tlSort + '" title="เรียงตาม Lead / Lag (ช้าสุดอยู่บน)">' + (tlSort ? 'เรียง: ช้าสุดก่อน ✕' : 'เรียงตาม Lead / Lag') + '</button></th><th>หลักสูตร</th><th>สถานะ</th><th>หมายเหตุ</th><th>เที่ยว (กดเพื่อเลือก)</th><th>ลำดับ / ลบ</th></tr>';
+    head.innerHTML = '<tr><th>ชื่อ<span class="tlsorts">' + [['lead', 'เรียงตาม Lead', 'เร็วกว่าแผนมากสุดอยู่บน'], ['lag', 'เรียงตาม Lag', 'ช้ากว่าแผนมากสุดอยู่บน']].map(function (o) { var on = tlSort === o[0]; return '<button type="button" class="tlsort' + (on ? ' on' : '') + '" data-tlsort="' + o[0] + '" aria-pressed="' + on + '" title="' + o[2] + (on ? ' · กดอีกครั้งเพื่อกลับลำดับเดิม' : '') + '">' + o[1] + (on ? ' ✕' : '') + '</button>'; }).join('') + '</span></th><th>หลักสูตร</th><th>สถานะ</th><th>หมายเหตุ</th><th>เที่ยว (กดเพื่อเลือก)</th><th>ลำดับ / ลบ</th></tr>';
     body.innerHTML = '';
     var rowsOrd = stRows(), tdy = isoOf(new Date());
-    if (tlSort) rowsOrd = rowsOrd.map(function (p, i) { var t = tlStat(p, tdy); return { p: p, k: t.k, d: t.d, i: i }; }).sort(function (x, y) { return x.k - y.k || x.d - y.d || x.i - y.i; }).map(function (x) { return x.p; });
+    if (tlSort) rowsOrd = rowsOrd.map(function (p, i) { var t = tlStat(p, tdy); return { p: p, k: t.k, d: t.d, i: i }; }).sort(function (x, y) { return x.k - y.k || (tlSort === 'lead' ? y.d - x.d : x.d - y.d) || x.i - y.i; }).map(function (x) { return x.p; });
     rowsOrd.forEach(function (p, ri) {
       var g = SYLS.filter(function (x) { return x.key === p.syl; })[0] || SYLS[0];
       var cur = (state.status[p.id] && state.status[p.id][p.syl]) || { s: 'none', n: '' };
@@ -3050,7 +3090,8 @@ html, body { overflow-x: clip; }
       if (ls.st === 'nb') lg.innerHTML = '<span class="lgchip">' + esc(ls.txt === 'ใส่วันจบเพื่อเทียบกับแผน' ? 'กำหนดวันเริ่ม–จบเพื่อเทียบกับแผน' : ls.txt) + '</span>';
       else {
         var lpct = dd.PASS ? 100 : (rr.tot ? Math.round(rr.n * 100 / rr.tot) : 0), lsh = ls.should != null && rr.tot ? Math.min(100, Math.round(ls.should * 100 / rr.tot)) : null;
-        lg.innerHTML = '<div class="lgbar" title="บินแล้ว ' + lpct + '%' + (lsh != null ? ' · ตามแผนควรได้ ' + lsh + '% วันนี้' : '') + '"><i style="width:' + lpct + '%"></i>' + (lsh != null && !dd.PASS ? '<u style="left:' + lsh + '%"></u>' : '') + '</div><span class="lgchip">' + esc(ls.txt) + '</span>';
+        var inb = lpct >= 10, ush = lsh == null ? '' : lsh > 88 ? ' r' : lsh < 12 ? ' l' : '';
+        lg.innerHTML = '<div class="lgbar' + (lsh != null && !dd.PASS ? ' hasu' : '') + '"><i style="width:' + lpct + '%"></i><b class="' + (inb ? 'in' : 'out') + '"' + (inb ? '' : ' style="left:' + lpct + '%"') + '>' + lpct + '%</b>' + (lsh != null && !dd.PASS ? '<u style="left:' + lsh + '%"><em class="' + ush + '">แผน ' + lsh + '%</em></u>' : '') + '</div><span class="lgchip">' + esc(ls.txt) + '</span>';
       }
       if (!TRAINEE) { var ptl = p.tl || {}, pbt = mk('button', 'tlset'); pbt.type = 'button'; pbt.dataset.tledit = p.id;
         pbt.textContent = ptl.a || ptl.b ? 'แผน ' + (ptl.a ? fmtD(ptl.a) : 'ยังไม่ระบุวันเริ่ม') + ' – ' + (ptl.b ? fmtD(ptl.b) : 'ยังไม่ระบุวันจบ') + ' ✎' : '+ กำหนดวันเริ่ม–จบ';
@@ -3780,7 +3821,7 @@ html, body { overflow-x: clip; }
 
 <script>
 (function () {
-  var COL = { dark: '#050505', light: '#ececec', blue: '#a9d3f4', red: '#a50f1a', gold: '#ddb244' };
+  var COL = { dark: '#262624', light: '#faf9f5' };
   function set(t, save) {
     document.documentElement.setAttribute('data-theme', t);
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', COL[t]);
