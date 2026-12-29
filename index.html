@@ -2003,11 +2003,11 @@ html, body { overflow-x: clip; }
   function hideTip() { if (tip) tip.hidden = true; tipFor = null; clearTimeout(tipT); if (tip) tip.classList.remove('facetip'); }
   function showFaceTip(el) { /* faces of the instructors free on a day of the 2-week plan */
     var c = COL_BY_KEY[el.dataset.week]; if (!c || !state.ins) return;
-    var iso = colIso(c), fr = freeOn(iso), n = (plannedByDay()[iso] || []).length;
+    var iso = colIso(c), fr = freeOn(iso), seenP = {}; (plannedByDay()[iso] || []).forEach(function (y) { seenP[y.p] = 1; }); var n = Object.keys(seenP).length;
     if ((state.meta.hol || {})[iso] != null) return;
     if (!tip) { tip = document.createElement('div'); tip.id = 'notetip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
     var d = parseIso(iso);
-    tip.innerHTML = '<small>' + esc((TH_DAY[c.t] || c.t) + ' ' + d.getDate() + ' ' + TH_MON[d.getMonth()] + ' · คบ. ว่าง ' + fr.length + ' คน' + (n ? ' · เที่ยวที่วางไว้ ' + n : '')) + '</small>' +
+    tip.innerHTML = '<small>' + esc((TH_DAY[c.t] || c.t) + ' ' + d.getDate() + ' ' + TH_MON[d.getMonth()] + ' · คบ. ว่าง ' + fr.length + ' คน' + (n ? ' · ผู้ถูกฝึกที่วางไว้ ' + n + ' คน' : '')) + '</small>' +
       (fr.length ? '<ul class="ftl">' + fr.map(function (x) { return '<li><span class="ff" style="--ic:' + insCol(x.id) + '">' + insFace(x) + '</span><span><b>' + esc(x.n) + '</b>' + (x.u ? '<em>' + esc(x.u) + '</em>' : '') + '</span></li>'; }).join('') + '</ul>' : '<span>ไม่มี คบ. ว่างวันนี้</span>');
     tip.classList.add('facetip'); tip.hidden = false; tipFor = el;
     var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, vw = document.documentElement.clientWidth;
@@ -3186,7 +3186,7 @@ html, body { overflow-x: clip; }
         el.innerHTML = '<span class="ifs">' + faces + '</span><em class="' + matchCls(fr.length, n) + '">' + fr.length + (n ? '/' + n : '') + '</em>';
       }
       el.title = '';
-      el.setAttribute('aria-label', 'คบ. ว่าง ' + fr.length + ' คน' + (fr.length ? ': ' + fr.map(function (x) { return x.n; }).join(', ') : '') + (n ? ' · เที่ยวที่วางไว้ ' + n + ' เที่ยว' : ''));
+      el.setAttribute('aria-label', 'คบ. ว่าง ' + fr.length + ' คน' + (fr.length ? ': ' + fr.map(function (x) { return x.n; }).join(', ') : '') + (n ? ' · ผู้ถูกฝึกที่วางไว้ ' + n + ' คน' : ''));
     });
   }
   function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
