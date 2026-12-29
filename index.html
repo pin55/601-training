@@ -198,6 +198,83 @@ button, .chk { font: inherit; }
 .tlw .tle { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 14px; font-size: 12px; color: var(--ink-2); pointer-events: none; }
 .grid.fit.rowsm .tlw .tlb, .grid.fit.rowtiny .tlw .tlb { height: 24px; margin-top: -12px; }
 .grid.fit.rowtiny .tlw .tlf small { display: none; }
+/* instructors (คบ.) availability, one month ahead */
+.inav { display: flex; gap: 6px; align-items: center; }
+.inav .btn { min-width: 40px; justify-content: center; }
+.inav .irng { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-right: 4px; white-space: nowrap; }
+#view_i { min-width: 0; max-width: 100%; } #view_i .stwrap { max-width: 100%; min-width: 0; padding: 14px 14px 10px; }
+.intable { border-collapse: separate; border-spacing: 0 6px; width: 100%; }
+.intable th, .intable td { font-size: 12px; text-align: center; padding: 0 2px; }
+.intable td.gap, .intable th.gap { width: 10px; min-width: 10px; padding: 0; }
+.intable thead th { font-weight: 600; color: var(--ink-2); padding: 0 2px 2px; min-width: 38px; line-height: 1.2; vertical-align: bottom; }
+.intable thead .dh { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 0 6px; border-radius: 10px; }
+.intable thead .dh small { font-size: 10.5px; letter-spacing: .02em; }
+.intable thead .dh b { font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.intable thead th.today .dh { background: var(--accent); } .intable thead th.today .dh b, .intable thead th.today .dh small { color: var(--accent-ink, #111); }
+.intable thead th.hol .dh small, .intable thead th.hol .dh b { color: var(--k-red); }
+.intable thead .wk th { text-align: left; font-size: 11.5px; font-weight: 700; color: var(--ink); padding: 0 4px 4px; }
+.intable thead .wk th span { display: block; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
+.intable th.inm { position: sticky; left: 0; z-index: 2; background: var(--surface); text-align: left; min-width: 200px; max-width: 250px; padding: 0 12px 0 0; }
+.icard { display: flex; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; border-radius: 12px; background: var(--well); min-height: 52px; }
+.iav { position: relative; flex: none; width: 44px; height: 44px; }
+.iav > button { all: unset; box-sizing: border-box; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 800; font-size: 17px; color: #fff; background: var(--ic, #6b7280); }
+.iav > button img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.iav > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.iav > button.noph::after { content: '+'; position: absolute; right: -4px; bottom: -4px; width: 17px; height: 17px; border-radius: 50%; background: var(--surface); color: var(--ink); font-size: 13px; line-height: 16px; text-align: center; box-shadow: 0 0 0 1px var(--line); }
+.ro .iav > button.noph::after { display: none; }
+.iav .avx { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: 0; background: rgba(0,0,0,.7); color: #fff; font-size: 10px; padding: 0; cursor: pointer; opacity: 0; }
+.iav:hover .avx, .iav:focus-within .avx { opacity: 1; } @media (hover: none) { .iav .avx { opacity: 1; } }
+.icard .itx { min-width: 0; flex: 1; }
+.icard .itx button { all: unset; cursor: pointer; display: block; max-width: 100%; }
+.icard .itx button:hover b { text-decoration: underline dotted; text-underline-offset: 3px; }
+.icard .itx b { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.icard .itx small { display: block; font-size: 11px; color: var(--ink-2); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.icard .ipill { font-weight: 700; color: #16a34a; }
+.intable td.dc button { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; min-width: 36px; height: 52px; border-radius: 10px; border: 1.5px dashed var(--line); color: var(--ink-2); font-size: 16px; font-weight: 800; cursor: pointer; transition: transform var(--dur-micro, .12s), background var(--dur-micro, .12s); }
+.intable td.dc button:hover { border-color: var(--ink-2); }
+.intable td.dc button:active { transform: scale(.94); }
+.intable td.dc button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.intable td.dc button[data-s="y"] { border: 0; background: linear-gradient(180deg, #22c55e, #15803d); color: #fff; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .15); }
+.intable td.dc button[data-s="n"] { border: 0; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--k-red) 22%, var(--well)) 0 6px, color-mix(in srgb, var(--k-red) 12%, var(--well)) 6px 12px); color: var(--k-red); }
+.intable td.dc.hol button { border: 0; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--k-red) 10%, transparent) 0 5px, transparent 5px 10px), var(--well); cursor: default; }
+.intable td.dc.today button:not([data-s="y"]):not([data-s="n"]) { border-color: var(--accent); }
+.ro .ins td.dc button, .intable td.dc button:disabled { cursor: default; }
+.intable tfoot th.inm { vertical-align: middle; }
+.intable tfoot .icard { background: transparent; min-height: 0; padding: 0 4px; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.imt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 52px; border-radius: 10px; background: var(--well); color: var(--ink-2); }
+.imt b { font-size: 15px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.imt small { font-size: 10px; line-height: 1.15; }
+.imt.ok { background: color-mix(in srgb, #16a34a 20%, var(--well)); } .imt.eq { background: color-mix(in srgb, #eab308 32%, var(--well)); }
+.imt.bad { background: var(--k-red); color: #fff; } .imt.bad b { color: #fff; }
+.imt.hol { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--k-red) 10%, transparent) 0 5px, transparent 5px 10px), var(--well); }
+.ilegend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 12px; color: var(--ink-2); padding: 8px 2px 2px; }
+.ilegend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 5px; }
+.ilegend .ly { background: linear-gradient(180deg, #22c55e, #15803d); } .ilegend .ln { background: color-mix(in srgb, var(--k-red) 22%, var(--well)); } .ilegend .lu { border: 1.5px dashed var(--line); box-sizing: border-box; }
+.intable .iempty { text-align: left; padding: 22px 12px; color: var(--ink-2); font-size: 13px; background: var(--well); border-radius: 12px; }
+.ro .ins #iNew { display: none; }
+@media (max-width: 760px) {
+  .intable th.inm { min-width: 128px; max-width: 140px; padding-right: 6px; }
+  .icard { gap: 7px; padding: 5px; }
+  .iav, .iav > button { width: 36px; height: 36px; } .iav > button { border-radius: 10px; font-size: 14px; }
+  .intable td.dc button, .imt { min-width: 34px; height: 46px; }
+  .inav { margin-top: 8px; flex-wrap: wrap; }
+}
+/* 2-week plan: instructors free each day */
+.ifl { position: sticky; left: 0; z-index: 3; background: var(--surface); display: flex; align-items: center; gap: 6px; padding: 0 6px 0 4px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); min-width: 0; }
+.ifl b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ifc { display: flex; align-items: center; gap: 4px; padding: 3px 4px; border-radius: 9px; background: var(--well); min-height: 32px; min-width: 0; overflow: hidden; cursor: pointer; }
+.ifc .ifs { display: flex; flex: 1; min-width: 0; }
+.ifc .ifs > span { flex: none; width: 24px; height: 24px; border-radius: 7px; overflow: hidden; margin-right: -6px; box-shadow: 0 0 0 2px var(--well); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff; background: var(--ic, #6b7280); }
+.ifc .ifs > span img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.ifc .ifs > span.more { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 2px var(--well), inset 0 0 0 1px var(--line); font-size: 10px; }
+.ifc em { flex: none; font-style: normal; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: var(--surface); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ifc em.ok { background: #16a34a; color: #fff; } .ifc em.eq { background: #eab308; color: #111; } .ifc em.bad { background: var(--k-red); color: #fff; }
+.ifc.none { color: var(--ink-2); font-size: 11px; justify-content: center; }
+.ifc.hol { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--k-red) 10%, transparent) 0 7px, transparent 7px 14px), var(--well); cursor: default; }
+.ifc.hol > * { visibility: hidden; }
+.grid.fit.rowtiny .ifc { min-height: 24px; } .grid.fit.rowtiny .ifc .ifs > span { width: 18px; height: 18px; font-size: 9px; }
+.grid:not(.hasins) .ifl, .grid:not(.hasins) .ifc { display: none; }
+@media (max-width: 760px) { .ifc { gap: 2px; padding: 3px; } .ifc .ifs > span { width: 20px; height: 20px; margin-right: -7px; } }
 /* holidays (2-week view) */
 #grid_d .wk { cursor: pointer; }
 #grid_d .wk.hol { background: color-mix(in srgb, var(--k-red) 12%, transparent); }
@@ -714,6 +791,7 @@ html, body { overflow-x: clip; }
 [data-ic="quarter"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='17' rx='2'/%3E%3Cpath d='M3 9h18M9 9v12M15 9v12M8 2v4M16 2v4'/%3E%3C/svg%3E"); }
 [data-ic="two"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2'/%3E%3C/svg%3E"); }
 [data-ic="orders"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2'/%3E%3Cpath d='M9 2h6v4H9zM9 11h6M9 15h4'/%3E%3C/svg%3E"); }
+[data-ic="ins"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='7' r='3.5'/%3E%3Cpath d='M5 21a7 7 0 0 1 14 0'/%3E%3Cpath d='M15.5 14.5 12 18l-3.5-3.5'/%3E%3C/svg%3E"); }
 [data-ic="plus"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); }
 /* Every other control, in the same family: one height per role, solid edges for actions, dashed only for "add" */
 .page .addp, .band .addp, .addband .addp, .dbh .addp, .dfoot .addp, .stadd .addp { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border-radius: 10px; font: 600 13px/1 var(--font-body); color: var(--accent-ink); background: transparent; border: 1px dashed color-mix(in srgb, var(--accent) 55%, var(--line)); opacity: 1; cursor: pointer; transition: background-color var(--dur-micro), border-color var(--dur-micro); }
@@ -833,6 +911,7 @@ html, body { overflow-x: clip; }
     <button type="button" role="tab" id="tab_s" data-view="s" data-ic="board" aria-selected="true">บอร์ดความก้าวหน้า</button>
     <button type="button" role="tab" id="tab_w" data-view="w" data-ic="quarter" aria-selected="false">วางแผนรายไตรมาส</button>
     <button type="button" role="tab" id="tab_d" data-view="d" data-ic="two" aria-selected="false">วางแผนล่วงหน้า 2 สัปดาห์</button>
+    <button type="button" role="tab" id="tab_i" data-view="i" data-ic="ins" aria-selected="false">คบ.</button>
     <button type="button" role="tab" id="tab_o" data-view="o" data-ic="orders" aria-selected="false">คำสั่งการ</button>
     <div class="themes" id="themes" role="group" aria-label="ธีมสี"><button type="button" data-t="light" aria-label="ธีมขาว" title="ขาว"></button><button type="button" data-t="blue" aria-label="ธีมฟ้า" title="ฟ้า"></button><button type="button" data-t="dark" aria-label="ธีมดำ" title="ดำ"></button><button type="button" data-t="red" aria-label="ธีมแดง" title="แดง"></button><button type="button" data-t="gold" aria-label="ธีมทอง" title="ทอง"></button></div>
   </nav>
@@ -869,6 +948,26 @@ html, body { overflow-x: clip; }
     </div>
     <div class="stadd" id="stAdd"></div>
     <p class="note">กดที่เม็ดแม่เหล็กเพื่อใส่หรือเอาออก · "+ เที่ยว" เพิ่มช่องเที่ยว · "ตั้งชื่อ/ลบเที่ยว" แล้วกดที่เม็ดเพื่อตั้งชื่อหรือลบ · กดชื่อคนเพื่อแก้ชื่อ · เลือกหลักสูตรและสถานะที่ช่องของแต่ละคน ข้อมูลบันทึกอัตโนมัติและใช้ร่วมกับทุกคนที่มีสิทธิ์แก้ไข</p>
+  </section>
+
+  <section class="view dash ins" id="view_i" hidden aria-label="ครูการบิน (คบ.)">
+    <div class="dhero">
+      <div class="dtitle">
+        <div><small>601 SQN · C-130</small>
+        <h2>INSTRUCTORS · ตารางว่างของ คบ.</h2></div>
+      </div>
+      <div class="inav" role="group" aria-label="เลื่อนช่วงวันที่">
+        <span class="irng" id="iRng"></span>
+        <button type="button" class="btn" data-inav="-7" aria-label="ย้อน 1 สัปดาห์">‹</button>
+        <button type="button" class="btn" data-inav="0">วันนี้</button>
+        <button type="button" class="btn" data-inav="7" aria-label="ถัดไป 1 สัปดาห์">›</button>
+      </div>
+    </div>
+    <div class="dkpi" id="iKpi"></div>
+    <div class="stwrap"><table class="intable" id="iTable"></table></div>
+    <div class="ilegend"><span><i class="ly"></i>ว่างบิน</span><span><i class="ln"></i>ไม่ว่าง</span><span><i class="lu"></i>ยังไม่ระบุ</span></div>
+    <div class="stadd"><button type="button" class="addp" data-ic="plus" id="iNew">เพิ่ม คบ.</button></div>
+    <p class="note">กดที่ช่องวันเพื่อเปลี่ยน ว่าง → ไม่ว่าง → ไม่ระบุ · กดที่รูปเพื่อใส่รูป · กดชื่อเพื่อแก้หรือลบ · ในหน้าวางแผน 2 สัปดาห์มีแถว "คบ. ว่าง" ให้ดูประกอบ</p>
   </section>
 
   <section class="view orders" id="view_o" hidden aria-label="คำสั่งการ">
@@ -1368,7 +1467,28 @@ html, body { overflow-x: clip; }
       });
       if (Object.keys(ac).length) out.ac = ac;
     }
+    var ins = normIns(s.ins); if (ins) out.ins = ins;
     register(out);
+    return out;
+  }
+  function normIns(src) { /* { list: [{id, n, u}], av: { id: { iso: 'y' | 'n' } } } */
+    if (!src || typeof src !== 'object') return null;
+    var raw = Array.isArray(src.list) ? src.list : (src.list && typeof src.list === 'object' ? Object.keys(src.list).map(function (k) { return src.list[k]; }) : []);
+    var seen = {}, list = [], av = {}, oldest = isoOf(addDays(new Date(), -120));
+    raw.forEach(function (x) {
+      if (!x || typeof x.id !== 'string' || !x.id || seen[x.id] || typeof x.n !== 'string' || !x.n.trim() || list.length >= 60) return;
+      seen[x.id] = 1;
+      var o = { id: x.id.slice(0, 40), n: x.n.slice(0, 40).trim(), u: typeof x.u === 'string' ? x.u.slice(0, 40).trim() : '' };
+      if (typeof x.ph === 'string' && x.ph.length <= 40000 && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x.ph)) o.ph = x.ph;
+      list.push(o);
+    });
+    list.forEach(function (x) {
+      var a = src.av && src.av[x.id]; if (!a || typeof a !== 'object') return;
+      var o = {}; Object.keys(a).forEach(function (k) { if (parseIso(k) && k >= oldest && (a[k] === 'y' || a[k] === 'n')) o[k] = a[k]; });
+      if (Object.keys(o).length) av[x.id] = o;
+    });
+    if (!list.length) return null;
+    var out = { list: list }; if (Object.keys(av).length) out.av = av;
     return out;
   }
 
@@ -1406,6 +1526,8 @@ html, body { overflow-x: clip; }
         a.appendChild(mk('div', 'pos', '<b></b><i></i>'));
         grid.appendChild(a);
       });
+      grid.appendChild(mk('div', 'ifl', '<b>คบ. ว่าง</b>'));
+      cols.forEach(function (w) { var f = mk('div', 'ifc'); f.dataset.week = w.key; grid.appendChild(f); });
     }
     BANDS.forEach(function (bd, bi) {
       var pri = bd.id;
@@ -1493,7 +1615,7 @@ html, body { overflow-x: clip; }
     COLS.forEach(function (w) { var x = m.cols[w.key]; w.t = x.t; });
     applyDates(m.start, m.dstart);
     renderQbar();
-    renderHead('w'); renderHead('d'); markHolidays(); renderAc(); renderMp(); renderTl();
+    renderHead('w'); renderHead('d'); markHolidays(); renderAc(); renderMp(); renderTl(); renderInsD();
     document.querySelectorAll('.lab[data-person]').forEach(function (l) {
       var p = PEOPLE_BY_ID[l.dataset.person];
       l.querySelector('.nm').textContent = p.name; l.querySelector('.un').textContent = p.unit;
@@ -1556,7 +1678,7 @@ html, body { overflow-x: clip; }
     park.innerHTML = '';
     state.parked.forEach(function (card) { park.appendChild(cardEl(card)); });
     if (selectedId && !CARDS[selectedId]) selectedId = null;
-    relabel(); refreshSel(); updateTotals(); updateUndo(); renderDash(); renderOrders();
+    relabel(); refreshSel(); updateTotals(); updateUndo(); renderDash(); renderOrders(); renderIns();
     fitRows(curView); layoutMp(curView);
   }
 
@@ -1684,6 +1806,7 @@ html, body { overflow-x: clip; }
     var s = { cells: {}, parked: [], meta: state.meta, status: state.status, done: state.done, orders: state.orders, plans: state.plans, splans: state.splans };
     if (state.dfar) s.dfar = state.dfar;
     if (state.ac) s.ac = state.ac;
+    if (state.ins) s.ins = state.ins;
     function ids(el) {
       return Array.prototype.map.call(el.querySelectorAll(':scope > .card'), function (x) { return CARDS[x.dataset.id]; }).filter(Boolean);
     }
@@ -2619,7 +2742,9 @@ html, body { overflow-x: clip; }
       shut(out.length <= 40000 ? out : null);
     });
   })();
-  function pickPhoto(pid) {
+  var photoSet = null;
+  function pickPhoto(pid, setter) {
+    photoSet = setter || function (data) { editMeta(function (mm) { if (mm.people[pid]) mm.people[pid].ph = data; }); };
     if (!photoInp) {
       photoInp = document.createElement('input'); photoInp.type = 'file'; photoInp.accept = 'image/*'; photoInp.style.display = 'none';
       document.body.appendChild(photoInp);
@@ -2628,7 +2753,7 @@ html, body { overflow-x: clip; }
         if (!f || !id) return;
         openCropper(f, function (data) {
           if (!data) { setStatus('ใช้รูปนี้ไม่ได้ ลองรูปอื่น', 'warn'); return; }
-          editMeta(function (mm) { if (mm.people[id]) mm.people[id].ph = data; });
+          if (photoSet) photoSet(data);
           setStatus('เพิ่มรูปแล้ว');
         });
       });
@@ -2879,7 +3004,7 @@ html, body { overflow-x: clip; }
     $('#dKpi').innerHTML = kp('k-all', fin, 'เที่ยวที่เสร็จแล้ว') + kp('k-day', cnt.day, 'กลางวัน') + kp('k-night', cnt.night, 'กลางคืน') +
       kp('k-chk', cnt.check, 'CHECK') + kp('k-plan', planned, 'วางแผนไว้ในตาราง') + kp('k-pass', passN + '/' + PEOPLE.length, 'ผ่านหลักสูตรแล้ว (คน)') + kp('k-pct', pct + '%', 'ความก้าวหน้ารวมทั้งฝูง');
   }
-  function refreshAll() { renderDash(); renderStatus(); if (state && state.meta) renderTl(); }
+  function refreshAll() { renderDash(); renderStatus(); if (state && state.meta) { renderTl(); renderIns(); } }
   document.addEventListener('click', function (ev) {
     var t = ev.target.closest ? ev.target.closest('#view_s .puck, #view_s [data-xadd], #view_s [data-xsub], #view_s [data-xedit]') : null; if (!t) return;
     if (readOnly && !t.dataset.xedit) return;
@@ -2927,6 +3052,117 @@ html, body { overflow-x: clip; }
   /* ---------- Orders (คำสั่งการ) ---------- */
   var openLog = {};
   function ordSt(id) { return (ORD_ST.filter(function (o) { return o[0] === id; })[0] || [0, ''])[1]; }
+  /* ---------- Instructors (คบ.): who is free on which day, one month ahead ---------- */
+  var insOff = 0; /* days the window is moved from this week */
+  function insDays() { /* Mon-Fri, five weeks from this week's Monday */
+    var t = new Date(); t = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    var mon = addDays(t, -((t.getDay() + 6) % 7) + insOff), out = [];
+    for (var w = 0; w < 5; w++) for (var d = 0; d < 5; d++) out.push(addDays(mon, w * 7 + d));
+    return out;
+  }
+  function plannedByDay() { /* iso -> [{p, code}] from the 2-week plan (cells in view + kept days outside it) */
+    var by = {};
+    function put(iso, pid, list) { (list || []).forEach(function (c) { if (c.kind === 'reserve' || c.kind === 'other') return; (by[iso] = by[iso] || []).push({ p: pid, c: cardText(c) }); }); }
+    DAYS.forEach(function (c) { var iso = colIso(c); PEOPLE.forEach(function (p) { put(iso, p.id, state.cells[p.id + '_' + c.key]); }); });
+    Object.keys(state.dfar || {}).forEach(function (k) { var i = k.lastIndexOf('_'); put(k.slice(i + 1), k.slice(0, i), state.dfar[k]); });
+    return by;
+  }
+  var IC_COL = ['#2563eb', '#7c3aed', '#db2777', '#ea580c', '#0d9488', '#16a34a', '#ca8a04', '#4f46e5', '#0891b2', '#be123c'];
+  function insInit(n) { var t = String(n || '').replace(/^.*\./, '').trim(); return (t || String(n || '?')).charAt(0); }
+  function insCol(id) { var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return IC_COL[h % IC_COL.length]; }
+  function insFace(x) { return x.ph ? '<img alt="" src="' + x.ph + '">' : esc(insInit(x.n)); }
+  function freeOn(iso) { var ins = state.ins; if (!ins || (state.meta.hol || {})[iso] != null) return []; var av = ins.av || {}; return ins.list.filter(function (x) { return (av[x.id] || {})[iso] === 'y'; }); }
+  function matchCls(f, n) { return n ? (f > n ? 'ok' : f === n ? 'eq' : 'bad') : ''; }
+  function renderIns() {
+    var tb = $('#iTable'); if (!tb || !state || !state.meta) return;
+    var ins = state.ins || { list: [] }, av = ins.av || {}, days = insDays(), hol = state.meta.hol || {}, today = isoOf(new Date()), pl = plannedByDay();
+    var can = !readOnly || TRAINEE, DN = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+    function gap(i, tag) { return i % 5 === 0 && i ? '<' + tag + ' class="gap"></' + tag + '>' : ''; }
+    var H = ['<thead><tr class="wk"><th class="inm"></th>'];
+    for (var w = 0; w < days.length / 5; w++) { var a0 = days[w * 5], a4 = days[w * 5 + 4]; H.push((w ? '<th class="gap"></th>' : '') + '<th colspan="5"><span>' + a0.getDate() + ' ' + (a0.getMonth() !== a4.getMonth() ? TH_MON[a0.getMonth()] + ' ' : '') + '– ' + a4.getDate() + ' ' + TH_MON[a4.getMonth()] + ' ' + String((a4.getFullYear() + 543) % 100) + '</span></th>'); }
+    H.push('</tr><tr><th class="inm"></th>');
+    days.forEach(function (d, i) { var iso = isoOf(d), hh = hol[iso] != null; H.push(gap(i, 'th') + '<th class="' + (iso === today ? 'today ' : '') + (hh ? 'hol' : '') + '"' + (hh ? ' title="' + esc(hol[iso]) + '"' : '') + '><span class="dh"><small>' + (hh ? 'หยุด' : DN[d.getDay()]) + '</small><b>' + d.getDate() + '</b></span></th>'); });
+    H.push('</tr></thead><tbody>');
+    var free = days.map(function () { return []; });
+    if (!ins.list.length) H.push('<tr><td class="iempty" colspan="' + (days.length + 6) + '">ยังไม่มีรายชื่อ คบ. · กด "เพิ่ม คบ." ด้านล่างเพื่อเริ่ม</td></tr>');
+    ins.list.forEach(function (x) {
+      var a = av[x.id] || {}, cnt = 0, work = 0;
+      days.forEach(function (d) { var iso = isoOf(d); if (hol[iso] == null) { work++; if (a[iso] === 'y') cnt++; } });
+      H.push('<tr><th class="inm"><div class="icard"><span class="iav" style="--ic:' + insCol(x.id) + '"><button type="button" data-iph="' + esc(x.id) + '" class="' + (x.ph ? '' : 'noph') + '" title="' + (x.ph ? 'เปลี่ยนรูป' : 'ใส่รูป') + '" aria-label="' + (x.ph ? 'เปลี่ยนรูป ' : 'ใส่รูป ') + esc(x.n) + '"' + (can ? '' : ' disabled') + '>' + insFace(x) + '</button>' + (x.ph && can ? '<button type="button" class="avx" data-iphx="' + esc(x.id) + '" aria-label="ลบรูป ' + esc(x.n) + '" title="ลบรูป">✕</button>' : '') + '</span>');
+      H.push('<span class="itx"><button type="button" data-iedit="' + esc(x.id) + '" title="แก้ไขหรือลบ"><b>' + esc(x.n) + '</b><small>' + esc(x.u || 'คบ.') + ' · <span class="ipill" title="วันที่ว่างในช่วงนี้">ว่าง ' + cnt + '/' + work + ' วัน</span></small></button></span></div></th>');
+      days.forEach(function (d, i) {
+        var iso = isoOf(d), hh = hol[iso] != null, st = hh ? '' : (a[iso] || ''), lab = st === 'y' ? '✓' : st === 'n' ? '✕' : '';
+        if (st === 'y') free[i].push(x);
+        H.push(gap(i, 'td') + '<td class="dc ' + (iso === today ? 'today ' : '') + (hh ? 'hol' : '') + '"><button type="button" data-iav="' + esc(x.id) + '" data-iso="' + iso + '" data-s="' + st + '" title="' + (hh ? esc(hol[iso]) : st === 'y' ? 'ว่าง' : st === 'n' ? 'ไม่ว่าง' : 'ยังไม่ระบุ') + '" aria-label="' + esc(x.n) + ' ' + fmtD(iso) + ' ' + (hh ? 'วันหยุด' : st === 'y' ? 'ว่าง' : st === 'n' ? 'ไม่ว่าง' : 'ยังไม่ระบุ') + '"' + (hh || !can ? ' disabled' : '') + '>' + lab + '</button></td>');
+      });
+      H.push('</tr>');
+    });
+    H.push('</tbody>');
+    var short = 0;
+    days.forEach(function (d, i) { var iso = isoOf(d); if (hol[iso] == null && (pl[iso] || []).length > free[i].length) short++; });
+    tb.innerHTML = H.join('');
+    var tot = 0; free.forEach(function (f) { tot += f.length; });
+    var ti = days.map(isoOf).indexOf(today), fn = ti >= 0 ? free[ti].length : '–';
+    function kp(c, n, l) { return '<div class="kp ' + c + '"><b>' + n + '</b><span>' + l + '</span></div>'; }
+    $('#iKpi').innerHTML = kp('k-all', ins.list.length, 'คบ. ในรายชื่อ') + kp('k-day', fn, 'คบ. ว่างวันนี้') + kp('k-plan', tot, 'วัน-คน ที่ว่างในช่วงนี้') + kp(short ? 'k-chk' : 'k-pass', short, 'วันที่ คบ. ไม่พอกับเที่ยวบิน');
+    $('#iRng').textContent = fmtD(isoOf(days[0])) + ' – ' + fmtD(isoOf(days[days.length - 1]));
+    $('#iNew').hidden = !can;
+    renderInsD();
+  }
+  function renderInsD() { /* the "คบ. ว่าง" row of the 2-week plan */
+    var grid = GRIDS.d; if (!grid || !state || !state.meta) return;
+    var has = !!(state.ins && state.ins.list.length); grid.classList.toggle('hasins', has);
+    if (!has) return;
+    var pl = plannedByDay(), hol = state.meta.hol || {};
+    DAYS.forEach(function (c) {
+      var el = grid.querySelector('.ifc[data-week="' + c.key + '"]'); if (!el) return;
+      var iso = colIso(c), fr = freeOn(iso), n = (pl[iso] || []).length, hh = hol[iso] != null;
+      el.className = 'ifc' + (hh ? ' hol' : fr.length ? '' : ' none');
+      if (hh) { el.innerHTML = ''; el.title = ''; return; }
+      if (!fr.length) { el.innerHTML = n ? '<em class="bad">0/' + n + '</em>' : 'ไม่มี คบ. ว่าง'; }
+      else {
+        var max = 4, faces = fr.slice(0, fr.length > max ? max - 1 : max).map(function (x) { return '<span style="--ic:' + insCol(x.id) + '">' + insFace(x) + '</span>'; }).join('');
+        if (fr.length > max) faces += '<span class="more">+' + (fr.length - max + 1) + '</span>';
+        el.innerHTML = '<span class="ifs">' + faces + '</span><em class="' + matchCls(fr.length, n) + '">' + fr.length + (n ? '/' + n : '') + '</em>';
+      }
+      el.title = 'คบ. ว่าง ' + fr.length + ' คน' + (fr.length ? ': ' + fr.map(function (x) { return x.n; }).join(', ') : '') + (n ? '\nเที่ยวที่วางไว้ ' + n + ' เที่ยว' : '');
+      el.setAttribute('aria-label', el.title.replace('\n', ' · '));
+    });
+  }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function editIns(fn) { var next = clone(state); next.ins = next.ins || { list: [] }; next.ins.list = next.ins.list || []; next.ins.av = next.ins.av || {}; fn(next.ins); if (!next.ins.list.length) delete next.ins; commit(next); }
+  function openIns(id, el) {
+    var can = !readOnly || TRAINEE; if (!can) return;
+    var x = id && (state.ins ? state.ins.list : []).filter(function (y) { return y.id === id; })[0];
+    var ro = readOnly; readOnly = false; /* the editor is shared with the plan views; trainees may edit instructors */
+    openEditor(x ? 'แก้ไข คบ.' : 'เพิ่ม คบ.', [
+      { label: 'ยศ ชื่อ', val: x ? x.n : '', max: 40 },
+      { label: 'หมายเหตุ (เว้นว่างได้) เช่น IP, ฝคบ.', val: x ? x.u : '', max: 40 }
+    ], function (v) {
+      if (!v[0]) return;
+      editIns(function (ins) {
+        if (x) ins.list.forEach(function (y) { if (y.id === x.id) { y.n = v[0]; y.u = v[1]; } });
+        else ins.list.push({ id: newId(), n: v[0], u: v[1] });
+      });
+    }, el, x ? function () { editIns(function (ins) { ins.list = ins.list.filter(function (y) { return y.id !== x.id; }); delete ins.av[x.id]; }); } : null, 'ลบ คบ. คนนี้');
+    readOnly = ro;
+  }
+  document.addEventListener('click', function (ev) {
+    var fc = ev.target.closest && ev.target.closest('.ifc[data-week]');
+    if (fc) { showView('i'); return; }
+    var t = ev.target.closest && ev.target.closest('#view_i [data-iav], #view_i [data-iedit], #view_i [data-inav], #view_i [data-iph], #view_i [data-iphx], #iNew');
+    if (!t) return;
+    if (t.dataset.iphx) { var hx = t.dataset.iphx; editIns(function (ins) { ins.list.forEach(function (y) { if (y.id === hx) delete y.ph; }); }); return; }
+    if (t.dataset.iph) { if (readOnly && !TRAINEE) return; var hp = t.dataset.iph; pickPhoto(hp, function (data) { editIns(function (ins) { ins.list.forEach(function (y) { if (y.id === hp) y.ph = data; }); }); }); return; }
+    if (t.dataset.inav != null) { var n = parseInt(t.dataset.inav, 10); insOff = n ? insOff + n : 0; renderIns(); return; }
+    if (t.id === 'iNew') { openIns(null, t); return; }
+    if (t.dataset.iedit) { openIns(t.dataset.iedit, t); return; }
+    if (t.dataset.iav && !t.disabled && (!readOnly || TRAINEE)) {
+      var id = t.dataset.iav, iso = t.dataset.iso, nx = { '': 'y', y: 'n', n: '' }[t.dataset.s || ''];
+      editIns(function (ins) { var a = ins.av[id] = ins.av[id] || {}; if (nx) a[iso] = nx; else delete a[iso]; if (!Object.keys(a).length) delete ins.av[id]; });
+      var again = document.querySelector('#view_i [data-iav="' + id + '"][data-iso="' + iso + '"]'); if (again) again.focus();
+    }
+  });
   function fmtD(iso) { var d = parseIso(iso); return d ? d.getDate() + ' ' + TH_MON[d.getMonth()] + ' ' + String((d.getFullYear() + 543) % 100) : '–'; }
   function isLate(o) { return o.due && o.s !== 'done' && o.s !== 'cancel' && o.due < isoOf(new Date()); }
   function updOrders(fn) {
@@ -3033,13 +3269,13 @@ html, body { overflow-x: clip; }
   function showView(v) {
     if (TRAINEE && v === 'o') v = 's';
     curView = v;
-    if (TRAINEE && readOnly !== (v !== 's')) { readOnly = v !== 's'; applyReadOnly(); render(); setStatus(baseStatus()); }
-    ['w', 'd', 's', 'o'].forEach(function (x) {
-      $(x === 's' || x === 'o' ? '#view_' + x : '#board_' + x).hidden = x !== v;
+    if (TRAINEE && readOnly !== (v !== 's' && v !== 'i')) { readOnly = v !== 's' && v !== 'i'; applyReadOnly(); render(); setStatus(baseStatus()); }
+    ['w', 'd', 's', 'o', 'i'].forEach(function (x) {
+      $(x === 's' || x === 'o' || x === 'i' ? '#view_' + x : '#board_' + x).hidden = x !== v;
       $('#tab_' + x).setAttribute('aria-selected', x === v ? 'true' : 'false');
     });
-    var plain = v === 's' || v === 'o'; $('#parkSec').hidden = plain; $('#hint').hidden = plain; $('#totNote').hidden = plain;
-    $('#qbar').hidden = v !== 'w'; $('.bar').classList.toggle('slim', v === 's' || v === 'o'); $('.head').hidden = v === 's' || v === 'o';
+    var plain = v === 's' || v === 'o' || v === 'i'; $('#parkSec').hidden = plain; $('#hint').hidden = plain; $('#totNote').hidden = plain;
+    $('#qbar').hidden = v !== 'w'; $('.bar').classList.toggle('slim', plain); $('.head').hidden = plain;
     closePeople(); $('#pickPpl').hidden = v !== 'w' && v !== 'd'; pickLabel();
     selectedId = null; refreshSel(); updateTotals();
     fitRows(v); layoutMp(v);
@@ -3167,6 +3403,7 @@ html, body { overflow-x: clip; }
   function boardOf(st) {
     var b = { status: st.status || {}, done: st.done || {}, people: {} }, mp = (st.meta && st.meta.people) || {};
     if (st.ac) b.ac = st.ac;
+    if (st.ins) b.ins = st.ins;
     if (st.meta && st.meta.stOrder) b.stOrder = st.meta.stOrder;
     if (st.meta && st.meta.order) b.order = st.meta.order;
     if (st.meta && st.meta.bands) b.bands = st.meta.bands.map(function (x) { return x.id; });
@@ -3179,6 +3416,7 @@ html, body { overflow-x: clip; }
     st = clone(st); st.meta = st.meta || {};
     st.status = b.status || {}; st.done = b.done || {};
     if (b.ac) st.ac = b.ac; else delete st.ac;
+    if (b.ins) st.ins = b.ins; else delete st.ins;
     if (b.stOrder) st.meta.stOrder = b.stOrder; else delete st.meta.stOrder;
     function follow(list, want) { // items of list in the order of want; anything want lacks keeps its place at the end
       var ok = list.slice(), out = [];
@@ -3330,7 +3568,7 @@ html, body { overflow-x: clip; }
       return;
     }
     clearTimeout(resetTimer); resetArmed = false; b.textContent = 'คืนค่าตารางเดิม'; b.classList.remove('warn');
-    selectedId = null; var rb = clone(BASE); rb.done = clone(state.done || {}); rb.orders = clone(state.orders || []); rb.plans = clone(state.plans || {}); rb.splans = clone(state.splans || {}); if (state.ac) rb.ac = clone(state.ac); commit(rb);
+    selectedId = null; var rb = clone(BASE); rb.done = clone(state.done || {}); rb.orders = clone(state.orders || []); rb.plans = clone(state.plans || {}); rb.splans = clone(state.splans || {}); if (state.ac) rb.ac = clone(state.ac); if (state.ins) rb.ins = clone(state.ins); commit(rb);
   });
 
   /* ---------- Boot ---------- */
@@ -3340,7 +3578,7 @@ html, body { overflow-x: clip; }
   register(state);
   render();
   setupSortable();
-  try { var sv = localStorage.getItem('flight-timeline-view'); if (sv === 'w' || sv === 'd' || sv === 's' || sv === 'o') curView = sv; } catch (e) { /* storage unavailable */ }
+  try { var sv = localStorage.getItem('flight-timeline-view'); if (sv === 'w' || sv === 'd' || sv === 's' || sv === 'o' || sv === 'i') curView = sv; } catch (e) { /* storage unavailable */ }
   if (TRAINEE) {
     var mf = document.querySelector('link[rel="manifest"]'); if (mf) mf.href = '/601/manifest.webmanifest';
     if (/^\?601/.test(location.search) && history.replaceState) history.replaceState(null, '', '/601/' + location.hash);
