@@ -204,7 +204,9 @@ button, .chk { font: inherit; }
 .tlw .tlq b { font-weight: 800; color: var(--ink); } .tlw .tlq span { font-weight: 700; padding: 1px 7px; border-radius: 6px; background: var(--tlc); color: #fff; }
 .tlw .tlq.wn span { color: #111; } .tlw .tlq.nb span { color: var(--ink-2); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
 .tlw :is(.tlp, .tlq).ok { --tlc: #16a34a; } .tlw :is(.tlp, .tlq).wn { --tlc: #eab308; } .tlw :is(.tlp, .tlq).bd { --tlc: #dc2626; } .tlw :is(.tlp, .tlq).nb { --tlc: color-mix(in srgb, var(--ink) 30%, transparent); }
-.lab .ct.lag { font-weight: 800; } .lab .ct.lag.bd { color: #dc2626; }
+.lab .ct.lag { font-weight: 800; font-size: 12px; } .lab .ct.lag.bd { color: #dc2626; } .lab .ct.lag.wn { color: #ca8a04; } .lab .ct.lag.ok { color: #16a34a; }
+#grid_w .lab.st-ok, #grid_w .lab.st-wn, #grid_w .lab.st-bd { box-shadow: inset 0 0 0 3px var(--stc); border-radius: 12px; background: color-mix(in srgb, var(--stc) 10%, var(--surface)); }
+#grid_w .lab.st-ok { --stc: #16a34a; } #grid_w .lab.st-wn { --stc: #eab308; } #grid_w .lab.st-bd { --stc: #dc2626; }
 .corner .tlsort { margin-top: 6px; font: inherit; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; }
 .corner .tlsort.on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 #grid_w .corner { flex-direction: column; align-items: flex-start; justify-content: flex-end; }
@@ -1848,7 +1850,11 @@ html, body { overflow-x: clip; }
     $('#sD').textContent = sd; $('#sN').textContent = sn; $('#sR').textContent = sr;
     document.querySelectorAll('[data-ct]').forEach(function (el) {
       var gv = el.closest('.grid').dataset.view, x = t.P[gv][el.dataset.ct];
-      if (gv === 'w') { var pp = PEOPLE_BY_ID[el.dataset.ct], tb = pp && pp.tl && pp.tl.b, ss = pp && tlStat(pp, isoOf(new Date())); el.className = 'ct' + (ss && ss.st === 'bd' ? ' lag bd' : ''); el.textContent = ss && ss.st === 'bd' ? 'ต้องเร่ง · ช้า ' + Math.round(-ss.d) + ' เที่ยว' : tb ? 'จบ ' + fmtD(tb) : 'ยังไม่ระบุวันจบ'; return; }
+      if (gv === 'w') { var pp = PEOPLE_BY_ID[el.dataset.ct], tb = pp && pp.tl && pp.tl.b, ss = pp && tlStat(pp, isoOf(new Date())); var dr = ss ? Math.round(ss.d) : 0, live = ss && ss.st !== 'nb' && ss.txt !== 'ผ่านแล้ว';
+        el.className = 'ct' + (live ? ' lag ' + ss.st : '');
+        el.textContent = ss && ss.txt === 'ผ่านแล้ว' ? 'ผ่านแล้ว' : live ? (dr < 0 ? 'ช้า ' + (-dr) + ' เที่ยว' : dr > 0 ? 'เร็ว ' + dr + ' เที่ยว' : 'ตามแผน') : tb ? 'จบ ' + fmtD(tb) : 'ยังไม่ระบุวันจบ';
+        var lb = el.closest('.lab'); if (lb) { lb.classList.remove('st-ok', 'st-wn', 'st-bd'); if (ss && ss.st !== 'nb') lb.classList.add('st-' + ss.st); }
+        return; }
       el.textContent = x.f + ' เที่ยว' + (x.r ? ' · สำรอง ' + x.r : '');
     });
   }
