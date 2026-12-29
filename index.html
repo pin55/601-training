@@ -266,7 +266,9 @@ button, .chk { font: inherit; }
 .intable td.dc button:hover { border-color: var(--ink-2); }
 .intable td.dc button:active { transform: scale(.94); }
 .intable td.dc button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.intable td.dc button[data-s="y"] { border: 0; background: linear-gradient(180deg, #22c55e, #15803d); color: #fff; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .15); }
+.intable td.dc button[data-s="y"] { border: 0; background: repeating-linear-gradient(135deg, #4ade80 0 7px, #86efac 7px 14px); color: #065f2c; font-weight: 900; box-shadow: inset 0 0 0 1.5px #22c55e; }
+.igsort { display: block; margin: 4px auto 0; font: inherit; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; }
+.icard.drag { cursor: grab; } .idrag { opacity: .45; }
 .intable td.dc button[data-s="n"] { border: 0; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--k-red) 22%, var(--well)) 0 6px, color-mix(in srgb, var(--k-red) 12%, var(--well)) 6px 12px); color: var(--k-red); }
 .intable td.dc.hol button { border: 0; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--k-red) 10%, transparent) 0 5px, transparent 5px 10px), var(--well); cursor: default; }
 .intable td.dc.today button:not([data-s="y"]):not([data-s="n"]) { border-color: var(--accent); }
@@ -984,32 +986,32 @@ html, body { overflow-x: clip; }
 #view_s .puck.on, #view_s .puck.on.pk-day, #view_s .puck.on.pk-night, #view_s .puck.on.pk-fam { background: #2563eb; color: #fff; }
 #view_s .puck.on.pk-check { background: #22c55e; color: #fff; }
 
-/* Light / Dark in the Claude app style: warm neutrals, one clay accent */
+/* Day (light, sky blue) and Night (black) */
 :root[data-theme="light"], :root:not([data-theme]) { color-scheme: light;
-  --bg: #faf9f5; --surface: #ffffff; --well: #f5f4ee; --ink: #1f1e1d; --ink-2: #6b6a65; --line: #e6e4dc; --scrim: rgba(20, 20, 19, .4);
-  --accent: #c96442; --accent-soft: #f6e9e2; --accent-ink: #9c4a2f; --p2-soft: #f3f1ea; --p2-ink: #57554f;
-  --day-bg: #e8eefa; --day-fg: #1f3a72; --day-line: #c9d6f0;
-  --night-bg: #4a4945; --night-fg: #faf9f5;
-  --check-bg: #e1f1e6; --check-fg: #1b5232; --check-line: #b6dcc3;
+  --bg: #e9f3fc; --surface: #ffffff; --well: #f2f8fe; --ink: #0f1d30; --ink-2: #56677d; --line: #d4e4f3; --scrim: rgba(10, 30, 60, .38);
+  --accent: #2f78d6; --accent-soft: #dcebfb; --accent-ink: #1b4f99; --p2-soft: #eef5fc; --p2-ink: #3b5677;
+  --day-bg: #e1edfc; --day-fg: #163a73; --day-line: #bcd4f2;
+  --night-bg: #3d4a5e; --night-fg: #f4f8fd;
+  --check-bg: #dcf3e4; --check-fg: #145232; --check-line: #ade0bf;
   --res-fg: #1b6a3c; --res-line: #7fc39a;
-  --fam-bg: #eee9f8; --fam-fg: #43347a; --fam-line: #d6cdef;
-  --shadow: 0 1px 2px rgba(20, 20, 19, .06), 0 4px 14px rgba(20, 20, 19, .05);
-  --k-amber: #c96442; --k-amberdim: #e3b5a3; --k-green: #2f8a57; --k-blue: #3466c2; --k-violet: #6d55c9; --k-red: #c93b3b; --k-redsoft: #a83030;
-  --k-on: #ffffff; --k-hi: #1f1e1d; --k-panel: #ffffff; --k-well: #f5f4ee; --k-line: #e6e4dc; --k-line2: #efede6; --k-line3: #d5d2c7;
-  --k-mute: #807e77; --k-plan: #f3efe6; --k-av: #e5f2e9;
+  --fam-bg: #ece8fa; --fam-fg: #43347a; --fam-line: #d4cbef;
+  --shadow: 0 1px 2px rgba(15, 45, 90, .07), 0 4px 14px rgba(15, 45, 90, .06);
+  --k-amber: #2f78d6; --k-amberdim: #a9c8ee; --k-green: #1f9254; --k-blue: #2f6fd0; --k-violet: #6d55c9; --k-red: #d23c3c; --k-redsoft: #b03030;
+  --k-on: #ffffff; --k-hi: #0f1d30; --k-panel: #ffffff; --k-well: #f2f8fe; --k-line: #d4e4f3; --k-line2: #e6f0fa; --k-line3: #b8d0ea;
+  --k-mute: #6c7d93; --k-plan: #e5f0fb; --k-av: #e1f4e8;
 }
 :root[data-theme="dark"] { color-scheme: dark;
-  --bg: #262624; --surface: #30302e; --well: #2a2a28; --ink: #f5f4ee; --ink-2: #b4b2a8; --line: #42413c; --scrim: rgba(0, 0, 0, .55);
-  --accent: #d97757; --accent-soft: #46322a; --accent-ink: #f0a98d; --p2-soft: #2d2d2b; --p2-ink: #d0cec5;
-  --day-bg: #2a3550; --day-fg: #d2defa; --day-line: #3c4b70;
-  --night-bg: #4b4a46; --night-fg: #f5f4ee;
-  --check-bg: #24402f; --check-fg: #bfe8cd; --check-line: #36603f;
+  --bg: #000000; --surface: #121212; --well: #0b0b0b; --ink: #f2f2f2; --ink-2: #a3a3a3; --line: #2a2a2a; --scrim: rgba(0, 0, 0, .65);
+  --accent: #5b9dff; --accent-soft: #14243d; --accent-ink: #9cc3ff; --p2-soft: #161616; --p2-ink: #cfcfcf;
+  --day-bg: #13233f; --day-fg: #cfe0ff; --day-line: #26406b;
+  --night-bg: #3a3a3a; --night-fg: #f2f2f2;
+  --check-bg: #123522; --check-fg: #b8efcc; --check-line: #25603e;
   --res-fg: #8fd6a9; --res-line: #47855d;
-  --fam-bg: #383054; --fam-fg: #ddd4fb; --fam-line: #50467a;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 16px rgba(0, 0, 0, .22);
-  --k-amber: #d97757; --k-amberdim: #6e4434; --k-green: #5fcf8e; --k-blue: #93b3f5; --k-violet: #b7a8f5; --k-red: #f07070; --k-redsoft: #f2a0a0;
-  --k-on: #ffffff; --k-hi: #f5f4ee; --k-panel: #30302e; --k-well: #2a2a28; --k-line: #42413c; --k-line2: #393936; --k-line3: #5a5852;
-  --k-mute: #a19f96; --k-plan: #3a3331; --k-av: #283a2f;
+  --fam-bg: #2c2450; --fam-fg: #ddd4fb; --fam-line: #463c78;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .6), 0 6px 16px rgba(0, 0, 0, .4);
+  --k-amber: #5b9dff; --k-amberdim: #24406b; --k-green: #4ade80; --k-blue: #8fb4ff; --k-violet: #b7a8f5; --k-red: #f87171; --k-redsoft: #fca5a5;
+  --k-on: #ffffff; --k-hi: #f2f2f2; --k-panel: #121212; --k-well: #0b0b0b; --k-line: #2a2a2a; --k-line2: #1c1c1c; --k-line3: #404040;
+  --k-mute: #8f8f8f; --k-plan: #101a2a; --k-av: #12261a;
 }
 .themes { gap: 2px; padding: 3px; border-radius: 12px; background: var(--well); border: 1px solid var(--line); }
 .themes button, .vtabs .themes button { width: 34px; height: 30px; border-radius: 9px; border: 0; background: transparent !important; color: var(--ink-2); display: grid; place-items: center; box-shadow: none; }
@@ -1039,7 +1041,7 @@ html, body { overflow-x: clip; }
     <button type="button" role="tab" id="tab_d" data-view="d" data-ic="two" aria-selected="false">วางแผนล่วงหน้า 2 สัปดาห์</button>
     <button type="button" role="tab" id="tab_i" data-view="i" data-ic="ins" aria-selected="false">คบ.</button>
     <button type="button" role="tab" id="tab_o" data-view="o" data-ic="orders" aria-selected="false">คำสั่งการ</button>
-    <div class="themes" id="themes" role="group" aria-label="ธีม"><button type="button" data-t="light" aria-label="ธีมสว่าง" title="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-t="dark" aria-label="ธีมมืด" title="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
+    <div class="themes" id="themes" role="group" aria-label="ธีม"><button type="button" data-t="light" aria-label="ธีมกลางวัน" title="Day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" data-t="dark" aria-label="ธีมกลางคืน" title="Night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
   </nav>
 
   <div class="bar">
@@ -1595,7 +1597,7 @@ html, body { overflow-x: clip; }
     register(out);
     return out;
   }
-  var INS_G = [['601', 'ฝูง.601'], ['w6', 'รรก.บน.6'], ['s', 'รรก.']];
+  var INS_G = [['601', 'ฝูง.601'], ['w6', 'บน.6'], ['s', 'นอก บน.6']];
   function normIns(src) { /* { list: [{id, n, u}], av: { id: { iso: 'y' | 'n' } } } */
     if (!src || typeof src !== 'object') return null;
     var raw = Array.isArray(src.list) ? src.list : (src.list && typeof src.list === 'object' ? Object.keys(src.list).map(function (k) { return src.list[k]; }) : []);
@@ -3289,6 +3291,7 @@ html, body { overflow-x: clip; }
   function insFace(x) { return x.ph ? '<img alt="" src="' + x.ph + '">' : esc(insInit(x.n)); }
   function freeOn(iso) { var ins = state.ins; if (!ins || (state.meta.hol || {})[iso] != null) return []; var av = ins.av || {}; return ins.list.filter(function (x) { return (av[x.id] || {})[iso] === 'y'; }); }
   function matchCls(f, n) { return n ? (f > n ? 'ok' : f === n ? 'eq' : 'bad') : ''; }
+  var insSortable = null;
   function renderIns() {
     var tb = $('#iTable'); if (!tb || !state || !state.meta) return;
     var ins = state.ins || { list: [] }, av = ins.av || {}, days = insDays(), hol = state.meta.hol || {}, today = isoOf(new Date()), pl = plannedByDay();
@@ -3297,7 +3300,7 @@ html, body { overflow-x: clip; }
     var H = ['<thead><tr class="imo"><th class="inm"></th>'], grp = [];
     DAYS.forEach(function (c) { var l = grp[grp.length - 1]; if (l && l.m === c.m) l.n++; else grp.push({ m: c.m, n: 1 }); });
     grp.forEach(function (g, gi) { H.push((gi ? '<th class="gap"></th>' : '') + '<th colspan="' + g.n + '"><div class="month">' + esc(g.m || '\u00a0') + '</div></th>'); });
-    H.push('</tr><tr class="idy"><th class="inm"><div class="icol">ชื่อ</div></th>');
+    H.push('</tr><tr class="idy"><th class="inm"><div class="icol">ชื่อ' + (can && ins.list.length > 1 ? '<button type="button" class="igsort" data-igsort="1" title="เรียง ฝูง.601 → บน.6 → นอก บน.6">เรียงตามสังกัด</button>' : '') + '</div></th>');
     DAYS.forEach(function (c, i) { var iso = colIso(c), hh = hol[iso] != null; H.push(gap(i, 'th') + '<th><div class="wk' + (iso === today ? ' now' : '') + (hh ? ' hol' : '') + '"' + (hh ? ' title="' + esc(hol[iso]) + '"' : '') + '><b>' + esc(c.t) + '</b><small>' + esc(c.r) + '</small>' + (hh ? '<span class="holtag">' + esc(hol[iso]) + '</span>' : '') + '</div></th>'); });
     H.push('</tr></thead><tbody>');
     var free = days.map(function () { return []; });
@@ -3305,7 +3308,7 @@ html, body { overflow-x: clip; }
     ins.list.forEach(function (x, ri) {
       var a = av[x.id] || {}, cnt = 0, work = 0;
       days.forEach(function (d) { var iso = isoOf(d); if (hol[iso] == null) { work++; if (a[iso] === 'y') cnt++; } });
-      H.push('<tr><th class="inm"><div class="icard"><span class="iav" style="--ic:' + insCol(x.id) + '"><button type="button" data-iph="' + esc(x.id) + '" class="' + (x.ph ? '' : 'noph') + '" title="' + (x.ph ? 'เปลี่ยนรูป' : 'ใส่รูป') + '" aria-label="' + (x.ph ? 'เปลี่ยนรูป ' : 'ใส่รูป ') + esc(x.n) + '"' + (can ? '' : ' disabled') + '>' + insFace(x) + '</button>' + (x.ph && can ? '<button type="button" class="avx" data-iphx="' + esc(x.id) + '" aria-label="ลบรูป ' + esc(x.n) + '" title="ลบรูป">✕</button>' : '') + '</span>');
+      H.push('<tr data-row="' + esc(x.id) + '"><th class="inm"><div class="icard' + (can ? ' drag' : '') + '" title="' + (can ? 'กดค้างแล้วลากเพื่อย้ายลำดับ' : '') + '"><span class="iav" style="--ic:' + insCol(x.id) + '"><button type="button" data-iph="' + esc(x.id) + '" class="' + (x.ph ? '' : 'noph') + '" title="' + (x.ph ? 'เปลี่ยนรูป' : 'ใส่รูป') + '" aria-label="' + (x.ph ? 'เปลี่ยนรูป ' : 'ใส่รูป ') + esc(x.n) + '"' + (can ? '' : ' disabled') + '>' + insFace(x) + '</button>' + (x.ph && can ? '<button type="button" class="avx" data-iphx="' + esc(x.id) + '" aria-label="ลบรูป ' + esc(x.n) + '" title="ลบรูป">✕</button>' : '') + '</span>');
       H.push('<span class="itx"><button type="button" data-iedit="' + esc(x.id) + '" title="แก้ไขหรือลบ"><b>' + esc(x.n) + '</b><small>' + (x.u ? esc(x.u) + ' · ' : '') + '<span class="ipill" title="วันที่ว่างในช่วงนี้">ว่าง ' + cnt + '/' + work + ' วัน</span></small></button>' +
         '<span class="igrow"><select class="ig" data-ig="' + esc(x.id) + '" data-g="' + (x.g || '601') + '" aria-label="สถานะ ' + esc(x.n) + '"' + (can ? '' : ' disabled') + '>' + INS_G.map(function (g) { return '<option value="' + g[0] + '"' + ((x.g || '601') === g[0] ? ' selected' : '') + '>' + g[1] + '</option>'; }).join('') + '</select>' +
         (can ? '<span class="imv"><button type="button" class="sb" data-imv="-1" data-iid="' + esc(x.id) + '" aria-label="เลื่อนขึ้น ' + esc(x.n) + '" title="เลื่อนขึ้น"' + (ri ? '' : ' disabled') + '>▲</button><button type="button" class="sb" data-imv="1" data-iid="' + esc(x.id) + '" aria-label="เลื่อนลง ' + esc(x.n) + '" title="เลื่อนลง"' + (ri < ins.list.length - 1 ? '' : ' disabled') + '>▼</button></span>' : '') + '</span></span></div></th>');
@@ -3320,6 +3323,13 @@ html, body { overflow-x: clip; }
     var short = 0;
     days.forEach(function (d, i) { var iso = isoOf(d); if (hol[iso] == null && (pl[iso] || []).length > free[i].length) short++; });
     tb.innerHTML = H.join('');
+    if (insSortable) { try { insSortable.destroy(); } catch (e) {} insSortable = null; }
+    if (can && window.Sortable && ins.list.length > 1) insSortable = new Sortable(tb.querySelector('tbody'), {
+      draggable: 'tr[data-row]', handle: '.icard', filter: 'select, .imv, .avx', preventOnFilter: false,
+      delay: 220, delayOnTouchOnly: true, animation: 150, ghostClass: 'idrag',
+      onEnd: function (e) { if (e.oldIndex === e.newIndex) return; var ids = Array.prototype.map.call(tb.querySelectorAll('tbody tr[data-row]'), function (r) { return r.dataset.row; });
+        editIns(function (ins2) { var by = {}; ins2.list.forEach(function (y) { by[y.id] = y; }); var nl = ids.map(function (id) { return by[id]; }).filter(Boolean); ins2.list.forEach(function (y) { if (nl.indexOf(y) < 0) nl.push(y); }); ins2.list = nl; }); setStatus('ย้ายลำดับ คบ. แล้ว'); }
+    });
     var tot = 0; free.forEach(function (f) { tot += f.length; });
     var ti = days.map(isoOf).indexOf(today), fn = ti >= 0 ? free[ti].length : '–';
     function kp(c, n, l) { return '<div class="kp ' + c + '"><b>' + n + '</b><span>' + l + '</span></div>'; }
@@ -3373,8 +3383,9 @@ html, body { overflow-x: clip; }
   document.addEventListener('click', function (ev) {
     var fc = ev.target.closest && ev.target.closest('.ifc[data-week]');
     if (fc) { if (!HOVER && tipFor !== fc) { showFaceTip(fc); return; } hideTip(); showView('i'); return; }
-    var t = ev.target.closest && ev.target.closest('#view_i [data-iav], #view_i [data-iedit], #view_i [data-inav], #view_i [data-iph], #view_i [data-iphx], #view_i [data-imv], #iNew');
+    var t = ev.target.closest && ev.target.closest('#view_i [data-iav], #view_i [data-iedit], #view_i [data-inav], #view_i [data-iph], #view_i [data-iphx], #view_i [data-imv], #view_i [data-igsort], #iNew');
     if (!t) return;
+    if (t.dataset.igsort) { var GO = INS_G.map(function (g) { return g[0]; }); editIns(function (ins) { ins.list = ins.list.map(function (y, i) { return { y: y, i: i }; }).sort(function (a, b) { return GO.indexOf(a.y.g || '601') - GO.indexOf(b.y.g || '601') || a.i - b.i; }).map(function (o) { return o.y; }); }); setStatus('เรียง คบ. ตามสังกัดแล้ว'); return; }
     if (t.dataset.imv) {
       var mid = t.dataset.iid, dir = +t.dataset.imv;
       editIns(function (ins) { var i = ins.list.map(function (y) { return y.id; }).indexOf(mid), j = i + dir; if (i < 0 || j < 0 || j >= ins.list.length) return; var tmp = ins.list[i]; ins.list[i] = ins.list[j]; ins.list[j] = tmp; });
@@ -3821,7 +3832,7 @@ html, body { overflow-x: clip; }
 
 <script>
 (function () {
-  var COL = { dark: '#262624', light: '#faf9f5' };
+  var COL = { dark: '#000000', light: '#e9f3fc' };
   function set(t, save) {
     document.documentElement.setAttribute('data-theme', t);
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', COL[t]);
