@@ -405,6 +405,19 @@ button, .chk { font: inherit; }
 @media (hover: hover) { .card:hover .ed { opacity: 1; pointer-events: auto; } }
 .card.sel .ed, .card .ed:focus-visible { opacity: 1; pointer-events: auto; }
 .ro .card .ed { display: none; }
+.card .ibf { flex: none; width: 18px; height: 18px; border-radius: 50%; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #fff; margin-left: auto; box-shadow: 0 0 0 1.5px var(--surface); }
+.card .ibf img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+#picker .pkitem.fin .card { opacity: .55; }
+#picker .pkfin { flex: none; margin-left: 6px; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: #16a34a; color: #fff; white-space: nowrap; }
+#edFields .edins > span { display: block; font-size: 12.5px; color: var(--ink-2); margin-bottom: 6px; }
+#edFields .insg { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; max-height: 260px; overflow: auto; }
+#edFields .insg label { position: relative; display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 10px; border: 1px solid var(--line); cursor: pointer; font-size: 12.5px; }
+#edFields .insg label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--well); }
+#edFields .insg input { position: absolute; opacity: 0; pointer-events: none; }
+#edFields .insg .ff { flex: none; width: 30px; height: 30px; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; color: #fff; background: var(--line); }
+#edFields .insg .ff img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+#edFields .insg b { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#edFields .insg small { flex: none; font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 5px; background: #16a34a; color: #fff; }
 .card.has-note::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; background: linear-gradient(135deg, transparent 50%, var(--accent) 50%); border-bottom-right-radius: 8px; pointer-events: none; }
 #notetip { position: fixed; z-index: 60; max-width: 280px; padding: 10px 12px; border-radius: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 6px 22px rgba(0, 0, 0, .18); font-size: 13.5px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; pointer-events: none; }
 #notetip small { display: block; margin-bottom: 3px; font-size: 11.5px; font-weight: 600; color: var(--accent-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -515,6 +528,7 @@ button, .chk { font: inherit; }
 .tabs button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 99px; padding: 5px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
 .tabs button[aria-selected="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
 .items { overflow-y: auto; padding: 4px 18px 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.pkitem.fin { justify-content: flex-start; } .pkitem.fin .ctl { margin-left: auto; }
 .pkitem { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--well); min-width: 0; }
 .pkitem .card { min-width: 0; flex: 1 1 auto; }
 .ctl { display: flex; align-items: center; gap: 4px; flex: none; }
@@ -1475,6 +1489,7 @@ html, body { overflow-x: clip; }
       else if (x && typeof x === 'object' && typeof x.id === 'string' && typeof x.code === 'string' && KINDS[x.kind]) {
         c = { id: x.id.slice(0, 40), owner: typeof x.owner === 'string' ? x.owner : '', pre: str(x.pre, 20), code: str(x.code, 40), tag: str(x.tag, 20), kind: x.kind };
         if (typeof x.note === 'string' && x.note.trim()) c.note = x.note.trim().slice(0, 300);
+        if (typeof x.ib === 'string' && x.ib) c.ib = x.ib.slice(0, 40);
         if (c.tag === 'NIGHT') c.tag = 'NITE';
         if (c.kind === 'other') c.color = Math.max(0, Math.min(9, parseInt(x.color, 10) || 0));
       }
@@ -1707,7 +1722,9 @@ html, body { overflow-x: clip; }
     e.querySelector('.code').textContent = c.code;
     e.classList.toggle('has-note', !!c.note);
     if (c.tag) e.querySelector('.post').textContent = c.tag;
+    var ix = insOf(c.ib); e.classList.toggle('has-ib', !!ix); if (ix) { var f = mk('span', 'ibf', insFace(ix)); f.style.background = insCol(ix.id); f.title = 'คบ. ' + ix.n; e.appendChild(f); }
   }
+  function insOf(id) { return id && state && state.ins ? state.ins.list.filter(function (x) { return x.id === id; })[0] || null : null; }
   function cardEl(c) {
     var e = mk('div', 'card k-' + c.kind + (c.kind === 'other' ? ' c' + (c.color || 0) : ''));
     e.dataset.id = c.id; e.dataset.owner = c.owner; e.dataset.kind = c.kind;
@@ -1965,7 +1982,7 @@ html, body { overflow-x: clip; }
     if (card) {
       selectedId = selectedId === card.dataset.id ? null : card.dataset.id;
       refreshSel();
-      if (card.classList.contains('has-note') && !HOVER) showTip(card);
+      if ((card.classList.contains('has-note') || card.querySelector('.ibf')) && !HOVER) showTip(card);
       return;
     }
     if (!selectedId || readOnly) return;
@@ -1993,14 +2010,23 @@ html, body { overflow-x: clip; }
     if (readOnly) return;
     var c = findCard(state, id); if (!c) return;
     hideTip();
-    openEditor('รายละเอียด · ' + cardText(c), [{ label: 'พิมพ์รายละเอียด (ผู้ฝึกเห็นเมื่อชี้ที่การ์ด)', val: c.note || '', max: 300, area: true }], function (v) {
-      setNote(id, v[0]);
-    }, el, c.note ? function () { setNote(id, ''); } : null, 'ลบรายละเอียด');
+    var iso = cardIso(id), fr = iso ? freeOn(iso).map(function (x) { return x.id; }) : [], il = (state.ins && state.ins.list) || [];
+    var opts = il.map(function (x) { return { id: x.id, x: x, free: fr.indexOf(x.id) >= 0 }; }).sort(function (a, b) { return b.free - a.free; });
+    var fields = [{ label: 'พิมพ์รายละเอียด (ผู้ฝึกเห็นเมื่อชี้ที่การ์ด)', val: c.note || '', max: 300, area: true }];
+    if (il.length) fields.push({ label: 'คบ. ที่บินด้วย' + (iso ? ' (คนที่ว่างวันนั้นอยู่ก่อน)' : ''), ins: opts, val: c.ib && insOf(c.ib) ? c.ib : '' });
+    openEditor('รายละเอียด · ' + cardText(c), fields, function (v) {
+      setNote(id, v[0], il.length ? v[1] : c.ib);
+    }, el, c.note || c.ib ? function () { setNote(id, '', ''); } : null, 'ลบรายละเอียดและ คบ.');
   }
-  function setNote(id, txt) {
+  function cardIso(id) {
+    var k = Object.keys(state.cells).filter(function (k) { return (state.cells[k] || []).some(function (c) { return c.id === id; }); })[0];
+    var col = k && COL_BY_KEY[k.split('_')[1]]; return col && col.s ? colIso(col) : null;
+  }
+  function setNote(id, txt, ib) {
     var next = clone(state), c = findCard(next, id); if (!c) return;
     txt = (txt || '').trim().slice(0, 300);
     if (txt) c.note = txt; else delete c.note;
+    if (ib) c.ib = ib; else delete c.ib;
     commit(next);
   }
   document.addEventListener('dblclick', function (ev) {
@@ -2009,12 +2035,12 @@ html, body { overflow-x: clip; }
   });
   var tip = null, tipFor = null, tipT = null;
   function showTip(card) {
-    var c = CARDS[card.dataset.id]; if (!c || !c.note) return;
+    var c = CARDS[card.dataset.id], ix = c && insOf(c.ib); if (!c || (!c.note && !ix)) return;
     if (!tip) { tip = document.createElement('div'); tip.id = 'notetip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
     tip.innerHTML = '<small></small><span></span>';
     var own = PEOPLE_BY_ID[c.owner];
-    tip.querySelector('small').textContent = cardText(c) + (own ? ' · ' + own.name : '');
-    tip.querySelector('span').textContent = c.note;
+    tip.querySelector('small').textContent = cardText(c) + (own ? ' · ' + own.name : '') + (ix ? ' · คบ. ' + ix.n : '');
+    tip.querySelector('span').textContent = c.note || '';
     tip.hidden = false; tipFor = card;
     var r = card.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, vw = document.documentElement.clientWidth;
     var x = Math.max(8, Math.min(vw - w - 8, r.left + r.width / 2 - w / 2)), below = r.top - h - 10 < 8;
@@ -2044,12 +2070,12 @@ html, body { overflow-x: clip; }
     if (!HOVER) return;
     var fcell = ev.target.closest && ev.target.closest('.ifc[data-week]');
     if (fcell) { if (fcell !== tipFor) showFaceTip(fcell); return; }
-    var card = ev.target.closest && ev.target.closest('.card.has-note');
+    var card = ev.target.closest && ev.target.closest('.card.has-note, .card.has-ib');
     if (card && card !== tipFor && !board.classList.contains('is-dragging')) showTip(card);
     else if (!card && tipFor) hideTip();
   });
   window.addEventListener('scroll', function () { if (tipFor) hideTip(); }, true);
-  document.addEventListener('pointerdown', function (ev) { if (tipFor && !(ev.target.closest && ev.target.closest('.card.has-note'))) hideTip(); });
+  document.addEventListener('pointerdown', function (ev) { if (tipFor && !(ev.target.closest && ev.target.closest('.card.has-note, .card.has-ib'))) hideTip(); });
 
   document.addEventListener('keydown', function (ev) {
     if (!editorEl.hidden) { if (ev.key === 'Escape') closeEditor(); return; }
@@ -2120,9 +2146,11 @@ html, body { overflow-x: clip; }
     var g = CATALOG.filter(function (x) { return x.key === pk.tab; })[0];
     var box = $('#pkItems'); box.innerHTML = '';
     if (g.other) { renderOther(box); return; }
+    var pp = PEOPLE_BY_ID[pk.key.split('_')[0]], pd = (state.done || {})[pp.id] || {}, own = pk.tab === pp.syl;
     g.items.forEach(function (item) {
-      var n = countIn(pk.key, item);
-      var row = mk('div', 'pkitem');
+      var n = countIn(pk.key, item), fin = own && !item.pre && pd[dKey(item.code)];
+      var row = mk('div', 'pkitem' + (fin ? ' fin' : ''));
+      if (fin) row.title = 'บินแล้วในหน้าบอร์ด';
       var chip = mk('span', 'card k-' + item.kind); fillCard(chip, item);
       var ctl = mk('div', 'ctl');
       var minus = mk('button', 'sb', '−'); minus.type = 'button'; minus.disabled = n === 0;
@@ -2133,7 +2161,7 @@ html, body { overflow-x: clip; }
       minus.addEventListener('click', function () { stepItem(item, -1); });
       plus.addEventListener('click', function () { stepItem(item, 1); });
       ctl.appendChild(minus); ctl.appendChild(out); ctl.appendChild(plus);
-      row.appendChild(chip); row.appendChild(ctl);
+      row.appendChild(chip); if (fin) row.appendChild(mk('span', 'pkfin', '✓ เรียบร้อย')); row.appendChild(ctl);
       box.appendChild(row);
     });
   }
@@ -2210,6 +2238,18 @@ html, body { overflow-x: clip; }
         });
         g.addEventListener('change', function () { edShow(); });
         box.appendChild(g); return;
+      }
+      if (fd.ins) {
+        var gi = mk('div', 'edrow edins'), gl = mk('span'); gl.textContent = fd.label; gi.appendChild(gl);
+        var gg = mk('div', 'insg'); gg.setAttribute('role', 'radiogroup'); gi.appendChild(gg);
+        [{ id: '', x: null }].concat(fd.ins).forEach(function (o) {
+          var lb = mk('label', o.free ? 'fr' : '', '<input type="radio" name="edi"><i class="ff"></i><b></b>' + (o.free ? '<small>ว่าง</small>' : ''));
+          var r = lb.querySelector('input'); r.value = o.id; r.checked = fd.val === o.id;
+          var ff = lb.querySelector('.ff'); if (o.x) { ff.innerHTML = insFace(o.x); ff.style.background = insCol(o.x.id); } else ff.textContent = '–';
+          lb.querySelector('b').textContent = o.x ? o.x.n : 'ไม่ระบุ';
+          gg.appendChild(lb);
+        });
+        box.appendChild(gi); return;
       }
       var l = mk('label', 'edrow'), sp = mk('span'), inp = document.createElement(fd.area ? 'textarea' : 'input');
       if (fd.show) l.dataset.show = fd.show;
