@@ -1028,28 +1028,6 @@ html, body { overflow-x: clip; }
     ['hol', 'วันหยุด', '#bdbdbd', '#111'], ['idle', 'ว่างเปล่า', '#111111', '#fff']
   ];
   var MP_BY = {}; MP_CAT.forEach(function (c) { MP_BY[c[0]] = c; });
-  /* events read from the master plan sheet (V6, 5 ธ.ค. 69), shown until the plan is first edited */
-  var MP_SAMPLE = [
-    ['วันเด็ก ทอ.', '2027-01-06', '2027-01-08', 'gyk'],
-    ['สบน.ทอ.ตรวจเยี่ยม กกล.ทอ.ฉก.9', '2027-01-11', '2027-01-15', 'sbn'],
-    ['ฝึกควบคุมไฟป่า (Academic)', '2027-01-11', '2027-01-15', 'fire'],
-    ['ซ้อมงาน 90 ปี ทอ. (บน.1 บน.4)', '2027-01-11', '2027-01-15', 'gyk'],
-    ['ซ้อมงาน 90 ปี ทอ. (บน.6) / งาน 90 ปี ทอ.', '2027-01-19', '2027-01-26', 'gyk'],
-    ['VALIDATION ย.3.0 กับ บ.05 ตัวยาว', '2027-01-20', '2027-01-31', 'eng'],
-    ['ส่ง ย.ลำดับที่ 19-22 (ของ บ.05) ไป UPGRADE', '2027-02-01', '2027-02-16', 'eng'],
-    ['การฝึก ควบคุมไฟป่า (จริง)', '2027-02-01', '2027-02-05', 'fire'],
-    ['ฝึกบิน อินโดฯ 1', '2027-02-03', '2027-02-05', 'ovs'],
-    ['พิธีปิด', '2027-02-04', '2027-02-04', 'ovs'],
-    ['การฝึก ควบคุมไฟป่า (สำรอง)', '2027-02-15', '2027-02-19', 'fire'],
-    ['FMS1 (17 ก.พ. – 4 มี.ค.70)', '2027-02-17', '2027-03-04', 'ovs'],
-    ['SIM INITIAL 1', '2027-02-25', '2027-02-26', 'sim'],
-    ['SIM INITIAL 1 (รอคอนเฟิร์ม)', '2027-03-01', '2027-03-12', 'sim'],
-    ['SIM REF 1', '2027-03-01', '2027-03-08', 'sim'],
-    ['SIM REF 2', '2027-03-09', '2027-03-15', 'sim'],
-    ['การฝึก COBRA GOLD 27 ณ บน.๑, บน.๒, Chandy', '2027-03-01', '2027-03-12', 'gfp'],
-    ['ส่ง ย.ลำดับที่ 23-26 (บ.03 2 ย., บ.09 2 ย.) ไป UPGRADE', '2027-03-16', '2027-03-31', 'eng'],
-    ['การฝึก COPE TIGER 27 ณ บน.๑, บน.๔, Chandy', '2027-03-22', '2027-03-31', 'gfp']
-  ].map(function (x, i) { return { id: 'ms' + i, n: x[0], a: x[1], b: x[2], c: x[3] }; });
   function normMp(src) {
     return (Array.isArray(src) ? src : (src && typeof src === 'object' ? Object.keys(src).map(function (k) { return src[k]; }) : []))
       .filter(function (e) { return e && typeof e.n === 'string' && parseIso(e.a) && parseIso(e.b); })
@@ -2187,7 +2165,7 @@ html, body { overflow-x: clip; }
     openEditor('แผนการฝึก · ' + p.name, [
       { label: 'วันเริ่มฝึก (วว/ดด/ปปปป เช่น 04/01/2570)', val: tl.a ? toBEth(tl.a) : '', max: 10 },
       { label: 'วันจบ / CHECK (วว/ดด/ปปปป)', val: tl.b ? toBEth(tl.b) : '', max: 10 },
-      { label: 'หมายเหตุ (เว้นว่างได้) เช่น รอ CHECK, เลื่อนเพราะ FMS1', val: tl.n || '', max: 40 }
+      { label: 'หมายเหตุ (เว้นว่างได้) เช่น รอ CHECK, เลื่อนเพราะเครื่องไม่ว่าง', val: tl.n || '', max: 40 }
     ], function (v) {
       var a = v[0] ? fromDMY(v[0]) : null, b = v[1] ? fromDMY(v[1]) : null;
       if ((v[0] && !a) || (v[1] && !b)) { setStatus('วันที่ไม่ถูกต้อง ใช้รูปแบบ วว/ดด/ปปปป', 'warn'); return; }
@@ -2200,7 +2178,7 @@ html, body { overflow-x: clip; }
       });
     }, el, tl.a || tl.b ? function () { editMeta(function (mm) { if (mm.people[pid]) delete mm.people[pid].tl; }); } : null, 'ล้างแผนของคนนี้');
   }
-  function mpList(m) { return m.mpv ? normMp(m.mp) : normMp(MP_SAMPLE); } /* sample until the plan is first edited */
+  function mpList(m) { return normMp(m.mp); }
   var mpMini = localStorage.getItem('mp601mini') != null ? localStorage.getItem('mp601mini') === '1' : (window.innerWidth <= 760 || window.innerHeight <= 520); /* small screens start folded */
   if (window.ResizeObserver) { var mpRo = new ResizeObserver(function () { layoutMp(curView); }); ['grid_w', 'grid_d'].forEach(function (g) { var el = document.getElementById(g); if (el) mpRo.observe(el); }); }
   function mpCols(view) { /* each column: first day, number of working days it covers */
@@ -2271,7 +2249,7 @@ html, body { overflow-x: clip; }
     var c0 = VIEWCOLS[curView === 'd' ? 'd' : 'w'][0], first = isoOf(new Date(c0.s[0], c0.s[1] - 1, c0.s[2]));
     var cur = e || { n: '', a: first, b: first, c: 'gfp' };
     openEditor(e ? 'แก้ไขงานใน Master Plan' : 'เพิ่มงานใน Master Plan', [
-      { label: 'ชื่องาน เช่น FMS1, SIM REF 1', val: cur.n, max: 80 },
+      { label: 'ชื่องาน เช่น เครื่องไม่ว่าง, งดบิน', val: cur.n, max: 80 },
       { label: 'วันเริ่ม (วว/ดด/ปปปป เช่น ' + toBE(first).replace(/\d{4}$/, function (y) { return +y + 543; }) + ')', val: toBEth(cur.a), max: 10 },
       { label: 'วันสิ้นสุด', val: toBEth(cur.b), max: 10 },
       { choice: MP_CAT.map(function (c) { return [c[0], c[1], '', c[2]]; }), val: cur.c, cls: 'mpcat' }
